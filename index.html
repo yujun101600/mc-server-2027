@@ -57,6 +57,8 @@ body{
   letter-spacing:-.011em;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
+  word-break:keep-all;
+  overflow-wrap:break-word;
 }
 a{color:inherit;text-decoration:none}
 img,svg{display:block}
@@ -134,17 +136,17 @@ button{font:inherit;color:inherit}
     radial-gradient(120% 90% at 88% -20%,rgba(164,226,56,.09),transparent 62%),
     linear-gradient(180deg,#161615,#111110);
 }
-.hero-grid{display:grid;grid-template-columns:1.06fr .94fr}
+.hero-grid{display:grid;grid-template-columns:1.18fr .82fr}
 .hero-copy{
-  padding:clamp(26px,4.2vw,54px);
+  padding:clamp(26px,3.6vw,48px);
   display:flex;flex-direction:column;justify-content:center;min-width:0;
 }
 .hero h1{
   margin:clamp(18px,2.4vw,26px) 0 0;
-  font-size:clamp(38px,5.6vw,68px);
-  font-weight:850;line-height:1.08;letter-spacing:-.042em;
+  font-size:clamp(31px,4.2vw,56px);
+  font-weight:850;line-height:1.12;letter-spacing:-.04em;
 }
-.hero h1 span{display:block}
+.hero h1 span{display:block;white-space:nowrap}
 .hero h1 .accent{color:var(--lime)}
 .lede{
   margin:clamp(18px,2.4vw,24px) 0 0;max-width:46ch;
@@ -353,12 +355,15 @@ button{font:inherit;color:inherit}
   flex:none;margin-top:2px;
 }
 .launch li b{color:var(--ink);font-weight:650}
-.launch .btn{margin-top:auto;align-self:flex-start;margin-top:22px}
+.launch .btn{margin-top:auto;align-self:flex-start}
 
-.tl{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.tl{
+  border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden;
+  display:flex;flex-direction:column;
+}
 .tl-row{
   display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;
-  padding:16px clamp(14px,2vw,22px);border-bottom:1px solid var(--line);
+  padding:16px clamp(14px,2vw,22px);border-bottom:1px solid var(--line);flex:1;
 }
 .tl-row:last-child{border-bottom:0}
 .tl-row .d{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink-4)}
@@ -438,9 +443,9 @@ button{font:inherit;color:inherit}
 .modal{
   position:fixed;inset:0;z-index:120;display:grid;place-items:center;
   padding:clamp(14px,4vw,32px);
-  background:rgba(6,6,5,.74);
-  backdrop-filter:blur(9px) saturate(120%);
-  -webkit-backdrop-filter:blur(9px) saturate(120%);
+  background:rgba(6,6,5,.66);
+  backdrop-filter:blur(7px) saturate(120%);
+  -webkit-backdrop-filter:blur(7px) saturate(120%);
   opacity:0;visibility:hidden;
   transition:opacity .22s var(--ease),visibility .22s;
 }
@@ -490,7 +495,7 @@ button{font:inherit;color:inherit}
 .mfact b{display:block;margin-top:5px;font-size:12.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
 .mfact--hl b{color:var(--lime)}
 .modal-foot{
-  margin-top:20px;padding:inherit;padding:16px clamp(18px,2.8vw,26px) clamp(18px,2.4vw,22px);
+  margin-top:20px;padding:16px clamp(18px,2.8vw,26px) clamp(18px,2.4vw,22px);
   border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;
   gap:12px;flex-wrap:wrap;
 }
@@ -535,11 +540,13 @@ body.modal-open{overflow:hidden}
   .log-state{grid-column:2;justify-self:start;margin-top:2px}
   .log-body h3 .en{display:none}
   .hero-actions .btn{flex:1;min-width:0}
+  .hero h1 span{white-space:normal}
   .notice-block{grid-template-columns:1fr;align-items:start}
   .foot-right{align-items:flex-start;text-align:left}
   .facts{grid-template-columns:1fr 1fr}
   .modal-facts{grid-template-columns:1fr 1fr}
   .modal-foot{flex-direction:column;align-items:stretch}
+  .modal-foot{padding-top:14px}
   .modal-actions{width:100%}
   .modal-actions .btn{flex:1}
   .today-hide{justify-content:center}
@@ -730,7 +737,7 @@ body.modal-open{overflow:hidden}
           <span class="log-num">05</span>
           <div class="log-body">
             <h3>다잉 메시지를 “사람이 죽었다.” 로 전체 변경 <span class="en">Death Message</span></h3>
-            <p>누가 죽었는지 알려주지 않습니다. 남는 문장은 <span class="mono">사람이 죽었다.</span> 하나뿐입니다.</p>
+            <p>누가 죽었는지 알려주지 않습니다. 남는 문장은 “사람이 죽었다.” 하나뿐입니다.</p>
           </div>
           <span class="log-state">적용 예정</span>
         </li>
@@ -747,7 +754,7 @@ body.modal-open{overflow:hidden}
       <div class="note" role="note">
         <span class="tag">Note</span>
         <b>아직 적용은 안 됐음.</b>
-        <p>현재 서버에는 반영되지 않았습니다. <span class="mono">오픈 전 플러그인 최종 점검</span>에서 위 6개 항목이 순서대로 적용됩니다.</p>
+        <p>현재 서버에는 반영되지 않았습니다. 오픈 전 플러그인 최종 점검에서 위 6개 항목이 순서대로 적용됩니다.</p>
       </div>
     </div>
   </section>
