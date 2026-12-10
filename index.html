@@ -708,7 +708,7 @@ body.modal-open{overflow:hidden}
               <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
-          <button class="btn btn--ghost" type="button" data-copy-addr>서버 주소 복사</button>
+          <button class="btn btn--ghost" type="button" data-copy-addr><span data-copy-label>서버 주소 복사</span></button>
         </div>
         <p class="inquiry">
           <span class="k">Contact</span>
@@ -976,7 +976,7 @@ body.modal-open{overflow:hidden}
         </p>
         <div class="actions">
           <button class="btn btn--lime" type="button" data-copy-addr>
-            서버 주소 복사
+            <span data-copy-label>서버 주소 복사</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <rect x="9" y="9" width="11" height="11" rx="1.6"/><path d="M15 5.5H6.5A1.5 1.5 0 0 0 5 7v8.5" stroke-linecap="round"/>
             </svg>
@@ -1024,7 +1024,7 @@ body.modal-open{overflow:hidden}
         <h5>안내</h5>
         <ul>
           <li><button type="button" data-open-modal>점검 공지</button></li>
-          <li><button type="button" data-copy-addr>서버 주소 복사</button></li>
+          <li><button type="button" data-copy-addr><span data-copy-label>서버 주소 복사</span></button></li>
           <li><span>12.25 · 18:00 KST</span></li>
         </ul>
       </div>
@@ -1371,13 +1371,14 @@ body.modal-open{overflow:hidden}
 
   function copyAddr(btn) {
     var label = btn.querySelector("[data-copy-label]");
+    var original = label ? label.textContent : "";
     function done(ok) {
       btn.classList.add("is-copied");
       if (label) label.textContent = ok ? "복사됨" : "복사 실패";
       window.clearTimeout(btn.copyTimer);
       btn.copyTimer = window.setTimeout(function () {
         btn.classList.remove("is-copied");
-        if (label) label.textContent = "복사";
+        if (label) label.textContent = original;
       }, 1600);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
