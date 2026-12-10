@@ -2,6 +2,18 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8" />
+<script>
+/* 스크롤 리빌 준비 표시 — 애니메이션을 쓸 수 있을 때만 콘텐츠를 잠시 감춘다(no-JS·IO 미지원이면 그냥 보인다) */
+(function () {
+  var d = document.documentElement;
+  if (!("IntersectionObserver" in window) || !window.matchMedia) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  d.classList.add("js-reveal");
+  function fallback() { if (!d.classList.contains("reveal-ready")) d.classList.remove("js-reveal"); }
+  window.addEventListener("error", fallback);
+  window.setTimeout(fallback, 2500);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>2027 RAID SMP · 2026.12.25 18:00 오픈</title>
 <meta name="description" content="2027 마인크래프트 약탈 서버. 2026년 12월 25일 오후 6시 00분 오픈. 월드 20000 × 20000, 첫 스폰은 5000 × 5000 블록 안 랜덤 스폰. 문의: YUJUN 디스코드 DM." />
@@ -570,7 +582,22 @@ main{position:relative;z-index:1}
 body.modal-open{overflow:hidden}
 
 /* ============================================================
-   12. responsive
+   12. scroll reveal — 화면에 들어올 때 아래에서 살짝 올라오며 한 번만 등장
+   opacity·transform만 움직여 레이아웃(문서 높이)을 건드리지 않는다.
+   ============================================================ */
+html.js-reveal [data-reveal]{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity .6s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);
+  transition-delay:var(--rd,0ms);
+}
+html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
+@media (prefers-reduced-motion:reduce){
+  html.js-reveal [data-reveal]{opacity:1 !important;transform:none !important;transition:none !important}
+}
+
+/* ============================================================
+   13. responsive
    ============================================================ */
 @media (max-width:1180px){
   .hero-copy{padding:60px 48px}
@@ -756,7 +783,7 @@ body.modal-open{overflow:hidden}
     </section>
 
     <!-- ================= 01 DEVLOG ================= -->
-    <section class="block sec" id="devlog">
+    <section class="block sec" id="devlog" data-reveal>
       <div class="sec-head">
         <div>
           <span class="kicker">01 Changelog</span>
@@ -776,8 +803,8 @@ body.modal-open{overflow:hidden}
         </div>
       </div>
 
-      <ol class="log">
-        <li class="log-row">
+      <ol class="log" data-stagger="60">
+        <li class="log-row" data-reveal>
           <span class="log-num">01</span>
           <div class="log-body">
             <h3>사람 입장/퇴장 메시지 삭제 <span class="en">Join / Quit</span></h3>
@@ -785,7 +812,7 @@ body.modal-open{overflow:hidden}
           </div>
           <span class="log-state">적용 예정</span>
         </li>
-        <li class="log-row">
+        <li class="log-row" data-reveal>
           <span class="log-num">02</span>
           <div class="log-body">
             <h3>탭 키 사람 표시 삭제 <span class="en">Tab List</span></h3>
@@ -793,7 +820,7 @@ body.modal-open{overflow:hidden}
           </div>
           <span class="log-state">적용 예정</span>
         </li>
-        <li class="log-row">
+        <li class="log-row" data-reveal>
           <span class="log-num">03</span>
           <div class="log-body">
             <h3>멀티 플레이 탭에서 현재 접속중인 플레이어 수 보기 삭제 <span class="en">Player Count</span></h3>
@@ -801,15 +828,15 @@ body.modal-open{overflow:hidden}
           </div>
           <span class="log-state">적용 예정</span>
         </li>
-        <li class="log-row">
+        <li class="log-row" data-reveal>
           <span class="log-num">04</span>
           <div class="log-body">
-            <h3>로케이터 바 끔 <span class="en">Locator Bar</span></h3>
+            <h3>로케이터 바 OFF <span class="en">Locator Bar</span></h3>
             <p>화면의 로케이터 바를 끕니다. 방향은 직접 판단해서 움직여야 합니다.</p>
           </div>
           <span class="log-state">적용 예정</span>
         </li>
-        <li class="log-row">
+        <li class="log-row" data-reveal>
           <span class="log-num">05</span>
           <div class="log-body">
             <h3>다잉 메시지를 “사람이 죽었다.” 로 전체 변경 <span class="en">Death Message</span></h3>
@@ -817,17 +844,17 @@ body.modal-open{overflow:hidden}
           </div>
           <span class="log-state">적용 예정</span>
         </li>
-        <li class="log-row">
+        <li class="log-row" data-reveal>
           <span class="log-num">06</span>
           <div class="log-body">
-            <h3>채팅 막음 <span class="en">Chat Off</span></h3>
+            <h3>채팅 OFF <span class="en">Chat Off</span></h3>
             <p>채팅은 꺼져 있고 표지판으로만 이야기할 수 있습니다. 0, 0에 게시판으로 대화할 수 있습니다.</p>
           </div>
           <span class="log-state">적용 예정</span>
         </li>
       </ol>
 
-      <div class="note" role="note">
+      <div class="note" role="note" data-reveal>
         <span class="tag">Note</span>
         <b>아직 적용은 되지 않았습니다.</b>
         <p>현재 서버에는 반영되지 않았습니다. 오픈 전 플러그인 최종 점검에서 위 6개 항목이 순서대로 적용됩니다.</p>
@@ -835,7 +862,7 @@ body.modal-open{overflow:hidden}
     </section>
 
     <!-- ================= 02 SCHEDULE ================= -->
-    <section class="block sec" id="schedule">
+    <section class="block sec" id="schedule" data-reveal>
       <div class="sec-head">
         <div>
           <span class="kicker">02 Launch Schedule</span>
@@ -850,7 +877,7 @@ body.modal-open{overflow:hidden}
       </div>
 
       <div class="sched">
-        <div class="launch">
+        <div class="launch" data-reveal>
           <span class="lbl">Server Launch</span>
           <p class="date">2026.12.25<small>FRI</small></p>
           <div class="time"><b>오후 6시 00분</b><span>KST · 18:00</span></div>
@@ -861,23 +888,23 @@ body.modal-open{overflow:hidden}
           </ul>
         </div>
 
-        <div class="tl" aria-label="일정 타임라인">
-          <div class="tl-row">
+        <div class="tl" aria-label="일정 타임라인" data-stagger="55">
+          <div class="tl-row" data-reveal>
             <span class="d">12.10</span>
             <span class="t">개발 일지 공개 · 페이지 리뉴얼</span>
             <span class="s">Now</span>
           </div>
-          <div class="tl-row is-key">
+          <div class="tl-row is-key" data-reveal>
             <span class="d">12.24</span>
             <span class="t">모든 플러그인 최종 점검 · 6개 항목 적용</span>
             <span class="s">D-1</span>
           </div>
-          <div class="tl-row">
+          <div class="tl-row" data-reveal>
             <span class="d">12.25</span>
             <span class="t">오후 6시 00분 서버 오픈</span>
             <span class="s">D-Day</span>
           </div>
-          <div class="tl-row">
+          <div class="tl-row" data-reveal>
             <span class="d">—</span>
             <span class="t">오픈 후 첫 스폰 · 5000 × 5000 블록 안 랜덤</span>
             <span class="s">After</span>
@@ -885,21 +912,21 @@ body.modal-open{overflow:hidden}
         </div>
       </div>
 
-      <div class="cd" aria-live="polite">
+      <div class="cd" aria-live="polite" data-reveal>
         <div class="cd-head">
           <span class="l">Server Opens In</span>
           <span class="w">2026.12.25 · <b>18:00</b> KST</span>
           <span class="badge" id="dday">D-15</span>
         </div>
-        <div class="cd-grid">
-          <div class="cd-cell"><b id="cd-d">15</b><span>Days</span></div>
-          <div class="cd-cell"><b id="cd-h">00</b><span>Hours</span></div>
-          <div class="cd-cell"><b id="cd-m">00</b><span>Minutes</span></div>
-          <div class="cd-cell"><b id="cd-s">00</b><span>Seconds</span></div>
+        <div class="cd-grid" data-stagger="50">
+          <div class="cd-cell" data-reveal><b id="cd-d">15</b><span>Days</span></div>
+          <div class="cd-cell" data-reveal><b id="cd-h">00</b><span>Hours</span></div>
+          <div class="cd-cell" data-reveal><b id="cd-m">00</b><span>Minutes</span></div>
+          <div class="cd-cell" data-reveal><b id="cd-s">00</b><span>Seconds</span></div>
         </div>
       </div>
 
-      <div class="note" id="notice" role="note" style="margin-top:22px">
+      <div class="note" id="notice" role="note" style="margin-top:22px" data-reveal>
         <span class="tag">Notice</span>
         <b>12.24 · 시작 하루 전 모든 플러그인 점검</b>
         <p>오픈 하루 전, 개발 일지에 올린 플러그인 설정 전체를 마지막으로 점검하고 한 번에 적용합니다.</p>
@@ -908,7 +935,7 @@ body.modal-open{overflow:hidden}
     </section>
 
     <!-- ================= 03 SPAWN ================= -->
-    <section class="block sec" id="spawn">
+    <section class="block sec" id="spawn" data-reveal>
       <div class="sec-head">
         <div>
           <span class="kicker">03 Access &amp; Spawn</span>
@@ -923,7 +950,7 @@ body.modal-open{overflow:hidden}
       </div>
 
       <div class="spawn">
-        <div class="spawn-main">
+        <div class="spawn-main" data-reveal>
           <span class="kicker">First Spawn Area</span>
           <p class="spawn-num">5000<span> × </span>5000</p>
           <p class="spawn-sub">Random Spawn · 블록 범위 안 랜덤 스폰</p>
@@ -940,28 +967,28 @@ body.modal-open{overflow:hidden}
           <p class="addr-hint">마인크래프트 멀티 플레이 · 서버 추가에 이 주소를 넣으면 접속됩니다. 세부 규칙은 오픈 당일 공지합니다.</p>
         </div>
 
-        <div class="facts">
-          <div class="fact fact--hl">
+        <div class="facts" data-stagger="50">
+          <div class="fact fact--hl" data-reveal>
             <span>World</span>
             <b>20000 × 20000</b>
           </div>
-          <div class="fact fact--hl">
+          <div class="fact fact--hl" data-reveal>
             <span>First Spawn</span>
             <b>5000 × 5000 랜덤</b>
           </div>
-          <div class="fact">
+          <div class="fact" data-reveal>
             <span>Server Open</span>
             <b>12.25 · 18:00</b>
           </div>
-          <div class="fact">
+          <div class="fact" data-reveal>
             <span>Chat</span>
             <b class="dim">OFF · 표지판만</b>
           </div>
-          <div class="fact">
+          <div class="fact" data-reveal>
             <span>Tab · Player</span>
             <b class="dim">목록 · 접속자 수 숨김</b>
           </div>
-          <div class="fact">
+          <div class="fact" data-reveal>
             <span>Locator Bar</span>
             <b class="dim">꺼짐</b>
           </div>
@@ -970,14 +997,14 @@ body.modal-open{overflow:hidden}
     </section>
 
     <!-- ================= CTA ================= -->
-    <section class="block cta" id="contact">
+    <section class="block cta" id="contact" data-reveal>
       <div class="cta-ticker" aria-hidden="true">
         <div class="cta-ticker-track">
           <span>2027 RAID SMP //</span><span>WORLD 20000 × 20000 //</span><span>FIRST SPAWN 5000 × 5000 //</span><span>CHAT OFF //</span><span>LOCATOR BAR OFF //</span><span>JOIN.WRD.KR:25272 //</span><span>2026.12.25 18:00 //</span>
           <span>2027 RAID SMP //</span><span>WORLD 20000 × 20000 //</span><span>FIRST SPAWN 5000 × 5000 //</span><span>CHAT OFF //</span><span>LOCATOR BAR OFF //</span><span>JOIN.WRD.KR:25272 //</span><span>2026.12.25 18:00 //</span>
         </div>
       </div>
-      <div class="cta-inner">
+      <div class="cta-inner" data-reveal>
         <span class="kicker">Get Started</span>
         <h2>2026.12.25 18:00<br /><em>2027 RAID SMP</em></h2>
         <p>
@@ -1120,6 +1147,77 @@ body.modal-open{overflow:hidden}
   "use strict";
 
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ==========================================================
+     스크롤 리빌 — 화면에 들어올 때 아래에서 살짝 올라오며 한 번만 등장
+     ========================================================== */
+  var revealEls = [];
+  var revealIO = null;
+
+  function markVisible(el) {
+    if (!el || el.classList.contains("is-visible")) return;
+    el.classList.add("is-visible");
+    if (revealIO) revealIO.unobserve(el);
+  }
+
+  /* 내비로 도착하는 섹션은 기다리지 않고 미리 보이게(빈 화면처럼 도착하지 않도록) */
+  function revealNow(sec) {
+    if (!sec || !sec.hasAttribute("data-reveal")) return;
+    var list = [sec].concat(Array.prototype.slice.call(sec.querySelectorAll("[data-reveal]")));
+    for (var i = 0; i < list.length; i++) {
+      list[i].style.transitionDelay = "0ms";
+      markVisible(list[i]);
+    }
+  }
+
+  function initReveal() {
+    revealEls = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
+    if (!revealEls.length) return;
+
+    /* 이미 화면 안에 걸쳐 있는 요소는 첫 화면부터 그냥 보이게 (빈 자리 방지) */
+    var vh = window.innerHeight || 0;
+    for (var s = 0; s < revealEls.length; s++) {
+      if (revealEls[s].getBoundingClientRect().top < vh) markVisible(revealEls[s]);
+    }
+
+    /* 리스트 항목은 그룹 순서대로 40~70ms씩 늦게 등장 */
+    var groups = document.querySelectorAll("[data-stagger]");
+    for (var g = 0; g < groups.length; g++) {
+      var step = parseInt(groups[g].getAttribute("data-stagger"), 10) || 55;
+      var idx = 0;
+      for (var c = groups[g].firstElementChild; c; c = c.nextElementSibling) {
+        if (!c.hasAttribute("data-reveal")) continue;
+        c.style.setProperty("--rd", (idx * step) + "ms");
+        idx++;
+      }
+    }
+
+    var all = function () {
+      for (var i = 0; i < revealEls.length; i++) markVisible(revealEls[i]);
+    };
+
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      all();
+      document.documentElement.classList.add("reveal-ready");
+      return;
+    }
+
+    var alive = false;
+    revealIO = new IntersectionObserver(function (entries) {
+      alive = true;
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) markVisible(entries[i].target);
+      }
+    }, { threshold: 0.12, rootMargin: "0px 0px -10% 0px" });
+
+    for (var j = 0; j < revealEls.length; j++) revealIO.observe(revealEls[j]);
+    document.documentElement.classList.add("reveal-ready");
+
+    /* 안전장치: 관찰이 아예 동작하지 않아도 숨은 채로 남기지 않는다 */
+    window.setTimeout(function () { if (!alive) all(); }, 1200);
+  }
+
+  initReveal();
 
   /* ==========================================================
      픽셀 배경 — 프레임마다 다시 그리는 트윙클 필드
@@ -1461,15 +1559,24 @@ body.modal-open{overflow:hidden}
     return r.height + r.top + 20;
   }
 
+  /* 문서 기준 레이아웃 위치 — 리빌의 translateY(transform)에 영향받지 않는다 */
+  function layoutTop(el) {
+    var y = 0;
+    while (el) { y += el.offsetTop; el = el.offsetParent; }
+    return y;
+  }
+
   var scrollRaf = null;
+  var scrollDone = null;
 
   function stopAutoScroll() {
     if (scrollRaf) { cancelAnimationFrame(scrollRaf); scrollRaf = null; }
+    scrollDone = null;
     document.documentElement.style.scrollBehavior = "";
   }
 
   /* 600~800ms ease-in-out 스크롤. reduce면 즉시 이동 */
-  function scrollToY(y) {
+  function scrollToY(y, onDone) {
     var max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     if (y > max) y = max;
     if (y < 0) y = 0;
@@ -1478,6 +1585,7 @@ body.modal-open{overflow:hidden}
     var dist = y - startY;
     if (reduceMotion || Math.abs(dist) < 2) {
       window.scrollTo(0, y);
+      if (onDone) onDone();
       return;
     }
     var dur = Math.min(800, Math.max(600, Math.abs(dist) * 0.55));
@@ -1490,15 +1598,42 @@ body.modal-open{overflow:hidden}
       if (p > 1) p = 1;
       var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
       window.scrollTo(0, Math.round(startY + dist * e));
-      if (p < 1) scrollRaf = requestAnimationFrame(step);
-      else { scrollRaf = null; root.style.scrollBehavior = ""; }
+      if (p < 1) {
+        scrollRaf = requestAnimationFrame(step);
+      } else {
+        scrollRaf = null;
+        root.style.scrollBehavior = "";
+        var done = scrollDone;
+        scrollDone = null;
+        if (done) done();
+      }
     }
+    scrollDone = onDone || null;
     scrollRaf = requestAnimationFrame(step);
   }
 
   function sectionY(sec) {
-    var top = sec.getBoundingClientRect().top + (window.pageYOffset || 0);
-    return Math.max(0, Math.round(top - headerClearance()));
+    return Math.max(0, Math.round(layoutTop(sec) - headerClearance()));
+  }
+
+  /* ----------------------------------------------------------
+     스크롤스파이 잠금 — 프로그램 스크롤 중에는 클릭한 항목만 활성
+     (이동 중 중간 섹션을 훔치며 밑줄이 깜박이던 문제의 원인)
+     ---------------------------------------------------------- */
+  var spyLocked = false;
+  var spyUnlockTimer = null;
+
+  function lockSpy() {
+    spyLocked = true;
+    if (spyUnlockTimer) window.clearTimeout(spyUnlockTimer);
+    spyUnlockTimer = window.setTimeout(function () { spyUnlockTimer = null; unlockSpy(); }, 1800);
+  }
+
+  function unlockSpy() {
+    if (spyUnlockTimer) { window.clearTimeout(spyUnlockTimer); spyUnlockTimer = null; }
+    if (!spyLocked) return;
+    spyLocked = false;
+    spy();
   }
 
   function setActive(link) {
@@ -1512,13 +1647,12 @@ body.modal-open{overflow:hidden}
   }
 
   function spy() {
-    if (!navSections.length) return;
+    if (spyLocked || !navSections.length) return;
     var y = window.pageYOffset || document.documentElement.scrollTop || 0;
     var line = y + headerClearance() + 24;
     var current = null;
     for (var i = 0; i < navSections.length; i++) {
-      var top = navSections[i].getBoundingClientRect().top + y;
-      if (top <= line) current = i;
+      if (layoutTop(navSections[i]) <= line) current = i;
     }
     /* 바닥에 닿으면 마지막 섹션을 활성으로 */
     if (y + window.innerHeight >= document.documentElement.scrollHeight - 4) current = navSections.length - 1;
@@ -1527,31 +1661,63 @@ body.modal-open{overflow:hidden}
 
   var spyRaf = null;
   window.addEventListener("scroll", function () {
-    if (spyRaf) return;
+    if (spyRaf || spyLocked) return;
     spyRaf = requestAnimationFrame(function () { spyRaf = null; spy(); });
   }, { passive: true });
 
-  for (var nl = 0; nl < navLinks.length; nl++) {
-    navLinks[nl].addEventListener("click", function (e) {
-      var href = this.getAttribute("href");
-      var sec = document.querySelector(href);
-      if (!sec) return;
-      e.preventDefault();
-      scrollToY(sectionY(sec));
-      setActive(this);
-      try { history.replaceState(null, "", href); } catch (err) {}
-      sec.setAttribute("tabindex", "-1");
-      try { sec.focus({ preventScroll: true }); } catch (err2) {}
-    });
+  function linkFor(sec) {
+    for (var i = 0; i < navSections.length; i++) if (navSections[i] === sec) return navLinks[i];
+    return null;
   }
 
-  /* 사용자가 직접 스크롤하면 자동 스크롤을 멈춘다 */
+  /* 페이지 안 앵커 이동: 도착할 섹션은 미리 보이게, 스파이는 잠그고 이동 */
+  function navigateTo(sec, href) {
+    var toTop = href === "#top";
+    if (!toTop) revealNow(sec);
+    lockSpy();
+    setActive(toTop ? null : linkFor(sec));
+    scrollToY(toTop ? 0 : sectionY(sec), unlockSpy);
+    try { history.replaceState(null, "", href); } catch (err) {}
+    if (!toTop) {
+      sec.setAttribute("tabindex", "-1");
+      try { sec.focus({ preventScroll: true }); } catch (err2) {}
+    }
+  }
+
+  /* 내비 메뉴·히어로 버튼·푸터 링크 등 페이지 안 앵커를 한 곳에서 처리 */
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var href = a.getAttribute("href");
+    if (!href || href.length < 2 || href.charAt(0) !== "#") return;
+    var sec;
+    try { sec = document.querySelector(href); } catch (err) { return; }
+    if (!sec) return;
+    if (href !== "#top" && linkFor(sec) === null) return; /* 내비 섹션·맨 위만 처리 */
+    e.preventDefault();
+    navigateTo(sec, href);
+  }, false);
+
+  /* 사용자가 직접 스크롤하면 자동 스크롤을 멈추고 스파이 잠금도 푼다 */
   (function cancelOnUserScroll() {
     var evs = ["wheel", "touchstart", "keydown"];
     for (var i = 0; i < evs.length; i++) {
-      window.addEventListener(evs[i], function () { if (scrollRaf) stopAutoScroll(); }, { passive: true });
+      window.addEventListener(evs[i], function () {
+        if (scrollRaf) stopAutoScroll();
+        if (spyLocked) unlockSpy();
+      }, { passive: true });
     }
   })();
+
+  /* 해시 주소로 바로 들어온 경우에도 그 섹션은 숨은 채로 도착하지 않게 */
+  (function revealHashTarget() {
+    if (!location.hash || location.hash.length < 2) return;
+    var hs;
+    try { hs = document.querySelector(location.hash); } catch (err) { hs = null; }
+    if (hs && linkFor(hs)) revealNow(hs);
+  })();
+
   spy();
 
   /* ==========================================================
