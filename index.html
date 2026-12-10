@@ -3,770 +3,860 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>2027 마인크래프트 약탈 서버</title>
-<meta name="description" content="친구들과 함께 여는 2027 마인크래프트 약탈 SMP. 2026년 12월 25일 오후 6시 00분 오픈." />
-<meta name="theme-color" content="#080A09" />
+<title>2027 마인크래프트 약탈 서버 · 2026.12.25 18:00 오픈</title>
+<meta name="description" content="2027 마인크래프트 약탈 서버. 2026년 12월 25일 오후 6시 00분 오픈. 첫 스폰은 5000 × 5000 블록 안 랜덤 스폰." />
+<meta name="theme-color" content="#0D0D0C" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="2027 마인크래프트 약탈 서버" />
-<meta property="og:description" content="채팅 없음, 로케이터 바 없음, 접속자 수 없음. 표지판 하나로 이어지는 약탈 SMP. 2026.12.25 18:00 오픈." />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080A09'/%3E%3Crect x='6' y='6' width='20' height='20' fill='none' stroke='%2335E08A' stroke-width='3'/%3E%3Crect x='13' y='13' width='6' height='6' fill='%23F2C14E'/%3E%3C/svg%3E" />
+<meta property="og:description" content="2026년 12월 25일 오후 6시 00분 오픈. 첫 스폰은 5000 × 5000 블록 안 랜덤 스폰. 채팅·탭 리스트·로케이터 바·접속자 수 없음." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230D0D0C'/%3E%3Crect x='6' y='6' width='12' height='12' fill='%23A4E238'/%3E%3Crect x='18' y='18' width='8' height='8' fill='%23A4E238' fill-opacity='.5'/%3E%3C/svg%3E" />
 
-<!-- Pretendard: CDN. 오프라인/차단 시 아래 폰트 스택(시스템 한글 폰트 + 모노스페이스)으로 자동 대체됩니다. -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-<link rel="stylesheet" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" media="print" onload="this.media='all'" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
 
 <style>
-/* ============ tokens ============ */
+/* ============================================================
+   tokens
+   ============================================================ */
 :root{
-  --bg:#080a09;
-  --bg-2:#0b0e0c;
-  --panel:#101412;
-  --panel-2:#141917;
-  --line:rgba(236,234,227,.09);
-  --line-strong:rgba(236,234,227,.18);
-  --ink:#eceae3;
-  --ink-2:#b6bdb6;
-  --ink-dim:#8b948d;
-  --ink-faint:#646d66;
-  --emerald:#35e08a;
-  --emerald-deep:#0f6b42;
-  --crimson:#ff4a5e;
-  --gold:#f2c14e;
-  --sans:"Pretendard Variable","Pretendard","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
-  --max:1180px;
-  --pad:clamp(18px,4.2vw,40px);
+  --bg:#0D0D0C;
+  --surface:#131312;
+  --surface-2:#171716;
+  --surface-3:#1C1C1B;
+  --surface-4:#222220;
+  --line:rgba(255,255,255,.09);
+  --line-2:rgba(255,255,255,.14);
+  --line-3:rgba(255,255,255,.2);
+  --ink:#FCFCFC;
+  --ink-2:#B7B9B3;
+  --ink-3:#8C8E87;
+  --ink-4:#6A6C65;
+  --lime:#A4E238;
+  --lime-dim:rgba(164,226,56,.14);
+  --lime-line:rgba(164,226,56,.34);
+  --sans:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r:4px;
+  --shell:1200px;
+  --pad:clamp(20px,4.2vw,44px);
+  --ease:cubic-bezier(.22,.72,.24,1);
 }
 
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 html,body{margin:0;padding:0}
 body{
   background:var(--bg);
   color:var(--ink);
   font-family:var(--sans);
-  font-size:16px;
-  line-height:1.65;
-  letter-spacing:-.01em;
-  overflow-x:hidden;
+  font-size:15px;
+  line-height:1.7;
+  letter-spacing:-.011em;
   -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
 }
-body::before{
-  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:
-    linear-gradient(to right,rgba(236,234,227,.032) 1px,transparent 1px),
-    linear-gradient(to bottom,rgba(236,234,227,.032) 1px,transparent 1px);
-  background-size:64px 64px;
-  mask-image:radial-gradient(120% 90% at 50% 0%,#000 12%,transparent 78%);
-  -webkit-mask-image:radial-gradient(120% 90% at 50% 0%,#000 12%,transparent 78%);
-}
-body::after{
-  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:
-    radial-gradient(58% 40% at 78% -6%,rgba(53,224,138,.13),transparent 70%),
-    radial-gradient(46% 34% at 8% 4%,rgba(255,74,94,.09),transparent 72%),
-    radial-gradient(90% 60% at 50% 108%,rgba(15,25,20,.9),transparent 70%);
-}
-main,header,footer{position:relative;z-index:1}
 a{color:inherit;text-decoration:none}
-::selection{background:rgba(53,224,138,.28);color:#fff}
-:focus-visible{outline:2px solid var(--emerald);outline-offset:3px}
+img,svg{display:block}
+button{font:inherit;color:inherit}
+::selection{background:rgba(164,226,56,.26);color:#fff}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:2px}
 
-.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+.shell{width:100%;max-width:var(--shell);margin-inline:auto;padding-inline:var(--pad)}
 .mono{font-family:var(--mono);font-variant-ligatures:none}
-.eyebrow{
-  font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;
-  color:var(--ink-dim);
-}
-.chip{
-  display:inline-flex;align-items:center;gap:7px;
-  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
-  padding:6px 10px;border:1px solid var(--line-strong);border-radius:2px;
-  color:var(--ink-2);background:rgba(236,234,227,.03);white-space:nowrap;
-}
-.dot{width:6px;height:6px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 3px rgba(53,224,138,.16)}
-.dot--gold{background:var(--gold);box-shadow:0 0 0 3px rgba(242,193,78,.16)}
+.tnum{font-variant-numeric:tabular-nums}
 
-/* ============ header ============ */
+.eyebrow{
+  margin:0;font-family:var(--mono);font-size:10.5px;font-weight:500;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--lime);
+  display:flex;align-items:center;gap:9px;
+}
+.eyebrow--dim{color:var(--ink-4)}
+.eyebrow::before{
+  content:"";width:5px;height:5px;background:var(--lime);flex:none;
+}
+.eyebrow--dim::before{background:var(--ink-4)}
+
+/* ============================================================
+   header
+   ============================================================ */
 .site-head{
-  position:sticky;top:0;z-index:40;
+  position:sticky;top:0;z-index:60;
+  background:rgba(13,13,12,.82);
   border-bottom:1px solid var(--line);
-  background:linear-gradient(to bottom,rgba(8,10,9,.92),rgba(8,10,9,.72));
-  backdrop-filter:saturate(140%) blur(14px);
-  -webkit-backdrop-filter:saturate(140%) blur(14px);
+  backdrop-filter:saturate(150%) blur(16px);
+  -webkit-backdrop-filter:saturate(150%) blur(16px);
 }
-.site-head .wrap{
-  height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;
-}
+.site-head .shell{height:66px;display:flex;align-items:center;justify-content:space-between;gap:18px}
 .brand{display:flex;align-items:center;gap:11px;min-width:0}
-.mark{
-  width:30px;height:30px;flex:none;display:grid;place-items:center;
-  border:1.5px solid var(--emerald);color:var(--emerald);
-  box-shadow:inset 0 0 14px rgba(53,224,138,.18);
+.brand-mark{color:var(--lime);flex:none}
+.brand-txt{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.brand-txt b{
+  font-size:14px;font-weight:750;letter-spacing:-.02em;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.mark svg{display:block}
-.brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
-.brand-txt b{font-size:13.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand-txt span{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;color:var(--ink-faint);text-transform:uppercase}
-.head-right{display:flex;align-items:center;gap:8px}
-.head-nav{display:flex;align-items:center;gap:22px;margin-right:8px}
-.head-nav a{font-size:13px;color:var(--ink-2);transition:color .18s}
+.brand-txt i{
+  font-style:normal;font-family:var(--mono);font-size:9px;font-weight:500;
+  letter-spacing:.2em;color:var(--ink-4);text-transform:uppercase;
+}
+.head-nav{display:flex;align-items:center;gap:26px}
+.head-nav a{font-size:13px;color:var(--ink-3);transition:color .18s}
 .head-nav a:hover{color:var(--ink)}
+
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  font-family:var(--sans);font-size:13.5px;font-weight:600;letter-spacing:-.01em;
-  padding:9px 15px;border-radius:2px;border:1px solid var(--line-strong);
-  background:rgba(236,234,227,.04);color:var(--ink);cursor:pointer;
-  transition:background .18s,border-color .18s,transform .18s,color .18s;
+  height:38px;padding:0 16px;border-radius:var(--r);
+  border:1px solid var(--line-2);background:var(--surface-3);
+  font-size:13px;font-weight:600;letter-spacing:-.01em;color:var(--ink);
+  cursor:pointer;white-space:nowrap;
+  transition:background .16s,border-color .16s,color .16s,transform .16s;
 }
-.btn:hover{background:rgba(236,234,227,.09);border-color:rgba(236,234,227,.3)}
+.btn:hover{background:var(--surface-4);border-color:var(--line-3)}
 .btn:active{transform:translateY(1px)}
 .btn--primary{
-  background:var(--emerald);border-color:var(--emerald);color:#04150c;font-weight:700;
-  box-shadow:0 10px 30px -14px rgba(53,224,138,.8);
+  background:var(--lime);border-color:var(--lime);color:#111708;font-weight:700;
 }
-.btn--primary:hover{background:#4bf09a;border-color:#4bf09a}
-.btn--notice{border-color:rgba(242,193,78,.42);color:var(--gold);background:rgba(242,193,78,.06)}
-.btn--notice:hover{background:rgba(242,193,78,.13);border-color:rgba(242,193,78,.6)}
-.btn svg{display:block}
+.btn--primary:hover{background:#B4ED4C;border-color:#B4ED4C}
+.btn--quiet{background:transparent;border-color:var(--line);color:var(--ink-2)}
+.btn--quiet:hover{background:rgba(255,255,255,.03);border-color:var(--line-2);color:var(--ink)}
+.btn svg{flex:none}
 
-/* ============ hero ============ */
-.hero{padding:clamp(44px,7vw,96px) 0 clamp(30px,4vw,48px);position:relative}
-.hero-grid{
-  display:grid;grid-template-columns:1.08fr .92fr;
-  gap:clamp(28px,4.4vw,64px);align-items:stretch;
+/* ============================================================
+   hero
+   ============================================================ */
+.hero{padding:clamp(26px,4.2vw,52px) 0 0}
+
+.hero-card{
+  border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 88% -20%,rgba(164,226,56,.09),transparent 62%),
+    linear-gradient(180deg,#161615,#111110);
 }
-.hero-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:clamp(18px,2.6vw,28px)}
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr}
+.hero-copy{
+  padding:clamp(26px,4.2vw,54px);
+  display:flex;flex-direction:column;justify-content:center;min-width:0;
+}
 .hero h1{
-  margin:0;font-weight:800;letter-spacing:-.03em;line-height:1.14;
-  font-size:clamp(42px,6.9vw,94px);
+  margin:clamp(18px,2.4vw,26px) 0 0;
+  font-size:clamp(38px,5.6vw,68px);
+  font-weight:850;line-height:1.08;letter-spacing:-.042em;
 }
-.hero h1 .l1{display:block;font-family:var(--mono);font-weight:700;letter-spacing:.02em;
-  font-size:clamp(15px,1.55vw,19px);color:var(--ink-dim);margin-bottom:clamp(12px,1.6vw,18px)}
-.hero h1 .l2{display:block;white-space:nowrap}
-.hero h1 em{
-  font-style:normal;color:var(--emerald);
-  position:relative;
+.hero h1 span{display:block}
+.hero h1 .accent{color:var(--lime)}
+.lede{
+  margin:clamp(18px,2.4vw,24px) 0 0;max-width:46ch;
+  font-size:clamp(14px,1.2vw,15.5px);line-height:1.78;color:var(--ink-2);
 }
-.hero h1 em::after{
-  content:"";position:absolute;left:0;right:.06em;bottom:-.1em;height:clamp(4px,.55vw,7px);
-  background:linear-gradient(90deg,var(--emerald),rgba(53,224,138,.05));
-  opacity:.5;
-}
-.hero-sub{
-  margin:clamp(20px,2.6vw,30px) 0 0;max-width:34ch;
-  font-size:clamp(14.5px,1.35vw,17px);line-height:1.72;color:var(--ink-2);
-}
-.hero-sub b{color:var(--ink);font-weight:600}
-.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(22px,3vw,32px)}
+.lede b{color:var(--ink);font-weight:650}
+.hero-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:clamp(22px,3vw,30px)}
 
-/* countdown */
-.count{
-  margin-top:clamp(30px,4vw,42px);
-  border:1px solid var(--line);
-  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008));
-  padding:clamp(14px,1.8vw,18px);
-  position:relative;
+/* status panel */
+.hero-side{
+  border-left:1px solid var(--line);
+  background:var(--surface-2);
+  padding:clamp(18px,2.6vw,30px);
+  display:flex;align-items:center;
 }
-.count::before{
-  content:"";position:absolute;left:-1px;top:-1px;width:34%;height:2px;background:var(--emerald);
+.panel{width:100%;border:1px solid var(--line-2);border-radius:var(--r);background:#121211;overflow:hidden}
+.panel-bar{
+  display:flex;align-items:center;gap:10px;
+  padding:11px 14px;border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,.022);
 }
-.count-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.count-head .label{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--ink-faint)}
-.count-head .dday{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--emerald);letter-spacing:.08em}
-.count-cells{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.cell{
-  background:var(--panel);border:1px solid var(--line);
-  padding:10px 6px 9px;text-align:center;
+.dots{display:flex;gap:4px;flex:none}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.22);display:block}
+.dots i:first-child{background:var(--lime)}
+.panel-bar b{
+  font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.2em;
+  color:var(--ink-3);text-transform:uppercase;
 }
-.cell b{display:block;font-family:var(--mono);font-weight:700;font-size:clamp(20px,2.7vw,30px);
-  line-height:1.1;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
-.cell span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--ink-faint);margin-top:5px}
-.count-foot{margin-top:11px;font-size:12px;color:var(--ink-dim);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.count-foot b{color:var(--ink);font-weight:600;font-family:var(--mono);letter-spacing:.02em;font-size:12.5px}
+.panel-bar .tag{
+  margin-left:auto;font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.16em;
+  color:var(--lime);border:1px solid var(--lime-line);background:var(--lime-dim);
+  padding:2px 6px;border-radius:2px;text-transform:uppercase;white-space:nowrap;
+}
+.panel-grid{display:grid;grid-template-columns:1fr 1fr}
+.pcell{padding:14px 14px 15px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pcell:nth-child(2n){border-right:0}
+.pcell span{
+  display:block;font-family:var(--mono);font-size:9px;font-weight:500;letter-spacing:.18em;
+  color:var(--ink-4);text-transform:uppercase;
+}
+.pcell b{
+  display:block;margin-top:7px;font-size:15px;font-weight:700;letter-spacing:-.02em;
+  color:var(--ink);line-height:1.3;
+}
+.pcell b.sm{font-size:13px;font-weight:650;letter-spacing:-.01em}
+.pcell--hl b{color:var(--lime)}
+.prow{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  padding:12px 14px;border-bottom:1px solid var(--line);
+}
+.prow span{
+  font-family:var(--mono);font-size:9px;font-weight:500;letter-spacing:.18em;
+  color:var(--ink-4);text-transform:uppercase;flex:none;
+}
+.prow b{font-size:13px;font-weight:700;color:var(--ink);letter-spacing:-.01em;text-align:right}
+.panel-foot{padding:12px 14px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.seg{display:flex;gap:3px;flex:1;min-width:96px}
+.seg i{height:5px;flex:1;border-radius:1px;background:rgba(255,255,255,.1)}
+.seg i.on{background:var(--lime)}
+.panel-foot small{
+  font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--ink-4);
+  text-transform:uppercase;white-space:nowrap;
+}
 
-/* coord card */
-.map-card{
-  border:1px solid var(--line);background:var(--panel);position:relative;overflow:hidden;
-  display:flex;flex-direction:column;
+/* countdown strip */
+.stats{border-top:1px solid var(--line);background:rgba(255,255,255,.012)}
+.stats-head{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding:12px clamp(16px,2.6vw,26px);border-bottom:1px solid var(--line);
 }
-.map-card::after{
-  content:"";position:absolute;right:-1px;bottom:-1px;width:56px;height:56px;
-  background:linear-gradient(135deg,transparent 50%,rgba(53,224,138,.12) 50%);
-  pointer-events:none;
+.stats-head .lbl{
+  font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.22em;
+  color:var(--ink-4);text-transform:uppercase;
 }
-.map-top{display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:12px 14px;border-bottom:1px solid var(--line)}
-.map-top span{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--ink-faint);text-transform:uppercase}
-.map-top b{font-family:var(--mono);font-size:11.5px;color:var(--emerald);letter-spacing:.06em}
-.map-body{position:relative;flex:1;min-height:230px;background:
-  radial-gradient(70% 70% at 50% 45%,rgba(53,224,138,.09),transparent 72%),
-  var(--bg-2);
+.stats-head .when{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--ink-3)}
+.stats-head .when b{color:var(--ink);font-weight:600}
+.stats-head .dday{
+  font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.14em;
+  color:var(--lime);border:1px solid var(--lime-line);background:var(--lime-dim);
+  padding:3px 8px;border-radius:2px;
 }
-.map-body svg{display:block;width:100%;height:100%}
-.map-tag{
-  position:absolute;left:14px;bottom:12px;display:flex;flex-direction:column;gap:2px;
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.sc{padding:clamp(16px,2.4vw,24px) clamp(14px,2.4vw,26px);border-right:1px solid var(--line)}
+.sc:last-child{border-right:0}
+.sc b{
+  display:block;font-size:clamp(30px,4.4vw,48px);font-weight:750;line-height:1;
+  letter-spacing:-.04em;color:var(--ink);
 }
-.map-tag b{font-family:var(--mono);font-size:12px;color:var(--ink);letter-spacing:.06em}
-.map-tag span{font-size:11px;color:var(--ink-dim)}
-.map-side{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:12px 14px;border-top:1px solid var(--line);
+.sc span{
+  display:block;margin-top:9px;font-family:var(--mono);font-size:9px;font-weight:500;
+  letter-spacing:.2em;color:var(--ink-4);text-transform:uppercase;
 }
-.map-side p{margin:0;font-size:11.5px;color:var(--ink-dim);line-height:1.5}
-.map-side .st{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--crimson)}
+.stats.is-open .sc b{color:var(--lime)}
 
-/* ============ ticker ============ */
-.ticker{
+/* hatch divider */
+.hatch{
+  height:30px;margin-top:clamp(26px,3.4vw,40px);
   border-block:1px solid var(--line);
-  background:rgba(255,255,255,.018);
-  overflow:hidden;position:relative;
-  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  background:
+    repeating-linear-gradient(-45deg,rgba(255,255,255,.05) 0 1px,transparent 1px 7px),
+    #0B0B0A;
 }
-.ticker-track{
-  display:flex;width:max-content;animation:slide 46s linear infinite;
-}
-.ticker-track > div{display:flex;align-items:center;flex:none}
-.ticker-item{
-  display:inline-flex;align-items:center;gap:10px;padding:13px 0;
-  font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim);
-}
-.ticker-item + .ticker-item{margin-left:30px}
-.ticker-item i{width:5px;height:5px;background:var(--emerald);opacity:.75;display:block;transform:rotate(45deg)}
-.ticker-item em{font-style:normal;color:var(--ink);letter-spacing:.14em}
-@keyframes slide{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 
-/* ============ sections ============ */
-.section{padding:clamp(56px,8vw,110px) 0}
-.sec-head{display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3vw,34px);align-items:start;
-  border-top:1px solid var(--line-strong);padding-top:clamp(20px,2.6vw,28px)}
-.sec-num{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;color:var(--ink-faint);padding-top:8px}
-.sec-head h2{
-  margin:0;font-size:clamp(27px,3.9vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1.14;
+/* ============================================================
+   sections
+   ============================================================ */
+.section{padding:clamp(52px,6.6vw,92px) 0}
+.section + .section{border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,3.4vw,48px);align-items:end}
+.sec-head .idx{
+  display:flex;align-items:center;gap:12px;margin-bottom:14px;
 }
-.sec-head h2 span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;
-  color:var(--ink-faint);text-transform:uppercase;font-weight:500;margin-top:12px}
-.sec-head p{margin:14px 0 0;max-width:56ch;color:var(--ink-dim);font-size:14px}
+.sec-head .idx i{
+  font-style:normal;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;
+  color:var(--ink-4);
+}
+.sec-head .idx em{
+  font-style:normal;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.22em;
+  color:var(--lime);text-transform:uppercase;
+}
+.sec-head h2{
+  margin:0;font-size:clamp(26px,3.5vw,42px);font-weight:800;line-height:1.14;letter-spacing:-.038em;
+}
+.sec-head .desc{margin:0;font-size:14px;line-height:1.8;color:var(--ink-3);max-width:52ch}
 
 /* devlog */
-.devlog{margin-top:clamp(26px,3.4vw,40px);border-top:1px solid var(--line)}
+.log{margin:clamp(26px,3.4vw,40px) 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
 .log-row{
-  display:grid;grid-template-columns:48px 1fr auto;gap:clamp(12px,2vw,26px);
-  align-items:start;padding:clamp(16px,2vw,22px) 0;border-bottom:1px solid var(--line);
-  transition:background .2s,padding-left .2s;
+  display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:clamp(10px,2vw,24px);
+  align-items:start;padding:clamp(18px,2.2vw,24px) 6px;
+  border-bottom:1px solid var(--line);
+  transition:background .2s;
 }
-.log-row:hover{background:linear-gradient(90deg,rgba(53,224,138,.055),transparent 62%)}
-.log-row:hover .log-num{color:var(--emerald)}
+.log-row:hover{background:linear-gradient(90deg,rgba(164,226,56,.045),transparent 58%)}
 .log-num{
-  font-family:var(--mono);font-size:12px;font-weight:500;color:var(--ink-faint);
-  padding-top:5px;letter-spacing:.06em;transition:color .2s;
+  font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;
+  color:var(--ink-4);padding-top:4px;transition:color .2s;
 }
-.log-main{min-width:0}
-.log-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.log-title h3{margin:0;font-size:clamp(15.5px,1.6vw,18.5px);font-weight:650;letter-spacing:-.02em;line-height:1.45}
-.log-title .en{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--ink-faint);text-transform:uppercase}
-.log-note{margin:7px 0 0;font-size:13px;color:var(--ink-dim);line-height:1.6}
-.log-note .mono{color:var(--ink-2);font-size:12.5px}
+.log-row:hover .log-num{color:var(--lime)}
+.log-body{min-width:0}
+.log-body h3{
+  margin:0;font-size:clamp(15px,1.4vw,17px);font-weight:650;letter-spacing:-.022em;line-height:1.5;
+  display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+}
+.log-body h3 .en{
+  font-family:var(--mono);font-size:9px;font-weight:500;letter-spacing:.18em;
+  color:var(--ink-4);text-transform:uppercase;
+}
+.log-body p{margin:6px 0 0;font-size:13px;line-height:1.65;color:var(--ink-3)}
+.log-body p .mono{color:var(--ink-2);font-size:12px}
 .log-state{
-  font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--gold);
-  border:1px solid rgba(242,193,78,.3);background:rgba(242,193,78,.055);
-  padding:5px 8px;white-space:nowrap;text-transform:uppercase;margin-top:2px;
+  font-family:var(--mono);font-size:9px;font-weight:500;letter-spacing:.16em;
+  color:var(--ink-3);border:1px solid var(--line-2);background:rgba(255,255,255,.025);
+  padding:4px 8px;border-radius:2px;white-space:nowrap;text-transform:uppercase;margin-top:2px;
 }
 
-.notice-strip{
-  margin-top:clamp(22px,3vw,30px);
-  border:1px dashed rgba(242,193,78,.42);
-  background:linear-gradient(90deg,rgba(242,193,78,.075),rgba(242,193,78,.02));
-  padding:clamp(14px,2vw,18px) clamp(14px,2vw,20px);
-  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+.note{
+  margin-top:clamp(20px,2.6vw,28px);
+  border:1px solid var(--line-2);border-left:2px solid var(--lime);border-radius:0 var(--r) var(--r) 0;
+  background:linear-gradient(90deg,rgba(164,226,56,.07),rgba(164,226,56,.015));
+  padding:clamp(14px,2vw,20px) clamp(16px,2.4vw,24px);
+  display:flex;align-items:center;gap:clamp(12px,2vw,20px);flex-wrap:wrap;
 }
-.notice-strip .tag{
-  font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:#1a1408;background:var(--gold);
-  padding:4px 8px;font-weight:700;text-transform:uppercase;white-space:nowrap;
+.note .tag{
+  font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.2em;
+  color:#111708;background:var(--lime);padding:3px 7px;border-radius:2px;text-transform:uppercase;
+  flex:none;
 }
-.notice-strip b{font-size:clamp(14.5px,1.7vw,17px);font-weight:700;letter-spacing:-.02em}
-.notice-strip p{margin:0;font-size:12.5px;color:var(--ink-dim);flex:1;min-width:200px}
-.notice-strip p .mono{color:var(--ink-2)}
+.note b{font-size:clamp(14px,1.4vw,16px);font-weight:700;letter-spacing:-.02em}
+.note p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink-3);flex:1;min-width:200px}
+.note p .mono{color:var(--ink-2)}
 
 /* schedule */
-.sched{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(24px,4vw,52px);margin-top:clamp(26px,3.4vw,40px)}
-.sched-main{
-  border:1px solid var(--line-strong);background:
-    radial-gradient(120% 90% at 100% 0%,rgba(53,224,138,.10),transparent 62%),
-    linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
-  padding:clamp(20px,3vw,30px);position:relative;overflow:hidden;align-self:start;
+.sched{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(18px,2.6vw,28px);margin-top:clamp(26px,3.4vw,40px)}
+.launch{
+  border:1px solid var(--line-2);border-radius:var(--r);
+  background:
+    radial-gradient(100% 120% at 100% 0%,rgba(164,226,56,.1),transparent 60%),
+    var(--surface-2);
+  padding:clamp(22px,3vw,32px);
+  display:flex;flex-direction:column;
 }
-.sched-main::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:
-    linear-gradient(to right,rgba(236,234,227,.05) 1px,transparent 1px),
-    linear-gradient(to bottom,rgba(236,234,227,.05) 1px,transparent 1px);
-  background-size:22px 22px;
-  mask-image:radial-gradient(90% 80% at 80% 10%,#000,transparent 74%);
-  -webkit-mask-image:radial-gradient(90% 80% at 80% 10%,#000,transparent 74%);
-  opacity:.55;
+.launch .lbl{
+  font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.22em;
+  color:var(--lime);text-transform:uppercase;
 }
-.sched-main > *{position:relative}
-.sched-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--emerald);text-transform:uppercase}
-.sched-date{
-  font-family:var(--mono);font-weight:700;letter-spacing:-.03em;line-height:1;
-  font-size:clamp(38px,6vw,60px);margin:14px 0 0;font-variant-numeric:tabular-nums;
+.launch .date{
+  margin:16px 0 0;font-size:clamp(32px,4.6vw,50px);font-weight:800;line-height:1;
+  letter-spacing:-.045em;font-variant-numeric:tabular-nums;
 }
-.sched-date small{font-size:.36em;letter-spacing:.06em;color:var(--ink-dim);font-weight:500;margin-left:.4em}
-.sched-time{
-  display:flex;align-items:baseline;gap:10px;margin-top:10px;padding-bottom:18px;border-bottom:1px solid var(--line);
+.launch .date small{
+  font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.16em;
+  color:var(--ink-4);margin-left:.6em;vertical-align:middle;
 }
-.sched-time b{font-size:clamp(20px,2.4vw,26px);font-weight:700;letter-spacing:-.03em}
-.sched-time span{font-family:var(--mono);font-size:11px;color:var(--ink-faint);letter-spacing:.14em}
-.sched-meta{display:grid;gap:10px;margin-top:18px}
-.sched-meta div{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-2)}
-.sched-meta i{
-  font-family:var(--mono);font-style:normal;font-size:9.5px;color:var(--ink-faint);
-  border:1px solid var(--line);padding:2px 5px;letter-spacing:.1em;margin-top:2px;flex:none;
+.launch .time{
+  display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  margin-top:14px;padding-bottom:18px;border-bottom:1px solid var(--line);
 }
-.sched-main .btn{margin-top:20px;width:100%}
+.launch .time b{font-size:clamp(19px,2.2vw,24px);font-weight:750;letter-spacing:-.03em}
+.launch .time span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ink-4)}
+.launch ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:11px}
+.launch li{display:flex;gap:11px;align-items:flex-start;font-size:13px;line-height:1.55;color:var(--ink-2)}
+.launch li i{
+  font-style:normal;font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.1em;
+  color:var(--ink-4);border:1px solid var(--line);padding:2px 5px;border-radius:2px;
+  flex:none;margin-top:2px;
+}
+.launch li b{color:var(--ink);font-weight:650}
+.launch .btn{margin-top:auto;align-self:flex-start;margin-top:22px}
 
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
-.card{
-  border:1px solid var(--line);background:var(--panel);padding:clamp(15px,2vw,19px);
-  display:flex;flex-direction:column;gap:8px;min-height:132px;
-  transition:border-color .2s,background .2s,transform .2s;
+.tl{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.tl-row{
+  display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;
+  padding:16px clamp(14px,2vw,22px);border-bottom:1px solid var(--line);
 }
-.card:hover{border-color:rgba(53,224,138,.34);background:var(--panel-2);transform:translateY(-2px)}
-.card .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--ink-faint);text-transform:uppercase}
-.card h3{margin:0;font-size:15px;font-weight:650;letter-spacing:-.02em;line-height:1.4}
-.card p{margin:0;font-size:12.5px;color:var(--ink-dim);line-height:1.62}
-.card .v{font-family:var(--mono);font-size:13px;color:var(--emerald);letter-spacing:.02em;margin-top:auto}
-.card--wide{grid-column:1 / -1;min-height:0}
-.card--accent{border-color:rgba(255,74,94,.3);background:linear-gradient(160deg,rgba(255,74,94,.075),var(--panel) 62%)}
-.card--accent .k{color:rgba(255,74,94,.85)}
+.tl-row:last-child{border-bottom:0}
+.tl-row .d{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink-4)}
+.tl-row .t{font-size:13.5px;color:var(--ink-2);letter-spacing:-.01em}
+.tl-row .s{
+  font-family:var(--mono);font-size:9px;font-weight:500;letter-spacing:.16em;
+  color:var(--ink-4);text-transform:uppercase;white-space:nowrap;
+}
+.tl-row.is-key{background:linear-gradient(90deg,rgba(164,226,56,.05),transparent 70%)}
+.tl-row.is-key .d{color:var(--lime)}
+.tl-row.is-key .t{color:var(--ink);font-weight:650}
+.tl-row.is-key .s{color:var(--lime)}
 
-/* timeline */
-.time-line{grid-column:1 / -1;display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--line);
-  background:var(--panel);padding:4px 16px}
-.tl-item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:13px 0;
-  border-bottom:1px solid var(--line);font-size:13px}
-.tl-item:last-child{border-bottom:0}
-.tl-item .d{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-faint)}
-.tl-item .t{color:var(--ink-2)}
-.tl-item.now .d{color:var(--gold)}
-.tl-item.now .t{color:var(--ink);font-weight:600}
-.tl-item .s{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--ink-faint)}
-.tl-item.now .s{color:var(--gold)}
+/* notice block */
+.notice-block{
+  margin-top:clamp(18px,2.4vw,24px);
+  border:1px solid var(--line);border-radius:var(--r);background:var(--surface);
+  padding:clamp(18px,2.4vw,26px);
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(14px,2vw,24px);align-items:center;
+}
+.notice-block .nb-t{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.notice-block .nb-t .tag{
+  font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.18em;
+  color:var(--lime);border:1px solid var(--lime-line);background:var(--lime-dim);
+  padding:3px 7px;border-radius:2px;text-transform:uppercase;
+}
+.notice-block h3{margin:0;font-size:14.5px;font-weight:700;letter-spacing:-.02em}
+.notice-block p{margin:8px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink-3)}
 
-/* footer */
-.site-foot{border-top:1px solid var(--line);padding:clamp(30px,4vw,44px) 0 40px;margin-top:clamp(20px,4vw,40px)}
-.foot-grid{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.foot-grid .brand-txt b{font-size:13px}
-.foot-note{margin-top:10px;font-size:11.5px;color:var(--ink-faint);max-width:38ch;line-height:1.7}
-.foot-meta{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--ink-faint);
-  display:flex;flex-direction:column;gap:6px;text-align:right}
-@media (max-width:600px){.foot-meta{text-align:left}}
+/* spawn */
+.spawn{display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(24px,3.6vw,52px);align-items:center;margin-top:clamp(22px,3vw,32px)}
+.spawn-main{border-left:2px solid var(--lime);padding-left:clamp(18px,2.4vw,28px)}
+.spawn-num{
+  margin:12px 0 0;font-size:clamp(40px,7.4vw,86px);font-weight:800;line-height:1;
+  letter-spacing:-.055em;font-variant-numeric:tabular-nums;color:var(--ink);
+}
+.spawn-num span{color:var(--lime);font-weight:600;padding-inline:.06em}
+.spawn-sub{
+  margin:14px 0 0;font-family:var(--mono);font-size:10.5px;font-weight:500;
+  letter-spacing:.2em;color:var(--ink-3);text-transform:uppercase;
+}
+.spawn-main p.body{margin:16px 0 0;font-size:13.5px;line-height:1.8;color:var(--ink-3);max-width:44ch}
+.spawn-main p.body b{color:var(--ink-2);font-weight:650}
+.facts{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.fact{padding:clamp(14px,1.8vw,20px);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fact:nth-child(2n){border-right:0}
+.fact:nth-last-child(-n+2){border-bottom:0}
+.fact span{
+  display:block;font-family:var(--mono);font-size:9px;font-weight:500;letter-spacing:.18em;
+  color:var(--ink-4);text-transform:uppercase;
+}
+.fact b{display:block;margin-top:7px;font-size:15px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.fact b.dim{color:var(--ink-2);font-weight:650;font-size:13.5px}
+.fact--hl b{color:var(--lime)}
 
-/* ============ modal ============ */
+/* ============================================================
+   footer
+   ============================================================ */
+.site-foot{border-top:1px solid var(--line);padding:clamp(30px,4vw,44px) 0 clamp(34px,4vw,46px)}
+.foot{display:flex;align-items:flex-start;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.foot-note{margin:12px 0 0;font-size:12px;line-height:1.75;color:var(--ink-4);max-width:40ch}
+.foot-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px;text-align:right}
+.foot-meta{display:flex;flex-direction:column;gap:6px}
+.foot-meta span{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--ink-4);
+  text-transform:uppercase;
+}
+.foot-link{
+  font-size:12px;color:var(--ink-3);border-bottom:1px solid var(--line-2);
+  padding-bottom:1px;transition:color .18s,border-color .18s;
+}
+.foot-link:hover{color:var(--lime);border-color:var(--lime-line)}
+
+/* ============================================================
+   modal
+   ============================================================ */
 .modal{
-  position:fixed;inset:0;z-index:100;display:grid;place-items:center;
-  padding:clamp(16px,4vw,32px);
-  background:rgba(4,6,5,.72);
-  backdrop-filter:blur(10px) saturate(120%);
-  -webkit-backdrop-filter:blur(10px) saturate(120%);
-  opacity:0;visibility:hidden;transition:opacity .24s ease,visibility .24s;
+  position:fixed;inset:0;z-index:120;display:grid;place-items:center;
+  padding:clamp(14px,4vw,32px);
+  background:rgba(6,6,5,.74);
+  backdrop-filter:blur(9px) saturate(120%);
+  -webkit-backdrop-filter:blur(9px) saturate(120%);
+  opacity:0;visibility:hidden;
+  transition:opacity .22s var(--ease),visibility .22s;
 }
 .modal[data-open="true"]{opacity:1;visibility:visible}
 .modal-card{
-  width:min(560px,100%);max-height:calc(100dvh - 40px);overflow:auto;
-  background:linear-gradient(180deg,#121714,#0c100e);
-  border:1px solid rgba(236,234,227,.16);
-  box-shadow:0 40px 120px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.02) inset;
-  transform:translateY(14px) scale(.985);opacity:.6;
-  transition:transform .28s cubic-bezier(.2,.7,.2,1),opacity .28s;
+  width:min(548px,100%);max-height:calc(100dvh - 34px);overflow:auto;
+  background:linear-gradient(180deg,#171716,#101010);
+  border:1px solid var(--line-3);border-radius:var(--r);
+  box-shadow:0 40px 120px -28px rgba(0,0,0,.92);
+  transform:translateY(12px) scale(.99);opacity:.5;
+  transition:transform .26s var(--ease),opacity .26s var(--ease);
   position:relative;
 }
 .modal[data-open="true"] .modal-card{transform:none;opacity:1}
-.modal-card::before{
-  content:"";position:absolute;left:0;right:0;top:0;height:3px;
-  background:linear-gradient(90deg,var(--gold),rgba(242,193,78,.18) 62%,transparent);
+.modal-card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--lime)}
+.modal-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:clamp(18px,2.6vw,24px) clamp(18px,2.8vw,26px) 0;
 }
-.modal-head{padding:clamp(22px,3.4vw,30px) clamp(20px,3.4vw,30px) 0;display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
-.modal-eyebrow{display:flex;align-items:center;gap:9px}
+.modal-eyebrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .modal-eyebrow .tag{
-  font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:#1a1408;background:var(--gold);
-  padding:3px 7px;font-weight:700;text-transform:uppercase;
+  font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.2em;
+  color:#111708;background:var(--lime);padding:3px 7px;border-radius:2px;text-transform:uppercase;
 }
-.modal-eyebrow span{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--ink-faint);text-transform:uppercase}
+.modal-eyebrow .dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--ink-4);text-transform:uppercase}
 .modal-x{
   flex:none;width:32px;height:32px;display:grid;place-items:center;cursor:pointer;
-  background:transparent;border:1px solid var(--line);color:var(--ink-dim);border-radius:2px;
-  transition:color .18s,border-color .18s,background .18s;
+  background:transparent;border:1px solid var(--line);border-radius:var(--r);color:var(--ink-3);
+  transition:color .16s,border-color .16s,background .16s;
 }
-.modal-x:hover{color:var(--ink);border-color:var(--line-strong);background:rgba(255,255,255,.05)}
-.modal-body{padding:14px clamp(20px,3.4vw,30px) 0}
+.modal-x:hover{color:var(--ink);border-color:var(--line-2);background:rgba(255,255,255,.04)}
+.modal-body{padding:16px clamp(18px,2.8vw,26px) 0}
 .modal-body h2{
-  margin:14px 0 0;font-size:clamp(21px,2.8vw,26px);font-weight:800;letter-spacing:-.035em;line-height:1.28;
+  margin:0;font-size:clamp(20px,2.6vw,25px);font-weight:800;line-height:1.3;letter-spacing:-.035em;
 }
-.modal-body h2 em{font-style:normal;color:var(--gold)}
-.modal-body p{margin:14px 0 0;font-size:13.5px;line-height:1.78;color:var(--ink-2)}
-.modal-body p b{color:var(--ink);font-weight:600}
-.modal-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
-.fact{border:1px solid var(--line);background:rgba(255,255,255,.025);padding:11px 12px}
-.fact span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--ink-faint);text-transform:uppercase}
-.fact b{display:block;font-family:var(--mono);font-size:12.5px;color:var(--ink);margin-top:5px;letter-spacing:.01em}
-.fact--hl{border-color:rgba(242,193,78,.34);background:rgba(242,193,78,.06)}
-.fact--hl b{color:var(--gold)}
+.modal-body h2 em{font-style:normal;color:var(--lime)}
+.modal-body p{margin:13px 0 0;font-size:13px;line-height:1.8;color:var(--ink-2)}
+.modal-body p b{color:var(--ink);font-weight:650}
+.modal-facts{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:18px;background:rgba(255,255,255,.014)}
+.mfact{padding:11px 13px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mfact:nth-child(2n){border-right:0}
+.mfact:nth-last-child(-n+2){border-bottom:0}
+.mfact span{
+  display:block;font-family:var(--mono);font-size:8.5px;font-weight:500;letter-spacing:.18em;
+  color:var(--ink-4);text-transform:uppercase;
+}
+.mfact b{display:block;margin-top:5px;font-size:12.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.mfact--hl b{color:var(--lime)}
 .modal-foot{
-  margin-top:20px;padding:16px clamp(20px,3.4vw,30px) clamp(18px,2.6vw,24px);
+  margin-top:20px;padding:inherit;padding:16px clamp(18px,2.8vw,26px) clamp(18px,2.4vw,22px);
   border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;
   gap:12px;flex-wrap:wrap;
 }
-.today-hide{
-  display:inline-flex;align-items:center;gap:9px;font-size:12.5px;color:var(--ink-dim);
-  cursor:pointer;user-select:none;
-}
-.today-hide input{
-  appearance:none;-webkit-appearance:none;width:16px;height:16px;flex:none;margin:0;
-  border:1px solid var(--line-strong);background:rgba(255,255,255,.03);border-radius:1px;
-  cursor:pointer;position:relative;transition:border-color .18s,background .18s;
-}
-.today-hide input:checked{background:var(--emerald);border-color:var(--emerald)}
-.today-hide input:checked::after{
-  content:"";position:absolute;left:4px;top:1px;width:5px;height:9px;
-  border:solid #04150c;border-width:0 2px 2px 0;transform:rotate(42deg);
-}
+.today-hide{display:inline-flex;align-items:center;gap:9px;font-size:12px;color:var(--ink-3);cursor:pointer;user-select:none}
 .today-hide:hover{color:var(--ink-2)}
-
+.today-hide input{
+  appearance:none;-webkit-appearance:none;width:15px;height:15px;flex:none;margin:0;
+  border:1px solid var(--line-3);background:rgba(255,255,255,.04);border-radius:2px;
+  cursor:pointer;position:relative;transition:background .16s,border-color .16s;
+}
+.today-hide input:checked{background:var(--lime);border-color:var(--lime)}
+.today-hide input:checked::after{
+  content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;
+  border:solid #111708;border-width:0 2px 2px 0;transform:rotate(42deg);
+}
+.modal-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 body.modal-open{overflow:hidden}
 
-/* ============ responsive ============ */
-@media (max-width:980px){
-  .hero-grid{grid-template-columns:1fr;align-items:start}
-  .map-card{order:2;min-height:0}
-  .map-body{flex:none;aspect-ratio:16/10;min-height:200px}
-  .sched{grid-template-columns:1fr}
-  .hero-sub{max-width:44ch}
+/* ============================================================
+   responsive
+   ============================================================ */
+@media (max-width:1000px){
   .head-nav{display:none}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-side{border-left:0;border-top:1px solid var(--line)}
+  .sec-head{grid-template-columns:1fr;gap:14px;align-items:start}
+  .sched{grid-template-columns:1fr}
+  .spawn{grid-template-columns:1fr;gap:24px}
 }
-@media (max-width:620px){
-  .site-head .wrap{height:58px}
-  .brand-txt span{display:none}
-  .brand-txt b{font-size:12.5px}
-  .btn{padding:8px 12px;font-size:12.5px}
-  .hero{padding-top:34px}
-  .hero-actions .btn{flex:1}
-  .count-cells{gap:6px}
-  .cell{padding:9px 4px 8px}
-  .log-row{grid-template-columns:32px 1fr;gap:10px}
-  .log-state{grid-column:2;justify-self:start;margin-top:6px}
-  .log-num{padding-top:3px;font-size:11px}
-  .cards{grid-template-columns:1fr}
-  .modal-facts{grid-template-columns:1fr}
-  .sec-head{grid-template-columns:1fr;gap:10px}
-  .sec-num{padding-top:0}
-  .tl-item{grid-template-columns:52px 1fr;row-gap:2px}
-  .tl-item .s{grid-column:2}
-  .modal-foot{flex-direction:column-reverse;align-items:stretch}
-  .modal-foot .btn{width:100%}
+@media (max-width:640px){
+  body{font-size:14.5px}
+  .site-head .shell{height:58px}
+  .brand-txt b{font-size:13px}
+  .brand-txt i{display:none}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .sc{border-bottom:1px solid var(--line)}
+  .sc:nth-child(2n){border-right:0}
+  .sc:nth-last-child(-n+2){border-bottom:0}
+  .stats-head{padding:11px 16px}
+  .stats-head .when{font-size:9.5px}
+  .log-row{grid-template-columns:30px minmax(0,1fr);row-gap:8px;padding-block:16px}
+  .log-state{grid-column:2;justify-self:start;margin-top:2px}
+  .log-body h3 .en{display:none}
+  .hero-actions .btn{flex:1;min-width:0}
+  .notice-block{grid-template-columns:1fr;align-items:start}
+  .foot-right{align-items:flex-start;text-align:left}
+  .facts{grid-template-columns:1fr 1fr}
+  .modal-facts{grid-template-columns:1fr 1fr}
+  .modal-foot{flex-direction:column;align-items:stretch}
+  .modal-actions{width:100%}
+  .modal-actions .btn{flex:1}
   .today-hide{justify-content:center}
+  .hatch{height:22px}
 }
 @media (prefers-reduced-motion:reduce){
-  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
-  .ticker-track{animation:none}
+  html{scroll-behavior:auto}
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
 }
 </style>
 </head>
 <body>
 
-<!-- ===================== HEADER ===================== -->
+<!-- ================= HEADER ================= -->
 <header class="site-head">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="2027 마인크래프트 약탈 서버, 맨 위로">
-      <span class="mark" aria-hidden="true">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-          <rect x="0" y="0" width="4" height="4"/><rect x="4" y="0" width="4" height="4" opacity=".45"/>
-          <rect x="0" y="4" width="4" height="4" opacity=".45"/><rect x="8" y="4" width="4" height="4"/>
-          <rect x="4" y="8" width="4" height="4"/><rect x="8" y="8" width="4" height="4" opacity=".45"/>
-          <rect x="12" y="8" width="4" height="4"/><rect x="8" y="12" width="4" height="4"/>
+  <div class="shell">
+    <a class="brand" href="#top" aria-label="2027 약탈 서바이벌, 맨 위로">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 21 21" fill="none">
+          <rect x="1" y="1" width="19" height="19" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="1" y="1" width="8.5" height="8.5" fill="currentColor"/>
+          <rect x="11.5" y="11.5" width="8.5" height="8.5" fill="currentColor" fill-opacity=".45"/>
         </svg>
       </span>
       <span class="brand-txt">
-        <b>RAID SMP</b>
-        <span>2027 · MC RAID SERVER</span>
+        <b>2027 약탈 서바이벌</b>
+        <i>Minecraft Survival Server</i>
       </span>
     </a>
-    <div class="head-right">
-      <nav class="head-nav" aria-label="페이지 이동">
-        <a href="#devlog">개발 일지</a>
-        <a href="#schedule">시작 일정</a>
-      </nav>
-      <button class="btn btn--notice" type="button" data-open-modal aria-haspopup="dialog">
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-          <path d="M6 1.2 11 10.4H1L6 1.2Z" stroke-linejoin="round"/>
-          <path d="M6 4.4v2.8" stroke-linecap="round"/><path d="M6 8.9v.1" stroke-linecap="round"/>
-        </svg>
-        공지
-      </button>
-    </div>
+
+    <nav class="head-nav" aria-label="페이지 이동">
+      <a href="#devlog">개발 일지</a>
+      <a href="#schedule">시작 일정</a>
+      <a href="#spawn">접속 · 스폰</a>
+    </nav>
+
+    <button class="btn btn--quiet" type="button" data-open-modal aria-haspopup="dialog">
+      <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M6 1.3 11.2 10.6H.8L6 1.3Z" stroke-linejoin="round"/>
+      </svg>
+      공지 다시 보기
+    </button>
   </div>
 </header>
 
 <main id="top">
 
-  <!-- ===================== HERO ===================== -->
+  <!-- ================= HERO ================= -->
   <section class="hero">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div class="hero-left">
-          <div class="hero-top">
-            <span class="chip"><i class="dot"></i>PRE-RELEASE</span>
-            <span class="chip">SMP · SURVIVAL · RAID</span>
+    <div class="shell">
+      <div class="hero-card">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Minecraft Survival · Pre-release</p>
+            <h1>
+              <span>2027 마인크래프트</span>
+              <span class="accent">약탈 서버</span>
+            </h1>
+            <p class="lede">
+              서로의 위치도, 접속 여부도 알 수 없는 상태에서 시작하는 약탈 서바이벌입니다.
+              채팅·탭 리스트·로케이터 바·접속자 수를 모두 지웠고, 남은 정보는 직접 보고 판단해야 합니다.
+              첫 스폰은 <b>5000 × 5000 블록 안 랜덤 스폰</b>입니다.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn--primary" href="#schedule">
+                시작 일정 보기
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M2 6h8M6.4 2.4 10 6l-3.6 3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <button class="btn" type="button" data-open-modal>점검 안내</button>
+            </div>
           </div>
 
-          <h1>
-            <span class="l1">2027</span>
-            <span class="l2">마인크래프트</span>
-            <span class="l2"><em>약탈</em> 서버</span>
-          </h1>
-
-          <p class="hero-sub">
-            친구들끼리만 여는 2027 약탈 SMP. 규칙은 최소로, 긴장은 최대로 —
-            <b>서로를 믿지 않는 것</b>이 이 서버의 유일한 생존법입니다.
-          </p>
-
-          <div class="hero-actions">
-            <a class="btn btn--primary" href="#schedule">
-              시작 일정 보기
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 6h8M6.4 2.4 10 6l-3.6 3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <button class="btn" type="button" data-open-modal>점검 안내</button>
-          </div>
-
-          <!-- countdown -->
-          <div class="count" id="countdown" aria-live="polite">
-            <div class="count-head">
-              <span class="label">SERVER OPENS IN</span>
-              <span class="dday" id="dday">D-15</span>
-            </div>
-            <div class="count-cells">
-              <div class="cell"><b id="cd-d">00</b><span>DAYS</span></div>
-              <div class="cell"><b id="cd-h">00</b><span>HOURS</span></div>
-              <div class="cell"><b id="cd-m">00</b><span>MIN</span></div>
-              <div class="cell"><b id="cd-s">00</b><span>SEC</span></div>
-            </div>
-            <div class="count-foot">
-              <span>오픈</span><b>2026.12.25 18:00</b><span>·</span><span>KST 기준</span>
+          <div class="hero-side">
+            <div class="panel" role="group" aria-label="서버 상태 요약">
+              <div class="panel-bar">
+                <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <b>Server Status</b>
+                <span class="tag">Pre-launch</span>
+              </div>
+              <div class="panel-grid">
+                <div class="pcell pcell--hl">
+                  <span>First Spawn</span>
+                  <b>5000 × 5000</b>
+                </div>
+                <div class="pcell">
+                  <span>Chat</span>
+                  <b>OFF</b>
+                </div>
+                <div class="pcell">
+                  <span>Tab List</span>
+                  <b class="sm">숨김</b>
+                </div>
+                <div class="pcell">
+                  <span>Player Count</span>
+                  <b class="sm">숨김</b>
+                </div>
+                <div class="pcell">
+                  <span>Locator Bar</span>
+                  <b class="sm">꺼짐</b>
+                </div>
+                <div class="pcell">
+                  <span>Death Message</span>
+                  <b class="sm">사람이 죽었다.</b>
+                </div>
+              </div>
+              <div class="prow">
+                <span>Plugin Set</span>
+                <b>6개 항목 · 12.24 적용 예정</b>
+              </div>
+              <div class="panel-foot">
+                <span class="seg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <small>0 / 6 Applied</small>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- coordinate card -->
-        <aside class="map-card" aria-label="시작 지점 0, 0 게시판 안내">
-          <div class="map-top">
-            <span>Spawn Map</span>
-            <b>X 0 / Z 0</b>
+        <!-- countdown -->
+        <div class="stats" id="countdown">
+          <div class="stats-head">
+            <span class="lbl">Server Opens In</span>
+            <span class="when">2026.12.25 · <b>18:00</b> KST</span>
+            <span class="dday" id="dday">D-15</span>
           </div>
-          <div class="map-body">
-            <svg viewBox="0 0 400 275" preserveAspectRatio="xMidYMid slice" role="img" aria-label="0, 0 좌표에 표시된 게시판 위치">
-              <defs>
-                <pattern id="g" width="25" height="25" patternUnits="userSpaceOnUse">
-                  <path d="M25 0H0V25" fill="none" stroke="rgba(236,234,227,.07)" stroke-width="1"/>
-                </pattern>
-                <pattern id="g5" width="125" height="125" patternUnits="userSpaceOnUse">
-                  <path d="M125 0H0V125" fill="none" stroke="rgba(236,234,227,.14)" stroke-width="1"/>
-                </pattern>
-              </defs>
-              <rect width="400" height="275" fill="url(#g)"/>
-              <rect width="400" height="275" fill="url(#g5)"/>
-              <!-- blocky terrain hints -->
-              <g fill="rgba(53,224,138,.16)">
-                <rect x="50" y="55" width="50" height="50"/><rect x="100" y="80" width="25" height="25"/>
-                <rect x="300" y="150" width="50" height="50"/><rect x="275" y="175" width="25" height="25"/>
-              </g>
-              <g fill="rgba(255,74,94,.14)">
-                <rect x="325" y="50" width="25" height="25"/><rect x="75" y="200" width="25" height="50"/>
-              </g>
-              <!-- crosshair through center -->
-              <g stroke="rgba(236,234,227,.28)" stroke-width="1" stroke-dasharray="3 4">
-                <line x1="200" y1="20" x2="200" y2="255"/>
-                <line x1="20" y1="137.5" x2="380" y2="137.5"/>
-              </g>
-              <g stroke="rgba(242,193,78,.9)" stroke-width="1.6">
-                <path d="M200 118v-9M200 157v9M181 137.5h-9M219 137.5h9"/>
-              </g>
-              <rect x="194" y="131.5" width="12" height="12" fill="none" stroke="#f2c14e" stroke-width="1.6"/>
-              <rect x="197.5" y="135" width="5" height="5" fill="#f2c14e"/>
-            </svg>
-            <div class="map-tag">
-              <b class="mono">0, 0</b>
-              <span>여기 게시판에서 만나요</span>
-            </div>
+          <div class="stats-grid" aria-live="polite">
+            <div class="sc"><b class="tnum" id="cd-d">15</b><span>Days</span></div>
+            <div class="sc"><b class="tnum" id="cd-h">00</b><span>Hours</span></div>
+            <div class="sc"><b class="tnum" id="cd-m">00</b><span>Minutes</span></div>
+            <div class="sc"><b class="tnum" id="cd-s">00</b><span>Seconds</span></div>
           </div>
-          <div class="map-side">
-            <p>채팅 대신 <b>표지판</b>. 시작 지점 게시판에 할 말을 적어 두세요.</p>
-            <span class="st">CHAT&nbsp;OFF</span>
-          </div>
-        </aside>
+        </div>
       </div>
+
+      <div class="hatch" aria-hidden="true"></div>
     </div>
   </section>
 
-  <!-- ===================== TICKER ===================== -->
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track" id="tickerTrack"></div>
-  </div>
-
-  <!-- ===================== DEVLOG ===================== -->
+  <!-- ================= 01 DEVLOG ================= -->
   <section class="section" id="devlog">
-    <div class="wrap">
+    <div class="shell">
       <div class="sec-head">
-        <div class="sec-num">01</div>
         <div>
-          <h2>약탈 서버 개발 일지<span>Changelog · Pre-release build</span></h2>
-          <p>친구들이 서로를 확인할 수 없게 만드는 작업들입니다. 정보를 지우는 만큼, 서버는 더 조용하고 더 위험해집니다.</p>
+          <div class="idx"><i>01</i><em>Changelog</em></div>
+          <h2>약탈 서버 개발 일지</h2>
         </div>
+        <p class="desc">
+          정보를 지우는 작업들입니다. 지워낸 만큼 서버는 조용해지고, 남은 판단 재료는 줄어듭니다.
+          아래 6개 항목은 오픈 전 플러그인 최종 점검에서 한 번에 적용됩니다.
+        </p>
       </div>
 
-      <div class="devlog">
-        <article class="log-row">
-          <div class="log-num">01</div>
-          <div class="log-main">
-            <div class="log-title"><h3>사람 입장/퇴장 메시지 삭제</h3><span class="en">Join / Quit</span></div>
-            <p class="log-note">누가 들어오고 나가는지 아무도 모릅니다.</p>
+      <ol class="log">
+        <li class="log-row">
+          <span class="log-num">01</span>
+          <div class="log-body">
+            <h3>사람 입장/퇴장 메시지 삭제 <span class="en">Join / Quit</span></h3>
+            <p>누가 들어오고 나가는지 알 수 없습니다.</p>
           </div>
           <span class="log-state">적용 예정</span>
-        </article>
-
-        <article class="log-row">
-          <div class="log-num">02</div>
-          <div class="log-main">
-            <div class="log-title"><h3>탭 키 사람 표시 삭제</h3><span class="en">Tab List</span></div>
-            <p class="log-note">탭을 눌러도 지금 누가 있는지 보이지 않습니다.</p>
+        </li>
+        <li class="log-row">
+          <span class="log-num">02</span>
+          <div class="log-body">
+            <h3>탭 키 사람 표시 삭제 <span class="en">Tab List</span></h3>
+            <p>탭 리스트를 열어도 접속 중인 사람 목록이 보이지 않습니다.</p>
           </div>
           <span class="log-state">적용 예정</span>
-        </article>
-
-        <article class="log-row">
-          <div class="log-num">03</div>
-          <div class="log-main">
-            <div class="log-title"><h3>멀티 플레이 탭에서 현재 접속중인 플레이어 수 보기 삭제</h3><span class="en">Player Count</span></div>
-            <p class="log-note">몇 명이 접속해 있는지도 숨깁니다.</p>
+        </li>
+        <li class="log-row">
+          <span class="log-num">03</span>
+          <div class="log-body">
+            <h3>멀티 플레이 탭에서 현재 접속중인 플레이어 수 보기 삭제 <span class="en">Player Count</span></h3>
+            <p>멀티 플레이 목록에서 접속자 수를 숨깁니다. 몇 명이 있는지 확인할 방법이 없습니다.</p>
           </div>
           <span class="log-state">적용 예정</span>
-        </article>
-
-        <article class="log-row">
-          <div class="log-num">04</div>
-          <div class="log-main">
-            <div class="log-title"><h3>로케이터 바 끔</h3><span class="en">Locator Bar</span></div>
-            <p class="log-note">방향 감각만 믿고 움직여야 합니다.</p>
+        </li>
+        <li class="log-row">
+          <span class="log-num">04</span>
+          <div class="log-body">
+            <h3>로케이터 바 끔 <span class="en">Locator Bar</span></h3>
+            <p>화면의 로케이터 바를 끕니다. 방향은 직접 판단해서 움직여야 합니다.</p>
           </div>
           <span class="log-state">적용 예정</span>
-        </article>
-
-        <article class="log-row">
-          <div class="log-num">05</div>
-          <div class="log-main">
-            <div class="log-title"><h3>다잉 메시지를 “사람이 죽었다.” 로 전체 변경</h3><span class="en">Death Message</span></div>
-            <p class="log-note">누가 죽었는지는 알려주지 않습니다. 문장은 <span class="mono">사람이 죽었다.</span> 하나뿐입니다.</p>
+        </li>
+        <li class="log-row">
+          <span class="log-num">05</span>
+          <div class="log-body">
+            <h3>다잉 메시지를 “사람이 죽었다.” 로 전체 변경 <span class="en">Death Message</span></h3>
+            <p>누가 죽었는지 알려주지 않습니다. 남는 문장은 <span class="mono">사람이 죽었다.</span> 하나뿐입니다.</p>
           </div>
           <span class="log-state">적용 예정</span>
-        </article>
-
-        <article class="log-row">
-          <div class="log-num">06</div>
-          <div class="log-main">
-            <div class="log-title"><h3>채팅 막음 <span class="en">(표지판 가능)</span></h3><span class="en">Chat Off</span></div>
-            <p class="log-note">말은 표지판으로. <span class="mono">0, 0</span>에 게시판 ㄱㄱ</p>
+        </li>
+        <li class="log-row">
+          <span class="log-num">06</span>
+          <div class="log-body">
+            <h3>채팅 막음 <span class="en">Chat Off · 표지판 가능</span></h3>
+            <p>채팅은 꺼져 있고 표지판으로만 이야기할 수 있습니다. <span class="mono">0, 0</span>에 게시판 ㄱㄱ</p>
           </div>
           <span class="log-state">적용 예정</span>
-        </article>
-      </div>
+        </li>
+      </ol>
 
-      <div class="notice-strip" role="note">
+      <div class="note" role="note">
         <span class="tag">Note</span>
         <b>아직 적용은 안 됐음.</b>
-        <p>위 6개 항목은 모두 <span class="mono">오픈 전 플러그인 최종 점검</span>에서 순서대로 반영될 예정입니다.</p>
+        <p>현재 서버에는 반영되지 않았습니다. <span class="mono">오픈 전 플러그인 최종 점검</span>에서 위 6개 항목이 순서대로 적용됩니다.</p>
       </div>
     </div>
   </section>
 
-  <!-- ===================== SCHEDULE ===================== -->
-  <section class="section" id="schedule" style="padding-top:0">
-    <div class="wrap">
+  <!-- ================= 02 SCHEDULE ================= -->
+  <section class="section" id="schedule">
+    <div class="shell">
       <div class="sec-head">
-        <div class="sec-num">02</div>
         <div>
-          <h2>서버 시작 일정<span>Launch Schedule · KST</span></h2>
-          <p>2026년 12월 25일 오후 6시 00분. 그 전날, 모든 플러그인을 마지막으로 점검합니다.</p>
+          <div class="idx"><i>02</i><em>Launch Schedule</em></div>
+          <h2>서버 시작 일정</h2>
         </div>
+        <p class="desc">
+          2026년 12월 25일 오후 6시 00분(KST)에 서버가 열립니다.
+          그 전날인 12월 24일, 모든 플러그인을 마지막으로 점검합니다.
+        </p>
       </div>
 
       <div class="sched">
-        <div class="sched-main">
-          <div class="sched-label">SERVER LAUNCH</div>
-          <div class="sched-date">2026.12.25<small>FRI</small></div>
-          <div class="sched-time"><b>오후 6시 00분</b><span>KST · 18:00</span></div>
-          <div class="sched-meta">
-            <div><i>01</i><span>12월 24일 — 모든 플러그인 최종 점검 (오픈 하루 전)</span></div>
-            <div><i>02</i><span>12월 25일 오후 6시 — 서버 오픈, 친구들 입장</span></div>
-            <div><i>03</i><span>오픈 후 첫 좌표는 <b class="mono" style="color:var(--ink-2)">0, 0</b> 게시판</span></div>
-          </div>
-          <button class="btn btn--notice" type="button" data-open-modal>
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-              <path d="M6 1.2 11 10.4H1L6 1.2Z" stroke-linejoin="round"/>
-              <path d="M6 4.4v2.8" stroke-linecap="round"/><path d="M6 8.9v.1" stroke-linecap="round"/>
-            </svg>
-            점검 안내 다시 보기
-          </button>
+        <div class="launch">
+          <span class="lbl">Server Launch</span>
+          <p class="date">2026.12.25<small>FRI</small></p>
+          <div class="time"><b>오후 6시 00분</b><span>KST · 18:00</span></div>
+          <ul>
+            <li><i>01</i><span><b>12월 24일</b> — 모든 플러그인 최종 점검 (오픈 하루 전)</span></li>
+            <li><i>02</i><span><b>12월 25일 오후 6시</b> — 서버 오픈</span></li>
+            <li><i>03</i><span><b>오픈 후 첫 스폰</b> — 5000 × 5000 블록 안 랜덤 스폰</span></li>
+          </ul>
+          <button class="btn btn--quiet" type="button" data-open-modal>점검 안내 다시 보기</button>
         </div>
 
-        <div class="cards">
-          <article class="card">
-            <span class="k">Open</span>
-            <h3>서버 오픈</h3>
-            <p>2026년 12월 25일 오후 6시 00분, 친구들과 함께 시작.</p>
-            <span class="v">12.25 · 18:00</span>
-          </article>
+        <div class="tl" aria-label="일정 타임라인">
+          <div class="tl-row">
+            <span class="d">12.10</span>
+            <span class="t">개발 일지 공개 · 리디자인</span>
+            <span class="s">Now</span>
+          </div>
+          <div class="tl-row is-key">
+            <span class="d">12.24</span>
+            <span class="t">모든 플러그인 최종 점검 · 6개 항목 적용</span>
+            <span class="s">D-1</span>
+          </div>
+          <div class="tl-row">
+            <span class="d">12.25</span>
+            <span class="t">오후 6시 00분 서버 오픈</span>
+            <span class="s">D-Day</span>
+          </div>
+          <div class="tl-row">
+            <span class="d">—</span>
+            <span class="t">이후 첫 스폰 · 5000 × 5000 블록 안 랜덤 스폰</span>
+            <span class="s">After</span>
+          </div>
+        </div>
+      </div>
 
-          <article class="card card--accent">
-            <span class="k">Maintenance</span>
-            <h3>플러그인 최종 점검</h3>
-            <p>오픈 하루 전, 개발 일지 항목 전체를 한 번에 점검.</p>
-            <span class="v" style="color:var(--crimson)">12.24</span>
-          </article>
+      <div class="notice-block" id="notice">
+        <div>
+          <div class="nb-t">
+            <span class="tag">Notice</span>
+            <h3>12.24 · 시작 하루 전 모든 플러그인 점검</h3>
+          </div>
+          <p>오픈 하루 전, 개발 일지에 올린 플러그인 설정 전체를 마지막으로 점검하고 한 번에 적용합니다. 적용 전까지는 서버에 반영되지 않습니다.</p>
+        </div>
+        <button class="btn" type="button" data-open-modal>공지 다시 보기</button>
+      </div>
+    </div>
+  </section>
 
-          <article class="card">
-            <span class="k">Bulletin</span>
-            <h3>0, 0 게시판</h3>
-            <p>채팅이 막힌 대신, 시작 지점 게시판에 표지판으로 소통.</p>
-            <span class="v">X 0 / Z 0</span>
-          </article>
+  <!-- ================= 03 SPAWN ================= -->
+  <section class="section" id="spawn">
+    <div class="shell">
+      <div class="sec-head">
+        <div>
+          <div class="idx"><i>03</i><em>Access &amp; Spawn</em></div>
+          <h2>접속과 스폰</h2>
+        </div>
+        <p class="desc">
+          서버에 처음 들어오면 정해진 시작 지점 없이, 넓은 범위 안에서 무작위 좌표로 스폰됩니다.
+          서버 주소와 세부 규칙은 오픈 당일 공지합니다.
+        </p>
+      </div>
 
-          <article class="card">
-            <span class="k">Rules</span>
-            <h3>최소 규칙</h3>
-            <p>접속자 수·탭 리스트·로케이터 바 없음. 서로를 확인할 방법이 없습니다.</p>
-            <span class="v">NO INFO</span>
-          </article>
+      <div class="spawn">
+        <div class="spawn-main">
+          <p class="eyebrow">First Spawn Area</p>
+          <p class="spawn-num">5000<span> × </span>5000</p>
+          <p class="spawn-sub">Random Spawn · 블록 범위 안 랜덤 스폰</p>
+          <p class="body">
+            오픈 후 첫 스폰 구역은 <b>5000 × 5000 블록 안 랜덤 스폰</b>입니다.
+            모두가 같은 지점에서 시작하지 않으며, 스폰 좌표는 미리 공개하지 않습니다.
+          </p>
+        </div>
 
-          <div class="time-line" aria-label="일정 타임라인">
-            <div class="tl-item">
-              <span class="d">12.10</span>
-              <span class="t">개발 일지 공개</span>
-              <span class="s">NOW</span>
-            </div>
-            <div class="tl-item now">
-              <span class="d">12.24</span>
-              <span class="t">모든 플러그인 최종 점검</span>
-              <span class="s">D-1</span>
-            </div>
-            <div class="tl-item">
-              <span class="d">12.25</span>
-              <span class="t">오후 6시 00분 서버 오픈</span>
-              <span class="s">D-DAY</span>
-            </div>
+        <div class="facts">
+          <div class="fact fact--hl">
+            <span>First Spawn</span>
+            <b>5000 × 5000 랜덤</b>
+          </div>
+          <div class="fact">
+            <span>Server Open</span>
+            <b>12.25 · 18:00</b>
+          </div>
+          <div class="fact">
+            <span>Chat</span>
+            <b class="dim">OFF · 표지판만</b>
+          </div>
+          <div class="fact">
+            <span>Player Info</span>
+            <b class="dim">탭 · 접속자 수 숨김</b>
           </div>
         </div>
       </div>
@@ -774,38 +864,43 @@ body.modal-open{overflow:hidden}
   </section>
 </main>
 
-<!-- ===================== FOOTER ===================== -->
+<!-- ================= FOOTER ================= -->
 <footer class="site-foot">
-  <div class="wrap foot-grid">
+  <div class="shell foot">
     <div>
-      <div class="brand" style="margin-bottom:0">
-        <span class="mark" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-            <rect width="4" height="4"/><rect x="4" y="4" width="4" height="4"/><rect x="8" y="8" width="4" height="4"/><rect x="12" y="12" width="4" height="4"/>
+      <a class="brand" href="#top" aria-label="2027 약탈 서바이벌, 맨 위로">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 21 21" fill="none">
+            <rect x="1" y="1" width="19" height="19" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="1" y="1" width="8.5" height="8.5" fill="currentColor"/>
+            <rect x="11.5" y="11.5" width="8.5" height="8.5" fill="currentColor" fill-opacity=".45"/>
           </svg>
         </span>
         <span class="brand-txt">
-          <b>2027 마인크래프트 약탈 서버</b>
-          <span>Friends only · Survival &amp; Raid</span>
+          <b>2027 약탈 서바이벌</b>
+          <i>Minecraft Survival Server</i>
         </span>
-      </div>
-      <p class="foot-note">친구들과 함께하는 약탈 SMP. 서버 주소와 세부 규칙은 오픈 당일 공지합니다.</p>
+      </a>
+      <p class="foot-note">2027 마인크래프트 약탈 서버. 서버 주소와 세부 규칙은 오픈 당일 공지합니다.</p>
     </div>
-    <div class="foot-meta">
-      <span>OPEN 2026.12.25 18:00 KST</span>
-      <span>PLUGIN CHECK 2026.12.24</span>
-      <span>SPAWN 0, 0</span>
+    <div class="foot-right">
+      <div class="foot-meta">
+        <span>Open 2026.12.25 18:00 KST</span>
+        <span>Plugin Check 2026.12.24</span>
+        <span>Spawn 5000 × 5000 Random</span>
+      </div>
+      <a class="foot-link" href="#notice" data-open-modal>공지 다시 보기</a>
     </div>
   </div>
 </footer>
 
-<!-- ===================== MODAL ===================== -->
+<!-- ================= MODAL ================= -->
 <div class="modal" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="noticeTitle" aria-describedby="noticeDesc" data-open="false">
   <div class="modal-card">
     <div class="modal-head">
       <div class="modal-eyebrow">
         <span class="tag">Notice</span>
-        <span>2026.12.24 · D-1</span>
+        <span class="dt">2026.12.24 · D-1</span>
       </div>
       <button class="modal-x" type="button" data-close-modal aria-label="팝업 닫기">
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -818,18 +913,26 @@ body.modal-open{overflow:hidden}
       <h2 id="noticeTitle">시작 하루 전<br /><em>모든 플러그인 점검</em> 안내</h2>
       <p id="noticeDesc">
         서버 시작(<b>2026년 12월 25일 오후 6시</b>) 하루 전인 <b>12월 24일</b>,
-        서버에 들어갈 모든 플러그인의 최종 점검이 진행될 예정입니다.
-        개발 일지에 올린 항목들이 이 점검에서 한 번에 적용됩니다.
+        개발 일지에 올린 플러그인 설정 전체를 마지막으로 점검합니다.
+        여섯 항목이 이날 한 번에 적용되고, 적용 전까지는 서버에 반영되지 않습니다.
       </p>
 
       <div class="modal-facts">
-        <div class="fact fact--hl">
+        <div class="mfact mfact--hl">
           <span>Plugin Check</span>
           <b>12.24 (목)</b>
         </div>
-        <div class="fact">
+        <div class="mfact">
           <span>Server Open</span>
-          <b>12.25 18:00</b>
+          <b>12.25 · 18:00</b>
+        </div>
+        <div class="mfact">
+          <span>First Spawn</span>
+          <b>5000 × 5000 랜덤</b>
+        </div>
+        <div class="mfact">
+          <span>Current Status</span>
+          <b>미적용</b>
         </div>
       </div>
     </div>
@@ -839,7 +942,10 @@ body.modal-open{overflow:hidden}
         <input type="checkbox" id="hideToday" />
         오늘 하루 보지 않기
       </label>
-      <button class="btn btn--primary" type="button" data-close-modal>확인</button>
+      <div class="modal-actions">
+        <button class="btn btn--quiet" type="button" id="seeNotice">공지 다시 보기</button>
+        <button class="btn btn--primary" type="button" data-close-modal>확인</button>
+      </div>
     </div>
   </div>
 </div>
@@ -848,8 +954,9 @@ body.modal-open{overflow:hidden}
 (function () {
   "use strict";
 
-  /* ---------- countdown: 2026-12-25 18:00 KST ---------- */
+  /* ---------- countdown : 2026-12-25 18:00 KST ---------- */
   var TARGET = new Date("2026-12-25T18:00:00+09:00").getTime();
+  var wrap = document.getElementById("countdown");
   var elD = document.getElementById("cd-d"),
       elH = document.getElementById("cd-h"),
       elM = document.getElementById("cd-m"),
@@ -859,56 +966,29 @@ body.modal-open{overflow:hidden}
   function pad(n) { return (n < 10 ? "0" : "") + n; }
 
   function tick() {
-    var now = Date.now();
-    var diff = TARGET - now;
+    var diff = TARGET - Date.now();
     if (diff <= 0) {
       elD.textContent = "00"; elH.textContent = "00";
       elM.textContent = "00"; elS.textContent = "00";
       elDDay.textContent = "OPEN";
+      if (wrap) { wrap.classList.add("is-open"); }
       return;
     }
     var sec = Math.floor(diff / 1000);
     var days = Math.floor(sec / 86400);
-    var hours = Math.floor((sec % 86400) / 3600);
-    var mins = Math.floor((sec % 3600) / 60);
     elD.textContent = pad(days);
-    elH.textContent = pad(hours);
-    elM.textContent = pad(mins);
+    elH.textContent = pad(Math.floor((sec % 86400) / 3600));
+    elM.textContent = pad(Math.floor((sec % 3600) / 60));
     elS.textContent = pad(sec % 60);
-    elDDay.textContent = "D-" + days;
+    elDDay.textContent = days === 0 ? "D-DAY" : "D-" + days;
   }
   tick();
   setInterval(tick, 1000);
 
-  /* ---------- ticker (duplicated for seamless loop) ---------- */
-  var items = [
-    ["PVP", "ON"],
-    ["CHAT", "OFF"],
-    ["LOCATOR BAR", "OFF"],
-    ["TAB LIST", "HIDDEN"],
-    ["PLAYER COUNT", "HIDDEN"],
-    ["DEATH MSG", "사람이 죽었다."],
-    ["SPAWN", "0, 0 게시판"],
-    ["PLUGIN CHECK", "12.24"],
-    ["OPEN", "12.25 18:00"]
-  ];
-  var track = document.getElementById("tickerTrack");
-  if (track) {
-    var html = "";
-    for (var pass = 0; pass < 2; pass++) {
-      var row = "";
-      for (var i = 0; i < items.length; i++) {
-        row += '<span class="ticker-item"><i></i>' + items[i][0] +
-               ' <em>' + items[i][1] + "</em></span>";
-      }
-      html += "<div>" + row + "</div>";
-    }
-    track.innerHTML = html;
-  }
-
   /* ---------- modal ---------- */
   var modal = document.getElementById("noticeModal");
   var hideToday = document.getElementById("hideToday");
+  var seeNotice = document.getElementById("seeNotice");
   var KEY = "raid2027.noticeHideUntil";
   var lastFocus = null;
 
@@ -916,38 +996,43 @@ body.modal-open{overflow:hidden}
     var d = new Date();
     return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
   }
-
-  function safeGet(k) {
-    try { return window.localStorage.getItem(k); } catch (e) { return null; }
-  }
-  function safeSet(k, v) {
-    try { window.localStorage.setItem(k, v); } catch (e) { /* 저장 불가 환경: 그냥 동작 */ }
-  }
+  function safeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function safeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
 
   function openModal() {
     lastFocus = document.activeElement;
     modal.setAttribute("data-open", "true");
     document.body.classList.add("modal-open");
-    var btn = modal.querySelector(".modal-foot .btn--primary");
-    if (btn) { btn.focus({ preventScroll: true }); }
+    var primary = modal.querySelector(".modal-foot .btn--primary");
+    if (primary) { primary.focus({ preventScroll: true }); }
   }
 
   function closeModal() {
     modal.setAttribute("data-open", "false");
     document.body.classList.remove("modal-open");
-    if (hideToday && hideToday.checked) {
-      safeSet(KEY, todayKey());
-    }
+    if (hideToday && hideToday.checked) { safeSet(KEY, todayKey()); }
     if (lastFocus && lastFocus.focus) { lastFocus.focus({ preventScroll: true }); }
   }
 
   var openers = document.querySelectorAll("[data-open-modal]");
-  for (var o = 0; o < openers.length; o++) {
-    openers[o].addEventListener("click", openModal);
+  for (var i = 0; i < openers.length; i++) {
+    openers[i].addEventListener("click", function (e) {
+      e.preventDefault();
+      openModal();
+    });
   }
   var closers = modal.querySelectorAll("[data-close-modal]");
-  for (var c = 0; c < closers.length; c++) {
-    closers[c].addEventListener("click", closeModal);
+  for (var j = 0; j < closers.length; j++) {
+    closers[j].addEventListener("click", closeModal);
+  }
+
+  /* 모달 안의 "공지 다시 보기" → 닫고 페이지 안내 블록으로 이동 */
+  if (seeNotice) {
+    seeNotice.addEventListener("click", function () {
+      closeModal();
+      var target = document.getElementById("notice");
+      if (target) { target.scrollIntoView({ behavior: "smooth", block: "center" }); }
+    });
   }
 
   modal.addEventListener("click", function (e) {
@@ -958,17 +1043,17 @@ body.modal-open{overflow:hidden}
     if (modal.getAttribute("data-open") !== "true") { return; }
     if (e.key === "Escape") { closeModal(); return; }
     if (e.key === "Tab") {
-      var focusables = modal.querySelectorAll("button, input, [href]");
-      if (!focusables.length) { return; }
-      var first = focusables[0], last = focusables[focusables.length - 1];
+      var f = modal.querySelectorAll("button, input, [href]");
+      if (!f.length) { return; }
+      var first = f[0], last = f[f.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
 
-  /* 첫 방문 자동 팝업 (당일 "오늘 하루 보지 않기"를 누른 경우는 제외) */
+  /* 첫 접속 자동 팝업 (당일 "오늘 하루 보지 않기"를 누른 경우 제외) */
   if (safeGet(KEY) !== todayKey()) {
-    setTimeout(openModal, 420);
+    window.setTimeout(openModal, 400);
   }
 })();
 </script>
