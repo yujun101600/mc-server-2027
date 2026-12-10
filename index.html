@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>2027 마인크래프트 약탈 서버</title>
+<meta name="description" content="친구들과 함께 여는 2027 마인크래프트 약탈 SMP. 2026년 12월 25일 오후 6시 00분 오픈." />
+<meta name="theme-color" content="#080A09" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="2027 마인크래프트 약탈 서버" />
+<meta property="og:description" content="채팅 없음, 로케이터 바 없음, 접속자 수 없음. 표지판 하나로 이어지는 약탈 SMP. 2026.12.25 18:00 오픈." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080A09'/%3E%3Crect x='6' y='6' width='20' height='20' fill='none' stroke='%2335E08A' stroke-width='3'/%3E%3Crect x='13' y='13' width='6' height='6' fill='%23F2C14E'/%3E%3C/svg%3E" />
+
+<!-- Pretendard: CDN. 오프라인/차단 시 아래 폰트 스택(시스템 한글 폰트 + 모노스페이스)으로 자동 대체됩니다. -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" media="print" onload="this.media='all'" />
+
+<style>
+/* ============ tokens ============ */
+:root{
+  --bg:#080a09;
+  --bg-2:#0b0e0c;
+  --panel:#101412;
+  --panel-2:#141917;
+  --line:rgba(236,234,227,.09);
+  --line-strong:rgba(236,234,227,.18);
+  --ink:#eceae3;
+  --ink-2:#b6bdb6;
+  --ink-dim:#8b948d;
+  --ink-faint:#646d66;
+  --emerald:#35e08a;
+  --emerald-deep:#0f6b42;
+  --crimson:#ff4a5e;
+  --gold:#f2c14e;
+  --sans:"Pretendard Variable","Pretendard","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --max:1180px;
+  --pad:clamp(18px,4.2vw,40px);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.65;
+  letter-spacing:-.01em;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(to right,rgba(236,234,227,.032) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(236,234,227,.032) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(120% 90% at 50% 0%,#000 12%,transparent 78%);
+  -webkit-mask-image:radial-gradient(120% 90% at 50% 0%,#000 12%,transparent 78%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(58% 40% at 78% -6%,rgba(53,224,138,.13),transparent 70%),
+    radial-gradient(46% 34% at 8% 4%,rgba(255,74,94,.09),transparent 72%),
+    radial-gradient(90% 60% at 50% 108%,rgba(15,25,20,.9),transparent 70%);
+}
+main,header,footer{position:relative;z-index:1}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(53,224,138,.28);color:#fff}
+:focus-visible{outline:2px solid var(--emerald);outline-offset:3px}
+
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+.mono{font-family:var(--mono);font-variant-ligatures:none}
+.eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--ink-dim);
+}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  padding:6px 10px;border:1px solid var(--line-strong);border-radius:2px;
+  color:var(--ink-2);background:rgba(236,234,227,.03);white-space:nowrap;
+}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 3px rgba(53,224,138,.16)}
+.dot--gold{background:var(--gold);box-shadow:0 0 0 3px rgba(242,193,78,.16)}
+
+/* ============ header ============ */
+.site-head{
+  position:sticky;top:0;z-index:40;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(to bottom,rgba(8,10,9,.92),rgba(8,10,9,.72));
+  backdrop-filter:saturate(140%) blur(14px);
+  -webkit-backdrop-filter:saturate(140%) blur(14px);
+}
+.site-head .wrap{
+  height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.mark{
+  width:30px;height:30px;flex:none;display:grid;place-items:center;
+  border:1.5px solid var(--emerald);color:var(--emerald);
+  box-shadow:inset 0 0 14px rgba(53,224,138,.18);
+}
+.mark svg{display:block}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-txt b{font-size:13.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-txt span{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;color:var(--ink-faint);text-transform:uppercase}
+.head-right{display:flex;align-items:center;gap:8px}
+.head-nav{display:flex;align-items:center;gap:22px;margin-right:8px}
+.head-nav a{font-size:13px;color:var(--ink-2);transition:color .18s}
+.head-nav a:hover{color:var(--ink)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:var(--sans);font-size:13.5px;font-weight:600;letter-spacing:-.01em;
+  padding:9px 15px;border-radius:2px;border:1px solid var(--line-strong);
+  background:rgba(236,234,227,.04);color:var(--ink);cursor:pointer;
+  transition:background .18s,border-color .18s,transform .18s,color .18s;
+}
+.btn:hover{background:rgba(236,234,227,.09);border-color:rgba(236,234,227,.3)}
+.btn:active{transform:translateY(1px)}
+.btn--primary{
+  background:var(--emerald);border-color:var(--emerald);color:#04150c;font-weight:700;
+  box-shadow:0 10px 30px -14px rgba(53,224,138,.8);
+}
+.btn--primary:hover{background:#4bf09a;border-color:#4bf09a}
+.btn--notice{border-color:rgba(242,193,78,.42);color:var(--gold);background:rgba(242,193,78,.06)}
+.btn--notice:hover{background:rgba(242,193,78,.13);border-color:rgba(242,193,78,.6)}
+.btn svg{display:block}
+
+/* ============ hero ============ */
+.hero{padding:clamp(44px,7vw,96px) 0 clamp(30px,4vw,48px);position:relative}
+.hero-grid{
+  display:grid;grid-template-columns:1.08fr .92fr;
+  gap:clamp(28px,4.4vw,64px);align-items:stretch;
+}
+.hero-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:clamp(18px,2.6vw,28px)}
+.hero h1{
+  margin:0;font-weight:800;letter-spacing:-.045em;line-height:.94;
+  font-size:clamp(46px,7.7vw,104px);
+}
+.hero h1 .l1{display:block;font-family:var(--mono);font-weight:700;letter-spacing:.02em;
+  font-size:clamp(15px,1.55vw,19px);color:var(--ink-dim);margin-bottom:clamp(12px,1.6vw,18px)}
+.hero h1 .l2{display:block}
+.hero h1 em{
+  font-style:normal;color:var(--emerald);
+  position:relative;
+}
+.hero h1 em::after{
+  content:"";position:absolute;left:0;right:.06em;bottom:-.1em;height:clamp(4px,.55vw,7px);
+  background:linear-gradient(90deg,var(--emerald),rgba(53,224,138,.05));
+  opacity:.5;
+}
+.hero-sub{
+  margin:clamp(20px,2.6vw,30px) 0 0;max-width:34ch;
+  font-size:clamp(14.5px,1.35vw,17px);line-height:1.72;color:var(--ink-2);
+}
+.hero-sub b{color:var(--ink);font-weight:600}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(22px,3vw,32px)}
+
+/* countdown */
+.count{
+  margin-top:clamp(30px,4vw,42px);
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008));
+  padding:clamp(14px,1.8vw,18px);
+  position:relative;
+}
+.count::before{
+  content:"";position:absolute;left:-1px;top:-1px;width:34%;height:2px;background:var(--emerald);
+}
+.count-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.count-head .label{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--ink-faint)}
+.count-head .dday{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--emerald);letter-spacing:.08em}
+.count-cells{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cell{
+  background:var(--panel);border:1px solid var(--line);
+  padding:10px 6px 9px;text-align:center;
+}
+.cell b{display:block;font-family:var(--mono);font-weight:700;font-size:clamp(20px,2.7vw,30px);
+  line-height:1.1;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.cell span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--ink-faint);margin-top:5px}
+.count-foot{margin-top:11px;font-size:12px;color:var(--ink-dim);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.count-foot b{color:var(--ink);font-weight:600;font-family:var(--mono);letter-spacing:.02em;font-size:12.5px}
+
+/* coord card */
+.map-card{
+  border:1px solid var(--line);background:var(--panel);position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.map-card::after{
+  content:"";position:absolute;right:-1px;bottom:-1px;width:56px;height:56px;
+  background:linear-gradient(135deg,transparent 50%,rgba(53,224,138,.12) 50%);
+  pointer-events:none;
+}
+.map-top{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 14px;border-bottom:1px solid var(--line)}
+.map-top span{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--ink-faint);text-transform:uppercase}
+.map-top b{font-family:var(--mono);font-size:11.5px;color:var(--emerald);letter-spacing:.06em}
+.map-body{position:relative;flex:1;min-height:230px;background:
+  radial-gradient(70% 70% at 50% 45%,rgba(53,224,138,.09),transparent 72%),
+  var(--bg-2);
+}
+.map-body svg{display:block;width:100%;height:100%}
+.map-tag{
+  position:absolute;left:14px;bottom:12px;display:flex;flex-direction:column;gap:2px;
+}
+.map-tag b{font-family:var(--mono);font-size:12px;color:var(--ink);letter-spacing:.06em}
+.map-tag span{font-size:11px;color:var(--ink-dim)}
+.map-side{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 14px;border-top:1px solid var(--line);
+}
+.map-side p{margin:0;font-size:11.5px;color:var(--ink-dim);line-height:1.5}
+.map-side .st{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--crimson)}
+
+/* ============ ticker ============ */
+.ticker{
+  border-block:1px solid var(--line);
+  background:rgba(255,255,255,.018);
+  overflow:hidden;position:relative;
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+}
+.ticker-track{
+  display:flex;width:max-content;animation:slide 46s linear infinite;
+}
+.ticker-track > div{display:flex;align-items:center;flex:none}
+.ticker-item{
+  display:inline-flex;align-items:center;gap:10px;padding:13px 0;
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim);
+}
+.ticker-item + .ticker-item{margin-left:30px}
+.ticker-item i{width:5px;height:5px;background:var(--emerald);opacity:.75;display:block;transform:rotate(45deg)}
+.ticker-item em{font-style:normal;color:var(--ink);letter-spacing:.14em}
+@keyframes slide{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
+/* ============ sections ============ */
+.section{padding:clamp(56px,8vw,110px) 0}
+.sec-head{display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3vw,34px);align-items:start;
+  border-top:1px solid var(--line-strong);padding-top:clamp(20px,2.6vw,28px)}
+.sec-num{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;color:var(--ink-faint);padding-top:8px}
+.sec-head h2{
+  margin:0;font-size:clamp(27px,3.9vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1.14;
+}
+.sec-head h2 span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;
+  color:var(--ink-faint);text-transform:uppercase;font-weight:500;margin-top:12px}
+.sec-head p{margin:14px 0 0;max-width:56ch;color:var(--ink-dim);font-size:14px}
+
+/* devlog */
+.devlog{margin-top:clamp(26px,3.4vw,40px);border-top:1px solid var(--line)}
+.log-row{
+  display:grid;grid-template-columns:48px 1fr auto;gap:clamp(12px,2vw,26px);
+  align-items:start;padding:clamp(16px,2vw,22px) 0;border-bottom:1px solid var(--line);
+  transition:background .2s,padding-left .2s;
+}
+.log-row:hover{background:linear-gradient(90deg,rgba(53,224,138,.055),transparent 62%)}
+.log-row:hover .log-num{color:var(--emerald)}
+.log-num{
+  font-family:var(--mono);font-size:12px;font-weight:500;color:var(--ink-faint);
+  padding-top:5px;letter-spacing:.06em;transition:color .2s;
+}
+.log-main{min-width:0}
+.log-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.log-title h3{margin:0;font-size:clamp(15.5px,1.6vw,18.5px);font-weight:650;letter-spacing:-.02em;line-height:1.45}
+.log-title .en{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--ink-faint);text-transform:uppercase}
+.log-note{margin:7px 0 0;font-size:13px;color:var(--ink-dim);line-height:1.6}
+.log-note .mono{color:var(--ink-2);font-size:12.5px}
+.log-state{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--gold);
+  border:1px solid rgba(242,193,78,.3);background:rgba(242,193,78,.055);
+  padding:5px 8px;white-space:nowrap;text-transform:uppercase;margin-top:2px;
+}
+
+.notice-strip{
+  margin-top:clamp(22px,3vw,30px);
+  border:1px dashed rgba(242,193,78,.42);
+  background:linear-gradient(90deg,rgba(242,193,78,.075),rgba(242,193,78,.02));
+  padding:clamp(14px,2vw,18px) clamp(14px,2vw,20px);
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+}
+.notice-strip .tag{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:#1a1408;background:var(--gold);
+  padding:4px 8px;font-weight:700;text-transform:uppercase;white-space:nowrap;
+}
+.notice-strip b{font-size:clamp(14.5px,1.7vw,17px);font-weight:700;letter-spacing:-.02em}
+.notice-strip p{margin:0;font-size:12.5px;color:var(--ink-dim);flex:1;min-width:200px}
+.notice-strip p .mono{color:var(--ink-2)}
+
+/* schedule */
+.sched{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(24px,4vw,52px);margin-top:clamp(26px,3.4vw,40px)}
+.sched-main{
+  border:1px solid var(--line-strong);background:
+    radial-gradient(120% 90% at 100% 0%,rgba(53,224,138,.10),transparent 62%),
+    linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
+  padding:clamp(20px,3vw,30px);position:relative;overflow:hidden;align-self:start;
+}
+.sched-main::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(to right,rgba(236,234,227,.05) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(236,234,227,.05) 1px,transparent 1px);
+  background-size:22px 22px;
+  mask-image:radial-gradient(90% 80% at 80% 10%,#000,transparent 74%);
+  -webkit-mask-image:radial-gradient(90% 80% at 80% 10%,#000,transparent 74%);
+  opacity:.55;
+}
+.sched-main > *{position:relative}
+.sched-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--emerald);text-transform:uppercase}
+.sched-date{
+  font-family:var(--mono);font-weight:700;letter-spacing:-.03em;line-height:1;
+  font-size:clamp(38px,6vw,60px);margin:14px 0 0;font-variant-numeric:tabular-nums;
+}
+.sched-date small{font-size:.36em;letter-spacing:.06em;color:var(--ink-dim);font-weight:500;margin-left:.4em}
+.sched-time{
+  display:flex;align-items:baseline;gap:10px;margin-top:10px;padding-bottom:18px;border-bottom:1px solid var(--line);
+}
+.sched-time b{font-size:clamp(20px,2.4vw,26px);font-weight:700;letter-spacing:-.03em}
+.sched-time span{font-family:var(--mono);font-size:11px;color:var(--ink-faint);letter-spacing:.14em}
+.sched-meta{display:grid;gap:10px;margin-top:18px}
+.sched-meta div{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-2)}
+.sched-meta i{
+  font-family:var(--mono);font-style:normal;font-size:9.5px;color:var(--ink-faint);
+  border:1px solid var(--line);padding:2px 5px;letter-spacing:.1em;margin-top:2px;flex:none;
+}
+.sched-main .btn{margin-top:20px;width:100%}
+
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.card{
+  border:1px solid var(--line);background:var(--panel);padding:clamp(15px,2vw,19px);
+  display:flex;flex-direction:column;gap:8px;min-height:132px;
+  transition:border-color .2s,background .2s,transform .2s;
+}
+.card:hover{border-color:rgba(53,224,138,.34);background:var(--panel-2);transform:translateY(-2px)}
+.card .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--ink-faint);text-transform:uppercase}
+.card h3{margin:0;font-size:15px;font-weight:650;letter-spacing:-.02em;line-height:1.4}
+.card p{margin:0;font-size:12.5px;color:var(--ink-dim);line-height:1.62}
+.card .v{font-family:var(--mono);font-size:13px;color:var(--emerald);letter-spacing:.02em;margin-top:auto}
+.card--wide{grid-column:1 / -1;min-height:0}
+.card--accent{border-color:rgba(255,74,94,.3);background:linear-gradient(160deg,rgba(255,74,94,.075),var(--panel) 62%)}
+.card--accent .k{color:rgba(255,74,94,.85)}
+
+/* timeline */
+.time-line{grid-column:1 / -1;display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--line);
+  background:var(--panel);padding:4px 16px}
+.tl-item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:13px 0;
+  border-bottom:1px solid var(--line);font-size:13px}
+.tl-item:last-child{border-bottom:0}
+.tl-item .d{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-faint)}
+.tl-item .t{color:var(--ink-2)}
+.tl-item.now .d{color:var(--gold)}
+.tl-item.now .t{color:var(--ink);font-weight:600}
+.tl-item .s{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--ink-faint)}
+.tl-item.now .s{color:var(--gold)}
+
+/* footer */
+.site-foot{border-top:1px solid var(--line);padding:clamp(30px,4vw,44px) 0 40px;margin-top:clamp(20px,4vw,40px)}
+.foot-grid{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot-grid .brand-txt b{font-size:13px}
+.foot-note{margin-top:10px;font-size:11.5px;color:var(--ink-faint);max-width:38ch;line-height:1.7}
+.foot-meta{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--ink-faint);
+  display:flex;flex-direction:column;gap:6px;text-align:right}
+@media (max-width:600px){.foot-meta{text-align:left}}
+
+/* ============ modal ============ */
+.modal{
+  position:fixed;inset:0;z-index:100;display:grid;place-items:center;
+  padding:clamp(16px,4vw,32px);
+  background:rgba(4,6,5,.72);
+  backdrop-filter:blur(10px) saturate(120%);
+  -webkit-backdrop-filter:blur(10px) saturate(120%);
+  opacity:0;visibility:hidden;transition:opacity .24s ease,visibility .24s;
+}
+.modal[data-open="true"]{opacity:1;visibility:visible}
+.modal-card{
+  width:min(560px,100%);max-height:calc(100dvh - 40px);overflow:auto;
+  background:linear-gradient(180deg,#121714,#0c100e);
+  border:1px solid rgba(236,234,227,.16);
+  box-shadow:0 40px 120px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.02) inset;
+  transform:translateY(14px) scale(.985);opacity:.6;
+  transition:transform .28s cubic-bezier(.2,.7,.2,1),opacity .28s;
+  position:relative;
+}
+.modal[data-open="true"] .modal-card{transform:none;opacity:1}
+.modal-card::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,var(--gold),rgba(242,193,78,.18) 62%,transparent);
+}
+.modal-head{padding:clamp(22px,3.4vw,30px) clamp(20px,3.4vw,30px) 0;display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.modal-eyebrow{display:flex;align-items:center;gap:9px}
+.modal-eyebrow .tag{
+  font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:#1a1408;background:var(--gold);
+  padding:3px 7px;font-weight:700;text-transform:uppercase;
+}
+.modal-eyebrow span{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--ink-faint);text-transform:uppercase}
+.modal-x{
+  flex:none;width:32px;height:32px;display:grid;place-items:center;cursor:pointer;
+  background:transparent;border:1px solid var(--line);color:var(--ink-dim);border-radius:2px;
+  transition:color .18s,border-color .18s,background .18s;
+}
+.modal-x:hover{color:var(--ink);border-color:var(--line-strong);background:rgba(255,255,255,.05)}
+.modal-body{padding:14px clamp(20px,3.4vw,30px) 0}
+.modal-body h2{
+  margin:14px 0 0;font-size:clamp(21px,2.8vw,26px);font-weight:800;letter-spacing:-.035em;line-height:1.28;
+}
+.modal-body h2 em{font-style:normal;color:var(--gold)}
+.modal-body p{margin:14px 0 0;font-size:13.5px;line-height:1.78;color:var(--ink-2)}
+.modal-body p b{color:var(--ink);font-weight:600}
+.modal-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.fact{border:1px solid var(--line);background:rgba(255,255,255,.025);padding:11px 12px}
+.fact span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--ink-faint);text-transform:uppercase}
+.fact b{display:block;font-family:var(--mono);font-size:12.5px;color:var(--ink);margin-top:5px;letter-spacing:.01em}
+.fact--hl{border-color:rgba(242,193,78,.34);background:rgba(242,193,78,.06)}
+.fact--hl b{color:var(--gold)}
+.modal-foot{
+  margin-top:20px;padding:16px clamp(20px,3.4vw,30px) clamp(18px,2.6vw,24px);
+  border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;
+}
+.today-hide{
+  display:inline-flex;align-items:center;gap:9px;font-size:12.5px;color:var(--ink-dim);
+  cursor:pointer;user-select:none;
+}
+.today-hide input{
+  appearance:none;-webkit-appearance:none;width:16px;height:16px;flex:none;margin:0;
+  border:1px solid var(--line-strong);background:rgba(255,255,255,.03);border-radius:1px;
+  cursor:pointer;position:relative;transition:border-color .18s,background .18s;
+}
+.today-hide input:checked{background:var(--emerald);border-color:var(--emerald)}
+.today-hide input:checked::after{
+  content:"";position:absolute;left:4px;top:1px;width:5px;height:9px;
+  border:solid #04150c;border-width:0 2px 2px 0;transform:rotate(42deg);
+}
+.today-hide:hover{color:var(--ink-2)}
+
+body.modal-open{overflow:hidden}
+
+/* ============ responsive ============ */
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;align-items:start}
+  .map-card{order:2;min-height:0}
+  .map-body{flex:none;aspect-ratio:16/10;min-height:200px}
+  .sched{grid-template-columns:1fr}
+  .hero-sub{max-width:44ch}
+  .head-nav{display:none}
+}
+@media (max-width:620px){
+  .site-head .wrap{height:58px}
+  .brand-txt span{display:none}
+  .brand-txt b{font-size:12.5px}
+  .btn{padding:8px 12px;font-size:12.5px}
+  .hero{padding-top:34px}
+  .hero-actions .btn{flex:1}
+  .count-cells{gap:6px}
+  .cell{padding:9px 4px 8px}
+  .log-row{grid-template-columns:32px 1fr;gap:10px}
+  .log-state{grid-column:2;justify-self:start;margin-top:6px}
+  .log-num{padding-top:3px;font-size:11px}
+  .cards{grid-template-columns:1fr}
+  .modal-facts{grid-template-columns:1fr}
+  .sec-head{grid-template-columns:1fr;gap:10px}
+  .sec-num{padding-top:0}
+  .tl-item{grid-template-columns:52px 1fr;row-gap:2px}
+  .tl-item .s{grid-column:2}
+  .modal-foot{flex-direction:column-reverse;align-items:stretch}
+  .modal-foot .btn{width:100%}
+  .today-hide{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  .ticker-track{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="2027 마인크래프트 약탈 서버, 맨 위로">
+      <span class="mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+          <rect x="0" y="0" width="4" height="4"/><rect x="4" y="0" width="4" height="4" opacity=".45"/>
+          <rect x="0" y="4" width="4" height="4" opacity=".45"/><rect x="8" y="4" width="4" height="4"/>
+          <rect x="4" y="8" width="4" height="4"/><rect x="8" y="8" width="4" height="4" opacity=".45"/>
+          <rect x="12" y="8" width="4" height="4"/><rect x="8" y="12" width="4" height="4"/>
+        </svg>
+      </span>
+      <span class="brand-txt">
+        <b>RAID SMP</b>
+        <span>2027 · MC RAID SERVER</span>
+      </span>
+    </a>
+    <div class="head-right">
+      <nav class="head-nav" aria-label="페이지 이동">
+        <a href="#devlog">개발 일지</a>
+        <a href="#schedule">시작 일정</a>
+      </nav>
+      <button class="btn btn--notice" type="button" data-open-modal aria-haspopup="dialog">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M6 1.2 11 10.4H1L6 1.2Z" stroke-linejoin="round"/>
+          <path d="M6 4.4v2.8" stroke-linecap="round"/><path d="M6 8.9v.1" stroke-linecap="round"/>
+        </svg>
+        공지
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div class="hero-top">
+            <span class="chip"><i class="dot"></i>PRE-RELEASE</span>
+            <span class="chip">SMP · SURVIVAL · RAID</span>
+          </div>
+
+          <h1>
+            <span class="l1">2027</span>
+            <span class="l2">마인크래프트</span>
+            <span class="l2"><em>약탈</em> 서버</span>
+          </h1>
+
+          <p class="hero-sub">
+            친구들끼리만 여는 2027 약탈 SMP. 규칙은 최소로, 긴장은 최대로 —
+            <b>서로를 믿지 않는 것</b>이 이 서버의 유일한 생존법입니다.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#schedule">
+              시작 일정 보기
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 6h8M6.4 2.4 10 6l-3.6 3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <button class="btn" type="button" data-open-modal>점검 안내</button>
+          </div>
+
+          <!-- countdown -->
+          <div class="count" id="countdown" aria-live="polite">
+            <div class="count-head">
+              <span class="label">SERVER OPENS IN</span>
+              <span class="dday" id="dday">D-15</span>
+            </div>
+            <div class="count-cells">
+              <div class="cell"><b id="cd-d">00</b><span>DAYS</span></div>
+              <div class="cell"><b id="cd-h">00</b><span>HOURS</span></div>
+              <div class="cell"><b id="cd-m">00</b><span>MIN</span></div>
+              <div class="cell"><b id="cd-s">00</b><span>SEC</span></div>
+            </div>
+            <div class="count-foot">
+              <span>오픈</span><b>2026.12.25 18:00</b><span>·</span><span>KST 기준</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- coordinate card -->
+        <aside class="map-card" aria-label="시작 지점 0, 0 게시판 안내">
+          <div class="map-top">
+            <span>Spawn Map</span>
+            <b>X 0 / Z 0</b>
+          </div>
+          <div class="map-body">
+            <svg viewBox="0 0 400 275" preserveAspectRatio="xMidYMid slice" role="img" aria-label="0, 0 좌표에 표시된 게시판 위치">
+              <defs>
+                <pattern id="g" width="25" height="25" patternUnits="userSpaceOnUse">
+                  <path d="M25 0H0V25" fill="none" stroke="rgba(236,234,227,.07)" stroke-width="1"/>
+                </pattern>
+                <pattern id="g5" width="125" height="125" patternUnits="userSpaceOnUse">
+                  <path d="M125 0H0V125" fill="none" stroke="rgba(236,234,227,.14)" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="400" height="275" fill="url(#g)"/>
+              <rect width="400" height="275" fill="url(#g5)"/>
+              <!-- blocky terrain hints -->
+              <g fill="rgba(53,224,138,.16)">
+                <rect x="50" y="55" width="50" height="50"/><rect x="100" y="80" width="25" height="25"/>
+                <rect x="300" y="150" width="50" height="50"/><rect x="275" y="175" width="25" height="25"/>
+              </g>
+              <g fill="rgba(255,74,94,.14)">
+                <rect x="325" y="50" width="25" height="25"/><rect x="75" y="200" width="25" height="50"/>
+              </g>
+              <!-- crosshair through center -->
+              <g stroke="rgba(236,234,227,.28)" stroke-width="1" stroke-dasharray="3 4">
+                <line x1="200" y1="20" x2="200" y2="255"/>
+                <line x1="20" y1="137.5" x2="380" y2="137.5"/>
+              </g>
+              <g stroke="rgba(242,193,78,.9)" stroke-width="1.6">
+                <path d="M200 118v-9M200 157v9M181 137.5h-9M219 137.5h9"/>
+              </g>
+              <rect x="194" y="131.5" width="12" height="12" fill="none" stroke="#f2c14e" stroke-width="1.6"/>
+              <rect x="197.5" y="135" width="5" height="5" fill="#f2c14e"/>
+            </svg>
+            <div class="map-tag">
+              <b class="mono">0, 0</b>
+              <span>여기 게시판에서 만나요</span>
+            </div>
+          </div>
+          <div class="map-side">
+            <p>채팅 대신 <b>표지판</b>. 시작 지점 게시판에 할 말을 적어 두세요.</p>
+            <span class="st">CHAT&nbsp;OFF</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TICKER ===================== -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+
+  <!-- ===================== DEVLOG ===================== -->
+  <section class="section" id="devlog">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">01</div>
+        <div>
+          <h2>약탈 서버 개발 일지<span>Changelog · Pre-release build</span></h2>
+          <p>친구들이 서로를 확인할 수 없게 만드는 작업들입니다. 정보를 지우는 만큼, 서버는 더 조용하고 더 위험해집니다.</p>
+        </div>
+      </div>
+
+      <div class="devlog">
+        <article class="log-row">
+          <div class="log-num">01</div>
+          <div class="log-main">
+            <div class="log-title"><h3>사람 입장/퇴장 메시지 삭제</h3><span class="en">Join / Quit</span></div>
+            <p class="log-note">누가 들어오고 나가는지 아무도 모릅니다.</p>
+          </div>
+          <span class="log-state">적용 예정</span>
+        </article>
+
+        <article class="log-row">
+          <div class="log-num">02</div>
+          <div class="log-main">
+            <div class="log-title"><h3>탭 키 사람 표시 삭제</h3><span class="en">Tab List</span></div>
+            <p class="log-note">탭을 눌러도 지금 누가 있는지 보이지 않습니다.</p>
+          </div>
+          <span class="log-state">적용 예정</span>
+        </article>
+
+        <article class="log-row">
+          <div class="log-num">03</div>
+          <div class="log-main">
+            <div class="log-title"><h3>멀티 플레이 탭에서 현재 접속중인 플레이어 수 보기 삭제</h3><span class="en">Player Count</span></div>
+            <p class="log-note">몇 명이 접속해 있는지도 숨깁니다.</p>
+          </div>
+          <span class="log-state">적용 예정</span>
+        </article>
+
+        <article class="log-row">
+          <div class="log-num">04</div>
+          <div class="log-main">
+            <div class="log-title"><h3>로케이터 바 끔</h3><span class="en">Locator Bar</span></div>
+            <p class="log-note">방향 감각만 믿고 움직여야 합니다.</p>
+          </div>
+          <span class="log-state">적용 예정</span>
+        </article>
+
+        <article class="log-row">
+          <div class="log-num">05</div>
+          <div class="log-main">
+            <div class="log-title"><h3>다잉 메시지를 “사람이 죽었다.” 로 전체 변경</h3><span class="en">Death Message</span></div>
+            <p class="log-note">누가 죽었는지는 알려주지 않습니다. 문장은 <span class="mono">사람이 죽었다.</span> 하나뿐입니다.</p>
+          </div>
+          <span class="log-state">적용 예정</span>
+        </article>
+
+        <article class="log-row">
+          <div class="log-num">06</div>
+          <div class="log-main">
+            <div class="log-title"><h3>채팅 막음 <span class="en">(표지판 가능)</span></h3><span class="en">Chat Off</span></div>
+            <p class="log-note">말은 표지판으로. <span class="mono">0, 0</span>에 게시판 ㄱㄱ</p>
+          </div>
+          <span class="log-state">적용 예정</span>
+        </article>
+      </div>
+
+      <div class="notice-strip" role="note">
+        <span class="tag">Note</span>
+        <b>아직 적용은 안 됐음.</b>
+        <p>위 6개 항목은 모두 <span class="mono">오픈 전 플러그인 최종 점검</span>에서 순서대로 반영될 예정입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SCHEDULE ===================== -->
+  <section class="section" id="schedule" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">02</div>
+        <div>
+          <h2>서버 시작 일정<span>Launch Schedule · KST</span></h2>
+          <p>2026년 12월 25일 오후 6시 00분. 그 전날, 모든 플러그인을 마지막으로 점검합니다.</p>
+        </div>
+      </div>
+
+      <div class="sched">
+        <div class="sched-main">
+          <div class="sched-label">SERVER LAUNCH</div>
+          <div class="sched-date">2026.12.25<small>FRI</small></div>
+          <div class="sched-time"><b>오후 6시 00분</b><span>KST · 18:00</span></div>
+          <div class="sched-meta">
+            <div><i>01</i><span>12월 24일 — 모든 플러그인 최종 점검 (오픈 하루 전)</span></div>
+            <div><i>02</i><span>12월 25일 오후 6시 — 서버 오픈, 친구들 입장</span></div>
+            <div><i>03</i><span>오픈 후 첫 좌표는 <b class="mono" style="color:var(--ink-2)">0, 0</b> 게시판</span></div>
+          </div>
+          <button class="btn btn--notice" type="button" data-open-modal>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M6 1.2 11 10.4H1L6 1.2Z" stroke-linejoin="round"/>
+              <path d="M6 4.4v2.8" stroke-linecap="round"/><path d="M6 8.9v.1" stroke-linecap="round"/>
+            </svg>
+            점검 안내 다시 보기
+          </button>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <span class="k">Open</span>
+            <h3>서버 오픈</h3>
+            <p>2026년 12월 25일 오후 6시 00분, 친구들과 함께 시작.</p>
+            <span class="v">12.25 · 18:00</span>
+          </article>
+
+          <article class="card card--accent">
+            <span class="k">Maintenance</span>
+            <h3>플러그인 최종 점검</h3>
+            <p>오픈 하루 전, 개발 일지 항목 전체를 한 번에 점검.</p>
+            <span class="v" style="color:var(--crimson)">12.24</span>
+          </article>
+
+          <article class="card">
+            <span class="k">Bulletin</span>
+            <h3>0, 0 게시판</h3>
+            <p>채팅이 막힌 대신, 시작 지점 게시판에 표지판으로 소통.</p>
+            <span class="v">X 0 / Z 0</span>
+          </article>
+
+          <article class="card">
+            <span class="k">Rules</span>
+            <h3>최소 규칙</h3>
+            <p>접속자 수·탭 리스트·로케이터 바 없음. 서로를 확인할 방법이 없습니다.</p>
+            <span class="v">NO INFO</span>
+          </article>
+
+          <div class="time-line" aria-label="일정 타임라인">
+            <div class="tl-item">
+              <span class="d">12.10</span>
+              <span class="t">개발 일지 공개</span>
+              <span class="s">NOW</span>
+            </div>
+            <div class="tl-item now">
+              <span class="d">12.24</span>
+              <span class="t">모든 플러그인 최종 점검</span>
+              <span class="s">D-1</span>
+            </div>
+            <div class="tl-item">
+              <span class="d">12.25</span>
+              <span class="t">오후 6시 00분 서버 오픈</span>
+              <span class="s">D-DAY</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="brand" style="margin-bottom:0">
+        <span class="mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+            <rect width="4" height="4"/><rect x="4" y="4" width="4" height="4"/><rect x="8" y="8" width="4" height="4"/><rect x="12" y="12" width="4" height="4"/>
+          </svg>
+        </span>
+        <span class="brand-txt">
+          <b>2027 마인크래프트 약탈 서버</b>
+          <span>Friends only · Survival &amp; Raid</span>
+        </span>
+      </div>
+      <p class="foot-note">친구들과 함께하는 약탈 SMP. 서버 주소와 세부 규칙은 오픈 당일 공지합니다.</p>
+    </div>
+    <div class="foot-meta">
+      <span>OPEN 2026.12.25 18:00 KST</span>
+      <span>PLUGIN CHECK 2026.12.24</span>
+      <span>SPAWN 0, 0</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== MODAL ===================== -->
+<div class="modal" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="noticeTitle" aria-describedby="noticeDesc" data-open="false">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-eyebrow">
+        <span class="tag">Notice</span>
+        <span>2026.12.24 · D-1</span>
+      </div>
+      <button class="modal-x" type="button" data-close-modal aria-label="팝업 닫기">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M2 2l8 8M10 2l-8 8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <h2 id="noticeTitle">시작 하루 전<br /><em>모든 플러그인 점검</em> 안내</h2>
+      <p id="noticeDesc">
+        서버 시작(<b>2026년 12월 25일 오후 6시</b>) 하루 전인 <b>12월 24일</b>,
+        서버에 들어갈 모든 플러그인의 최종 점검이 진행될 예정입니다.
+        개발 일지에 올린 항목들이 이 점검에서 한 번에 적용됩니다.
+      </p>
+
+      <div class="modal-facts">
+        <div class="fact fact--hl">
+          <span>Plugin Check</span>
+          <b>12.24 (목)</b>
+        </div>
+        <div class="fact">
+          <span>Server Open</span>
+          <b>12.25 18:00</b>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-foot">
+      <label class="today-hide">
+        <input type="checkbox" id="hideToday" />
+        오늘 하루 보지 않기
+      </label>
+      <button class="btn btn--primary" type="button" data-close-modal>확인</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- countdown: 2026-12-25 18:00 KST ---------- */
+  var TARGET = new Date("2026-12-25T18:00:00+09:00").getTime();
+  var elD = document.getElementById("cd-d"),
+      elH = document.getElementById("cd-h"),
+      elM = document.getElementById("cd-m"),
+      elS = document.getElementById("cd-s"),
+      elDDay = document.getElementById("dday");
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  function tick() {
+    var now = Date.now();
+    var diff = TARGET - now;
+    if (diff <= 0) {
+      elD.textContent = "00"; elH.textContent = "00";
+      elM.textContent = "00"; elS.textContent = "00";
+      elDDay.textContent = "OPEN";
+      return;
+    }
+    var sec = Math.floor(diff / 1000);
+    var days = Math.floor(sec / 86400);
+    var hours = Math.floor((sec % 86400) / 3600);
+    var mins = Math.floor((sec % 3600) / 60);
+    elD.textContent = pad(days);
+    elH.textContent = pad(hours);
+    elM.textContent = pad(mins);
+    elS.textContent = pad(sec % 60);
+    elDDay.textContent = "D-" + days;
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------- ticker (duplicated for seamless loop) ---------- */
+  var items = [
+    ["PVP", "ON"],
+    ["CHAT", "OFF"],
+    ["LOCATOR BAR", "OFF"],
+    ["TAB LIST", "HIDDEN"],
+    ["PLAYER COUNT", "HIDDEN"],
+    ["DEATH MSG", "사람이 죽었다."],
+    ["SPAWN", "0, 0 게시판"],
+    ["PLUGIN CHECK", "12.24"],
+    ["OPEN", "12.25 18:00"]
+  ];
+  var track = document.getElementById("tickerTrack");
+  if (track) {
+    var html = "";
+    for (var pass = 0; pass < 2; pass++) {
+      var row = "";
+      for (var i = 0; i < items.length; i++) {
+        row += '<span class="ticker-item"><i></i>' + items[i][0] +
+               ' <em>' + items[i][1] + "</em></span>";
+      }
+      html += "<div>" + row + "</div>";
+    }
+    track.innerHTML = html;
+  }
+
+  /* ---------- modal ---------- */
+  var modal = document.getElementById("noticeModal");
+  var hideToday = document.getElementById("hideToday");
+  var KEY = "raid2027.noticeHideUntil";
+  var lastFocus = null;
+
+  function todayKey() {
+    var d = new Date();
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+
+  function safeGet(k) {
+    try { return window.localStorage.getItem(k); } catch (e) { return null; }
+  }
+  function safeSet(k, v) {
+    try { window.localStorage.setItem(k, v); } catch (e) { /* 저장 불가 환경: 그냥 동작 */ }
+  }
+
+  function openModal() {
+    lastFocus = document.activeElement;
+    modal.setAttribute("data-open", "true");
+    document.body.classList.add("modal-open");
+    var btn = modal.querySelector(".modal-foot .btn--primary");
+    if (btn) { btn.focus({ preventScroll: true }); }
+  }
+
+  function closeModal() {
+    modal.setAttribute("data-open", "false");
+    document.body.classList.remove("modal-open");
+    if (hideToday && hideToday.checked) {
+      safeSet(KEY, todayKey());
+    }
+    if (lastFocus && lastFocus.focus) { lastFocus.focus({ preventScroll: true }); }
+  }
+
+  var openers = document.querySelectorAll("[data-open-modal]");
+  for (var o = 0; o < openers.length; o++) {
+    openers[o].addEventListener("click", openModal);
+  }
+  var closers = modal.querySelectorAll("[data-close-modal]");
+  for (var c = 0; c < closers.length; c++) {
+    closers[c].addEventListener("click", closeModal);
+  }
+
+  modal.addEventListener("click", function (e) {
+    if (e.target === modal) { closeModal(); }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (modal.getAttribute("data-open") !== "true") { return; }
+    if (e.key === "Escape") { closeModal(); return; }
+    if (e.key === "Tab") {
+      var focusables = modal.querySelectorAll("button, input, [href]");
+      if (!focusables.length) { return; }
+      var first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* 첫 방문 자동 팝업 (당일 "오늘 하루 보지 않기"를 누른 경우는 제외) */
+  if (safeGet(KEY) !== todayKey()) {
+    setTimeout(openModal, 420);
+  }
+})();
+</script>
+</body>
+</html>
