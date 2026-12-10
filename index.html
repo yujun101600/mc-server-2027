@@ -420,6 +420,29 @@ button{font:inherit;color:inherit}
 .fact b.dim{color:var(--ink-2);font-weight:650;font-size:13.5px}
 .fact--hl b{color:var(--lime)}
 
+/* server address */
+.prow--addr b{color:var(--lime)}
+.sec-head .desc b.mono{color:var(--ink);font-weight:650;letter-spacing:.01em}
+.addr{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  margin-top:18px;padding:12px 14px;width:100%;text-align:left;cursor:pointer;
+  border:1px solid var(--line-2);border-radius:var(--r);background:rgba(255,255,255,.02);
+  transition:border-color .18s,background .18s;
+}
+.addr:hover{border-color:var(--lime-line);background:var(--lime-dim)}
+.addr-lbl{
+  font-family:var(--mono);font-size:9px;font-weight:500;letter-spacing:.18em;
+  color:var(--ink-4);text-transform:uppercase;flex:none;
+}
+.addr-val{font-size:14px;font-weight:700;letter-spacing:.01em;color:var(--lime);word-break:break-all}
+.addr-act{
+  margin-left:auto;flex:none;font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.16em;
+  color:var(--ink-2);border:1px solid var(--line-2);border-radius:2px;padding:5px 8px;
+  transition:color .16s,border-color .16s;
+}
+.addr.is-copied .addr-act{color:var(--lime);border-color:var(--lime-line)}
+.addr-hint{margin:10px 0 0;font-size:11.5px;line-height:1.7;color:var(--ink-4);max-width:54ch}
+
 /* ============================================================
    footer
    ============================================================ */
@@ -437,6 +460,13 @@ button{font:inherit;color:inherit}
   padding-bottom:1px;transition:color .18s,border-color .18s;
 }
 .foot-link:hover{color:var(--lime);border-color:var(--lime-line)}
+.foot-note b{color:var(--ink-2);font-weight:600}
+.foot-bottom{
+  margin-top:clamp(22px,3vw,32px);padding-top:clamp(14px,2vw,18px);
+  border-top:1px solid var(--line);
+}
+.foot-bottom p{margin:0;font-size:11px;line-height:1.7;color:var(--ink-4)}
+.foot-bottom p + p{margin-top:3px}
 
 /* ============================================================
    modal
@@ -513,6 +543,7 @@ button{font:inherit;color:inherit}
   border:solid #111708;border-width:0 2px 2px 0;transform:rotate(42deg);
 }
 .modal-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.modal-actions .btn--primary{min-width:88px}
 body.modal-open{overflow:hidden}
 
 /* ============================================================
@@ -655,6 +686,10 @@ body.modal-open{overflow:hidden}
                   <b class="sm">사람이 죽었다.</b>
                 </div>
               </div>
+              <div class="prow prow--addr">
+                <span>Server Address</span>
+                <b class="mono">join.wrd.kr:25272</b>
+              </div>
               <div class="prow">
                 <span>Plugin Set</span>
                 <b>6개 항목 · 12.24 적용 예정</b>
@@ -746,7 +781,7 @@ body.modal-open{overflow:hidden}
           <span class="log-num">06</span>
           <div class="log-body">
             <h3>채팅 막음 <span class="en">Chat Off</span></h3>
-            <p>채팅은 꺼져 있고 표지판으로만 이야기할 수 있습니다. 0, 0에 게시판 ㄱㄱ</p>
+            <p>채팅은 꺼져 있고 표지판으로만 이야기할 수 있습니다. 0, 0에 게시판으로 대화할 수 있습니다.</p>
           </div>
           <span class="log-state">적용 예정</span>
         </li>
@@ -754,7 +789,7 @@ body.modal-open{overflow:hidden}
 
       <div class="note" role="note">
         <span class="tag">Note</span>
-        <b>아직 적용은 안 됐음.</b>
+        <b>아직 적용은 되지 않았습니다.</b>
         <p>현재 서버에는 반영되지 않았습니다. 오픈 전 플러그인 최종 점검에서 위 6개 항목이 순서대로 적용됩니다.</p>
       </div>
     </div>
@@ -834,7 +869,7 @@ body.modal-open{overflow:hidden}
         </div>
         <p class="desc">
           서버에 처음 들어오면 정해진 시작 지점 없이, 넓은 범위 안에서 무작위 좌표로 스폰됩니다.
-          서버 주소와 세부 규칙은 오픈 당일 공지합니다.
+          접속 주소는 <b class="mono">join.wrd.kr:25272</b>이고, 세부 규칙은 오픈 당일 공지합니다.
         </p>
       </div>
 
@@ -847,6 +882,12 @@ body.modal-open{overflow:hidden}
             오픈 후 첫 스폰 구역은 <b><span class="nw">5000 × 5000</span> 블록 안 랜덤 스폰</b>입니다.
             모두가 같은 지점에서 시작하지 않으며, 스폰 좌표는 미리 공개하지 않습니다.
           </p>
+          <button class="addr" type="button" data-copy-addr aria-label="서버 주소 join.wrd.kr:25272 복사">
+            <span class="addr-lbl">Server Address</span>
+            <b class="addr-val mono">join.wrd.kr:25272</b>
+            <span class="addr-act" data-copy-label>복사</span>
+          </button>
+          <p class="addr-hint">마인크래프트 멀티 플레이 · 서버 추가에 이 주소를 넣으면 접속됩니다. 세부 규칙은 오픈 당일 공지합니다.</p>
         </div>
 
         <div class="facts">
@@ -889,7 +930,7 @@ body.modal-open{overflow:hidden}
           <i>Minecraft Survival Server</i>
         </span>
       </a>
-      <p class="foot-note">2027 마인크래프트 약탈 서버. 서버 주소와 세부 규칙은 오픈 당일 공지합니다.</p>
+      <p class="foot-note">2027 마인크래프트 약탈 서버. 서버 주소 <b class="mono">join.wrd.kr:25272</b> · 세부 규칙은 오픈 당일 공지합니다.</p>
     </div>
     <div class="foot-right">
       <div class="foot-meta">
@@ -899,6 +940,10 @@ body.modal-open{overflow:hidden}
       </div>
       <a class="foot-link" href="#notice" data-open-modal>공지 다시 보기</a>
     </div>
+  </div>
+  <div class="shell foot-bottom">
+    <p>Copyright © 2026 YUJUN. All rights reserved.</p>
+    <p>Pickle을 활용하였습니다.</p>
   </div>
 </footer>
 
@@ -951,7 +996,6 @@ body.modal-open{overflow:hidden}
         오늘 하루 보지 않기
       </label>
       <div class="modal-actions">
-        <button class="btn btn--quiet" type="button" id="seeNotice">공지 다시 보기</button>
         <button class="btn btn--primary" type="button" data-close-modal>확인</button>
       </div>
     </div>
@@ -996,7 +1040,6 @@ body.modal-open{overflow:hidden}
   /* ---------- modal ---------- */
   var modal = document.getElementById("noticeModal");
   var hideToday = document.getElementById("hideToday");
-  var seeNotice = document.getElementById("seeNotice");
   var KEY = "raid2027.noticeHideUntil";
   var lastFocus = null;
 
@@ -1034,15 +1077,6 @@ body.modal-open{overflow:hidden}
     closers[j].addEventListener("click", closeModal);
   }
 
-  /* 모달 안의 "공지 다시 보기" → 닫고 페이지 안내 블록으로 이동 */
-  if (seeNotice) {
-    seeNotice.addEventListener("click", function () {
-      closeModal();
-      var target = document.getElementById("notice");
-      if (target) { target.scrollIntoView({ behavior: "smooth", block: "center" }); }
-    });
-  }
-
   modal.addEventListener("click", function (e) {
     if (e.target === modal) { closeModal(); }
   });
@@ -1058,6 +1092,47 @@ body.modal-open{overflow:hidden}
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
+
+  /* ---------- 서버 주소 복사 ---------- */
+  var ADDR = "join.wrd.kr:25272";
+
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyAddr(btn) {
+    var label = btn.querySelector("[data-copy-label]");
+    function done(ok) {
+      btn.classList.add("is-copied");
+      if (label) { label.textContent = ok ? "복사됨" : "복사 실패"; }
+      window.clearTimeout(btn.copyTimer);
+      btn.copyTimer = window.setTimeout(function () {
+        btn.classList.remove("is-copied");
+        if (label) { label.textContent = "복사"; }
+      }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ADDR).then(function () { done(true); }, function () { done(legacyCopy(ADDR)); });
+    } else {
+      done(legacyCopy(ADDR));
+    }
+  }
+
+  var addrBtns = document.querySelectorAll("[data-copy-addr]");
+  for (var k = 0; k < addrBtns.length; k++) {
+    addrBtns[k].addEventListener("click", function () { copyAddr(this); });
+  }
 
   /* 첫 접속 자동 팝업 (당일 "오늘 하루 보지 않기"를 누른 경우 제외) */
   if (safeGet(KEY) !== todayKey()) {
