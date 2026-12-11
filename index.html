@@ -261,6 +261,8 @@ main{position:relative;z-index:1}
 .hero-swap-viewport{
   position:relative;display:block;width:100%;height:1.02em;
   perspective:1100px;white-space:nowrap;
+  /* 들어오는 글자가 아래 '약탈 서버' 줄 위로 겹쳐 보이지 않게 아래쪽만 살짝 가린다 */
+  clip-path:inset(-1.4em 0 -.12em 0);
 }
 .hero-swap-layer{
   position:absolute;left:0;top:0;
