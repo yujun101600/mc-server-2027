@@ -237,6 +237,8 @@ main{position:relative;z-index:1}
 .hero-copy{
   position:relative;z-index:2;
   padding:76px 78px;max-width:820px;
+  flex:1 1 auto;width:100%; /* 내용 크기 대신 차지할 수 있는 폭을 쓴다(size container) */
+  container-type:inline-size; /* h1이 자기 폭을 기준으로 글자 크기를 정한다 */
 }
 .kicker{
   display:inline-flex;align-items:center;gap:8px;
@@ -246,10 +248,54 @@ main{position:relative;z-index:1}
 .kicker::before{content:"";width:5px;height:5px;background:var(--lime-2);flex:none}
 .hero h1{
   margin:26px 0 0;
-  font-size:clamp(34px,3.6vw,57.8px);font-weight:850;line-height:1;
+  display:grid;justify-items:start;align-content:start;gap:0;
+  /* PC에서는 기존 크기 그대로, 좁은 폭에서는 가장 긴 문구가 한 줄에 들어가는 선까지만 키운다 */
+  font-size:clamp(34px,3.6vw,57.8px);
+  font-size:min(clamp(34px,3.6vw,57.8px),9.2cqw);
+  font-weight:850;line-height:1;
   letter-spacing:-.03em;color:var(--ink);
 }
 .hero h1 strong{display:block;font-weight:850;color:var(--lime-2)}
+
+/* 히어로 첫 줄 순환 — 위키드 호스트(wk8-letter-swap)와 같은 글자 단위 3D 플립 */
+.hero-swap-viewport{
+  position:relative;display:block;width:100%;height:1.02em;
+  perspective:1100px;white-space:nowrap;
+}
+.hero-swap-layer{
+  position:absolute;left:0;top:0;
+  display:inline-flex;align-items:center;
+  white-space:nowrap;transform-style:preserve-3d;
+}
+.hero-swap-letter{
+  display:inline-block;min-width:.04em;
+  transform:translateY(0) rotateX(0deg);
+  transform-origin:50% 50% -.35em;
+  backface-visibility:hidden;
+  will-change:transform,opacity;
+}
+.hero-swap-letter.is-space{width:.34em}
+.hero-swap-layer.is-leaving .hero-swap-letter{
+  animation:hero-swap-out .56s cubic-bezier(.55,.06,.25,1) both;
+  animation-delay:calc(var(--i,0) * 22ms);
+}
+.hero-swap-layer.is-entering .hero-swap-letter{
+  animation:hero-swap-in .56s cubic-bezier(.22,.72,.2,1) both;
+  animation-delay:calc(80ms + var(--i,0) * 22ms);
+}
+@keyframes hero-swap-out{
+  0%{opacity:1;transform:translateY(0) rotateX(0deg)}
+  100%{opacity:0;transform:translateY(-.7em) rotateX(90deg)}
+}
+@keyframes hero-swap-in{
+  0%{opacity:0;transform:translateY(.7em) rotateX(-90deg)}
+  100%{opacity:1;transform:translateY(0) rotateX(0deg)}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-swap-viewport{height:auto;min-height:0}
+  .hero-swap-layer{position:relative}
+  .hero-swap-letter{animation:none !important;transform:none !important}
+}
 .hero .lead{
   margin:28px 0 0;max-width:630px;
   font-size:clamp(15px,1.15vw,18.2px);line-height:1.75;color:var(--ink-2);font-weight:400;
@@ -443,7 +489,7 @@ html.moments-on .block--moments.is-center .moments-cta{visibility:visible}
   /* 모바일은 카드 3행이 무대 중앙을 차지하므로, 카드가 벌어질 때 위로 물러나고
      제목·CTA는 아래 빈 띠에서 올라온다(중앙에 겹쳐 읽히지 않던 문제) */
   html.moments-on .moments-sticky{
-    top:72px;height:calc(100svh - 72px);min-height:480px;
+    top:80px;height:calc(100svh - 80px);min-height:480px;
     grid-template-rows:1fr auto auto;align-content:end;padding-bottom:16px;
   }
   html.moments-on .moments-title{font-size:clamp(22px,6vw,30px)}
@@ -768,9 +814,10 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
   .cd-cell:nth-last-child(-n+2){border-bottom:0}
 }
 @media (max-width:640px){
-  body{font-size:14px;padding-top:74px}
-  #devlog,#schedule,#spawn,#contact{scroll-margin-top:84px}
-  .nav{top:8px;height:56px;padding:0 12px;width:calc(100% - 16px)}
+  body{font-size:14px;padding-top:80px}
+  #devlog,#schedule,#spawn,#contact{scroll-margin-top:88px}
+  /* 상단바는 위키드 호스트처럼 모바일에서도 64px 유지 (top 8 + 64 + 8) */
+  .nav{top:8px;height:64px;padding:0 14px;width:calc(100% - 16px)}
   .brand-word{font-size:15px;letter-spacing:-.4px}
   .brand-mark{width:20px;height:20px}
   .nav-row{gap:8px}
@@ -780,6 +827,8 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
   .nav-notice{height:34px;padding:0 9px;font-size:11.5px;gap:5px}
   .nav-notice svg{width:9px;height:9px}
   .btn{height:38px;padding:0 14px;font-size:12.5px}
+  /* 64px 바에 맞춰 안쪽 버튼도 40px(데스크톱과 같은 높이)로 */
+  .nav .nav-addr,.nav .nav-notice{height:40px}
   .icon-btn{width:36px;height:36px}
   .stage{padding:18px 8px 48px}
   .hero-copy{padding:34px 22px 40px}
@@ -826,12 +875,12 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
   .nav-addr-short{display:inline}
 }
 @media (max-width:374px){
-  .nav{height:52px;padding:0 9px}
+  .nav{height:64px;padding:0 12px}
   .brand-word{font-size:14px;letter-spacing:-.5px}
   .brand{gap:6px}
   .brand-mark{width:18px;height:18px}
-  .nav-addr{height:32px;padding:0 7px;font-size:9.5px}
-  .nav-notice{height:32px;padding:0 9px;font-size:11.5px}
+  .nav .nav-addr{height:36px;padding:0 7px;font-size:9.5px}
+  .nav .nav-notice{height:36px;padding:0 9px;font-size:11.5px}
   .nav-notice svg{display:none}
 }
 @media (prefers-reduced-motion:reduce){
@@ -896,8 +945,8 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
       <canvas class="hero-field" id="heroField" aria-hidden="true"></canvas>
       <div class="hero-copy">
         <span class="kicker">Minecraft Survival · Pre-release</span>
-        <h1>
-          2027 마인크래프트
+        <h1 class="hero-swap" data-hero-swap data-hero-swap-phrases='["2027 마인크래프트","친구들끼리만 할 수 있는","보안이 강력한","안정성이 뛰어난"]' data-hero-swap-interval="3000" aria-label="2027 마인크래프트 약탈 서버">
+          <span class="hero-swap-viewport" data-hero-swap-viewport aria-hidden="true"><span class="hero-swap-layer is-current">2027 마인크래프트</span></span>
           <strong>약탈 서버</strong>
         </h1>
         <p class="lead">
@@ -2162,8 +2211,90 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
     if (!animId) animId = requestAnimationFrame(loop);
   }
 
+  /* ==========================================================
+     히어로 첫 줄 — 3초마다 문구를 글자 단위 3D 플립으로 교체
+     (위키드 호스트 wk8-letter-swap과 같은 방식: 글자당 22ms 스태거, 0.56s)
+     ========================================================== */
+  function initHeroSwap() {
+    var root = document.querySelector("[data-hero-swap]");
+    if (!root) return;
+    var viewport = root.querySelector("[data-hero-swap-viewport]");
+    if (!viewport) return;
+
+    var phrases = [];
+    try {
+      phrases = JSON.parse(root.getAttribute("data-hero-swap-phrases") || "[]");
+    } catch (e) {
+      phrases = [];
+    }
+    phrases = phrases.filter(function (phrase) {
+      return typeof phrase === "string" && phrase.trim() !== "";
+    });
+    if (!phrases.length) return;
+
+    var interval = Math.max(1000, parseInt(root.getAttribute("data-hero-swap-interval"), 10) || 3000);
+    var current = 0;
+    var nextTimer = 0;
+    var cleanTimer = 0;
+
+    function createLayer(text, stateClass) {
+      var layer = document.createElement("span");
+      layer.className = "hero-swap-layer " + stateClass;
+      Array.prototype.forEach.call(Array.from(text), function (character, index) {
+        var letter = document.createElement("span");
+        letter.className = "hero-swap-letter" + (character === " " ? " is-space" : "");
+        letter.style.setProperty("--i", index);
+        letter.textContent = character === " " ? "\u00a0" : character;
+        layer.appendChild(letter);
+      });
+      return layer;
+    }
+
+    function label(text) {
+      root.setAttribute("aria-label", text + " 약탈 서버");
+    }
+
+    viewport.replaceChildren(createLayer(phrases[0], "is-current"));
+    label(phrases[0]);
+
+    /* 줄이기 설정에서는 정적인 첫 문구 + '약탈 서버'만 남긴다 */
+    if (reduceMotion || phrases.length < 2) return;
+
+    function swap() {
+      var outgoing = viewport.querySelector(".hero-swap-layer.is-current");
+      var nextIndex = (current + 1) % phrases.length;
+      var incoming = createLayer(phrases[nextIndex], "is-entering");
+      var longest = Math.max(phrases[current].length, phrases[nextIndex].length);
+
+      if (outgoing) {
+        outgoing.classList.remove("is-current");
+        outgoing.classList.add("is-leaving");
+      }
+      viewport.appendChild(incoming);
+      current = nextIndex;
+      label(phrases[current]);
+
+      window.clearTimeout(cleanTimer);
+      cleanTimer = window.setTimeout(function () {
+        if (outgoing) outgoing.remove();
+        incoming.classList.remove("is-entering");
+        incoming.classList.add("is-current");
+      }, 720 + longest * 22);
+
+      nextTimer = window.setTimeout(swap, interval);
+    }
+
+    nextTimer = window.setTimeout(swap, interval);
+
+    window.addEventListener("pagehide", function () {
+      window.clearTimeout(nextTimer);
+      window.clearTimeout(cleanTimer);
+    }, { once: true });
+  }
+
   initFields();
   buildBrandIntro();
+  initHeroSwap();
 
   var rTimer = null;
   window.addEventListener("resize", function () {
