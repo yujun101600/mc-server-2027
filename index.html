@@ -14,6 +14,16 @@
   window.setTimeout(fallback, 2500);
 })();
 </script>
+<script>
+/* 브랜드 로고 인트로 부트 — 첫 그림 전에 진짜 워드마크를 숨겨 재생이 겹쳐 보이지 않게 한다.
+   (줄이기 설정이면 아예 켜지 않고, 스크립트가 죽어도 9초 뒤에는 원래대로 보인다) */
+(function () {
+  var d = document.documentElement;
+  if (!window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  d.classList.add("brand-intro");
+  window.setTimeout(function () { d.classList.remove("brand-intro"); }, 9000);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>2027 RAID SMP · 2026.12.25 18:00 오픈</title>
 <meta name="description" content="2027 마인크래프트 약탈 서버. 2026년 12월 25일 오후 6시 00분 오픈. 월드 20000 × 20000, 첫 스폰은 5000 × 5000 블록 안 랜덤 스폰. 문의: YUJUN 디스코드 DM." />
@@ -107,13 +117,39 @@ button{font:inherit;color:inherit}
   font-size:18px;font-weight:600;letter-spacing:-.45px;line-height:1.2;
   white-space:nowrap;color:var(--ink);
 }
-.brand-word.is-intro .bw-ghost{visibility:hidden}
-.bw-stack{position:absolute;inset:0;display:block}
-.bw-layer{position:absolute;left:0;top:0;display:flex;align-items:flex-start;line-height:1.2;white-space:nowrap}
-.bw-layer i{font-style:normal;display:inline-block;will-change:transform,opacity}
-.bw-layer.is-gone{display:none}
+/* 로고 인트로: 진짜 워드마크는 자리만 차지한 채 숨고, 그 위 겹침 층에서 글자가 만들어진다 */
+html.brand-intro .bw-ghost{visibility:hidden}
+.bw-stack{position:absolute;inset:0;display:block;pointer-events:none}
+.bw-word{
+  position:absolute;left:0;top:0;width:auto;height:100%;
+  display:flex;align-items:center;white-space:nowrap;
+  perspective:420px;
+}
+.bw-ch{
+  display:inline-block;transform-origin:50% 60%;backface-visibility:hidden;
+  animation:bw-ch-in .4s cubic-bezier(.2,.8,.2,1) both;
+}
+.bw-ch.is-out{animation:bw-ch-out .24s cubic-bezier(.5,0,.9,.4) both}
+@keyframes bw-ch-in{
+  from{opacity:0;filter:blur(6px);transform:rotateY(90deg) translateY(.08em)}
+  to{opacity:1;filter:blur(0);transform:none}
+}
+@keyframes bw-ch-out{
+  from{opacity:1;filter:blur(0);transform:none}
+  to{opacity:0;filter:blur(5px);transform:rotateY(-90deg)}
+}
+.bw-dot{
+  flex:0 0 auto;width:.28em;height:.28em;margin-left:.16em;border-radius:50%;
+  background:var(--lime);
+  transition:background-color .16s ease,opacity .2s ease,transform .16s ease;
+}
+.bw-word.is-typing .bw-dot{animation:bw-dot .45s ease-in-out infinite alternate}
+.bw-word.is-idle .bw-dot{background:#416315}
+.bw-word.is-deleting .bw-dot{background:#ef4444;transform:scale(.85)}
+.bw-word.is-done .bw-dot{opacity:0}
+@keyframes bw-dot{from{transform:scale(.7)}to{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){
-  .bw-layer i{transition:none !important;opacity:1 !important;transform:none !important;filter:none !important}
+  .bw-word{display:none}
 }
 
 .nav-center{display:flex;align-items:center;gap:4px;flex:1 1 auto;justify-content:flex-start;margin-left:22px}
@@ -160,8 +196,11 @@ button{font:inherit;color:inherit}
 }
 .nav-addr:hover{background:#262623;color:var(--ink);border-color:#4A4D48}
 .nav-addr svg{flex:none;opacity:.7}
+.nav-addr-short{display:none}
 .nav-addr.is-copied{color:var(--lime-2);border-color:rgba(164,226,56,.45)}
 .nav-addr.is-copied svg{opacity:1;color:var(--lime)}
+.nav-notice{height:40px;padding:0 15px;font-size:12.5px;gap:6px}
+.nav-notice svg{opacity:.75}
 
 /* ============================================================
    2. stage / block
@@ -309,115 +348,103 @@ main{position:relative;z-index:1}
 .note p{margin:0;font-size:12.5px;line-height:1.65;color:var(--ink-2);flex:1;min-width:220px}
 
 /* ============================================================
-   6.5 moments — 스크롤 연동 3열 콜라주
-   400vh 트랙 안에서 sticky 화면을 고정한 채 진행도에 따라
-   타일이 모이고·벌어지고·제목이 떠오른다(store.teamwicked.me wk8-coverage 톤)
+   6.5 moments — 핵심 장점 카드 6개
+   기본값은 정적 카드 그리드(스크립트가 없거나 모션 줄이기에서도 그대로 읽힌다).
+   html.moments-on 일 때만 360vh 트랙 + sticky 무대에서 진행도에 따라
+   카드가 모여(0→0.35) · 커지며 바깥으로 벌어지고(0.35→0.72) ·
+   제목과 CTA가 떠오른다(0.55→0.90). 위키드 호스트 카드 톤.
    ============================================================ */
 .block--moments{
   /* sticky는 overflow:hidden 조상에서 동작하지 않으므로 clip */
-  overflow:clip;
+  overflow-x:clip;overflow-y:clip;
   border-left-color:rgba(58,60,57,var(--m-edge,1));
   border-right-color:rgba(58,60,57,var(--m-edge,1));
 }
-.moments-track{height:400vh;min-height:2600px}
-.moments-sticky{
+.moments-track{min-height:0}
+.moments-sticky{display:block;padding:30px 20px 36px}
+.moments-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;padding:0;
+  max-width:min(1120px,94%);margin-inline:auto;
+}
+.moments-card{
+  position:relative;display:flex;flex-direction:column;gap:12px;
+  min-height:146px;padding:20px 20px 18px;
+  background:#181917;border:1px solid #2A2C29;border-radius:4px;
+}
+.moments-card::before{
+  content:"";position:absolute;left:-1px;top:-1px;width:38px;height:2px;
+  background:var(--lime);border-radius:4px 0 0 0;
+}
+.mc-top{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;line-height:1}
+.mc-num{color:var(--lime)}
+.mc-slash{color:var(--ink-4)}
+.mc-tag{color:var(--ink-3)}
+.mc-h{margin:0;font-size:clamp(17px,1.3vw,23px);font-weight:800;line-height:1.16;letter-spacing:-.035em;color:var(--ink)}
+.mc-p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink-2);letter-spacing:-.01em}
+.mc-p .mono{font-size:11.5px;letter-spacing:0;color:var(--ink)}
+.moments-title{
+  margin:28px auto 0;font-size:clamp(23px,3.4vw,34px);font-weight:850;
+  line-height:1.12;letter-spacing:-.035em;color:var(--ink);text-align:center;word-break:keep-all;
+}
+.moments-title strong{font-weight:850}
+.moments-cta{display:flex;width:max-content;max-width:100%;margin:20px auto 0}
+
+/* --- 모션 무대: html.moments-on (JS가 조건을 확인한 뒤 붙인다) --- */
+html.moments-on .moments-track{height:360vh;min-height:2300px}
+html.moments-on .moments-sticky{
   position:sticky;top:88px;
-  height:calc(100svh - 88px);min-height:560px;
+  height:calc(100svh - 88px);min-height:520px;
   display:grid;grid-template-rows:1fr auto auto 1fr;
   align-items:center;justify-items:center;
-  padding:0 24px;
-  overflow-x:visible;overflow-y:clip;
+  padding:0;overflow-x:clip;overflow-y:clip;
   isolation:isolate;
 }
-/* 타일이 모이기 전 빈 무대가 밋밋하지 않도록 깔아 두는 해치 */
-.moments-sticky::before{
+html.moments-on .moments-sticky::before{
   content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
   background:repeating-linear-gradient(45deg,transparent 0 2px,rgba(243,245,239,.032) 2px 4px);
   opacity:calc(.75 - .6 * var(--m-op,0));
 }
-.moments-grid{
+html.moments-on .moments-grid{
   position:absolute;inset:0;z-index:1;
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:14px;padding:18px;
+  align-content:center;gap:14px;padding:22px 26px;
   opacity:var(--m-op,0);
-  transform:scale(var(--m-scale,1));
-  transform-origin:center center;
   pointer-events:none;
-  will-change:transform,opacity;
 }
-.moments-col{
-  display:flex;flex-direction:column;justify-content:center;gap:14px;
-  will-change:transform;
-}
-.moments-col[data-col="1"]{transform:translate3d(var(--m-c1x,0px),var(--m-c1y,0px),0)}
-.moments-col[data-col="2"]{transform:translate3d(0,var(--m-c2y,0px),0)}
-.moments-col[data-col="3"]{transform:translate3d(var(--m-c3x,0px),var(--m-c3y,0px),0)}
-.moments-tile{
-  position:relative;display:block;flex:0 0 auto;margin:0;width:100%;aspect-ratio:1;overflow:hidden;
-  background:#0E0F0D;
-  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
-  transform:translate3d(0,calc(var(--m-tile-spread,0px) * var(--d,1)),0);
-  will-change:transform;
-}
-.moments-tile img{
-  position:absolute;inset:0;
-  width:100%;height:100%;object-fit:cover;
-  filter:saturate(.92) contrast(1.05) brightness(.94);
-}
-.moments-tile::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(18,18,17,.04),rgba(18,18,17,.34));
-  box-shadow:inset 0 0 0 1px rgba(243,245,239,.055);
-}
-.moments-title{
+html.moments-on .moments-card{will-change:transform}
+html.moments-on .moments-title{
   grid-row:2;z-index:2;position:relative;margin:0;
-  font-size:clamp(26px,3.4vw,50px);font-weight:850;line-height:1.1;letter-spacing:-.03em;
-  color:#fff;text-align:center;word-break:keep-all;
-  mix-blend-mode:difference;
+  font-size:clamp(26px,3.4vw,50px);line-height:1.1;
+  color:#fff;mix-blend-mode:difference;
   opacity:var(--m-center,0);
-  transform:translate3d(0,var(--m-center-y,28px),0);
-  pointer-events:none;
-  will-change:transform,opacity;
+  transform:translate3d(0,var(--m-center-y,30px),0);
+  pointer-events:none;will-change:transform,opacity;
 }
-.moments-title strong{font-weight:850;color:#fff}
-.moments-cta{
-  grid-row:3;z-index:2;margin:22px 0 0;
+html.moments-on .moments-title strong{color:#fff}
+html.moments-on .moments-cta{
+  grid-row:3;z-index:3;margin:22px 0 0;
   opacity:var(--m-center,0);
-  transform:translate3d(0,var(--m-center-y,28px),0);
-  visibility:hidden;
-  will-change:transform,opacity;
+  transform:translate3d(0,var(--m-center-y,30px),0);
+  visibility:hidden;will-change:transform,opacity;
 }
-.block--moments.is-center .moments-cta{visibility:visible}
+html.moments-on .block--moments.is-center .moments-cta{visibility:visible}
 
-/* 작은 화면·모션 최소화: 고정 없이 정적 3열 그리드 + 제목 + CTA가 겹침 없이 쌓인다 */
-@media (max-width:900px),(max-height:620px),(prefers-reduced-motion:reduce){
-  .block--moments{overflow:hidden}
-  .moments-track{height:auto;min-height:0}
-  .moments-sticky{
-    position:static;top:auto;height:auto;min-height:0;
-    display:block;padding:30px 20px 36px;overflow:visible;
-    /* justify-items는 상속된다 — block 자식이 shrink-to-fit 되는 걸 막는다 */
-    justify-items:normal;align-items:normal;
+@media (max-width:900px){
+  .moments-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .moments-card{min-height:132px;padding:15px 14px 14px;gap:9px}
+  .mc-top{font-size:9px;letter-spacing:.1em;gap:6px}
+  .mc-h{font-size:15.5px;line-height:1.2}
+  .mc-p{font-size:11.5px;line-height:1.55}
+  .mc-p .mono{font-size:10.5px}
+  html.moments-on .moments-grid{padding:10px 8px;gap:10px}
+  /* 모바일은 카드 3행이 무대 중앙을 차지하므로, 카드가 벌어질 때 위로 물러나고
+     제목·CTA는 아래 빈 띠에서 올라온다(중앙에 겹쳐 읽히지 않던 문제) */
+  html.moments-on .moments-sticky{
+    top:72px;height:calc(100svh - 72px);min-height:480px;
+    grid-template-rows:1fr auto auto;align-content:end;padding-bottom:16px;
   }
-  .moments-sticky::before{display:none}
-  .moments-grid{
-    position:static;inset:auto;transform:none;opacity:1;
-    gap:8px;padding:0;
-  }
-  .moments-col{transform:none;gap:8px;align-content:start}
-  .moments-tile{
-    transform:none;
-    clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
-  }
-  .moments-tile img{filter:saturate(.95) contrast(1.03) brightness(1.02)}
-  .moments-title{
-    mix-blend-mode:normal;opacity:1;transform:none;
-    margin:30px auto 0;font-size:clamp(23px,6.4vw,34px);color:var(--ink);
-  }
-  .moments-cta{
-    opacity:1;transform:none;visibility:visible;
-    display:flex;width:max-content;max-width:100%;margin:20px auto 0;
-  }
+  html.moments-on .moments-title{font-size:clamp(22px,6vw,30px)}
+  html.moments-on .moments-cta{margin-top:16px;height:38px;padding:0 16px;font-size:12.5px}
 }
 
 /* ============================================================
@@ -743,8 +770,12 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
   .nav{top:8px;height:56px;padding:0 12px;width:calc(100% - 16px)}
   .brand-word{font-size:15px;letter-spacing:-.4px}
   .brand-mark{width:20px;height:20px}
-  .nav-right .icon-btn:last-child{display:none}
-  .nav-addr{height:36px;padding:0 10px;font-size:11px;gap:6px;min-width:154px}
+  .nav-row{gap:8px}
+  .nav-right{flex:0 0 auto;gap:6px}
+  .nav-addr{height:34px;padding:0 8px;font-size:10px;gap:5px;min-width:0;letter-spacing:-.02em}
+  .nav-addr svg{display:none}
+  .nav-notice{height:34px;padding:0 9px;font-size:11.5px;gap:5px}
+  .nav-notice svg{width:9px;height:9px}
   .btn{height:38px;padding:0 14px;font-size:12.5px}
   .icon-btn{width:36px;height:36px}
   .stage{padding:18px 8px 48px}
@@ -784,12 +815,21 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
   .foot-grid{grid-template-columns:1fr 1fr;gap:26px;padding-bottom:32px}
   .foot-top{grid-column:1 / -1;grid-row:auto;justify-self:start}
   .modal-foot{flex-direction:column;align-items:stretch}
-  .today-hide{justify-content:center}
   .modal-actions .btn{flex:1}
 }
+/* 좁은 폰 폭: 주소 대신 '주소 복사' 칩으로 바꿔 로고와 두 버튼이 한 줄에 들어간다 */
+@media (max-width:430px){
+  .nav-addr-text{display:none}
+  .nav-addr-short{display:inline}
+}
 @media (max-width:374px){
-  .nav-addr{height:36px;padding:0 9px;font-size:10.5px;gap:0;min-width:0}
-  .nav-addr svg{display:none}
+  .nav{height:52px;padding:0 9px}
+  .brand-word{font-size:14px;letter-spacing:-.5px}
+  .brand{gap:6px}
+  .brand-mark{width:18px;height:18px}
+  .nav-addr{height:32px;padding:0 7px;font-size:9.5px}
+  .nav-notice{height:32px;padding:0 9px;font-size:11.5px}
+  .nav-notice svg{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
@@ -799,14 +839,6 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
 </style>
 </head>
 <body>
-
-<noscript><style>
-  /* 스크립트가 없어도 콜라주 섹션의 타일·제목·CTA가 그대로 보이게 */
-  .moments-grid{opacity:1 !important;transform:none !important}
-  .moments-col{transform:none !important}
-  .moments-title{opacity:1 !important;transform:none !important}
-  .moments-cta{opacity:1 !important;transform:none !important;visibility:visible !important}
-</style></noscript>
 
 <canvas class="backdrop" id="backdrop" aria-hidden="true"></canvas>
 
@@ -821,7 +853,7 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
           <rect x="13.5" y="13.5" width="4.5" height="4.5" fill="currentColor" fill-opacity=".45"/>
         </svg>
       </span>
-      <span class="brand-word" id="brandWord" data-phrases="2027 RAID SAFE|2027 RAID FAST|2027 RAID SMP">
+      <span class="brand-word" id="brandWord">
         <span class="bw-ghost" aria-hidden="true">2027 RAID SMP</span>
         <span class="bw-stack" aria-hidden="true"></span>
         <span class="sr-only">2027 RAID SMP</span>
@@ -838,13 +870,15 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
     <div class="nav-right">
       <button class="nav-addr" type="button" data-copy-addr aria-label="서버 주소 join.wrd.kr:25272 복사" title="클릭해서 서버 주소 복사">
         <span class="nav-addr-text" data-copy-label>join.wrd.kr:25272</span>
+        <span class="nav-addr-short" data-copy-label>주소 복사</span>
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <rect x="9" y="9" width="11" height="11" rx="1.6"/><path d="M15 5.5H6.5A1.5 1.5 0 0 0 5 7v8.5" stroke-linecap="round"/>
         </svg>
       </button>
-      <button class="icon-btn" type="button" data-scroll-top aria-label="맨 위로" title="맨 위로">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <button class="btn nav-notice" type="button" data-open-modal aria-haspopup="dialog">
+        공지 보기
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </button>
     </div>
@@ -981,29 +1015,41 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
       </div>
     </section>
 
-    <!-- ================= 01.5 MOMENTS (스크롤 연동 콜라주) ================= -->
-    <section class="block block--moments" id="moments" data-moments aria-label="2027 RAID SMP의 순간들">
+    <!-- ================= 01.5 MOMENTS (핵심 장점 6 · 스크롤 연동) ================= -->
+    <section class="block block--moments" id="moments" data-moments aria-label="2027 RAID SMP 핵심 장점">
       <div class="moments-track" data-moments-track>
         <div class="moments-sticky" data-moments-sticky>
-          <div class="moments-grid" data-moments-grid aria-hidden="true">
-            <div class="moments-col" data-col="1">
-              <figure class="moments-tile" style="--d:-1"><img src="assets/moments/01-fortress.webp" alt="" width="760" height="760" decoding="async" /></figure>
-              <figure class="moments-tile" style="--d:-0.34"><img src="assets/moments/02-nether-portal.webp" alt="" width="760" height="760" decoding="async" /></figure>
-              <figure class="moments-tile" style="--d:0.34"><img src="assets/moments/03-tnt.webp" alt="" width="760" height="760" decoding="async" /></figure>
-              <figure class="moments-tile" style="--d:1"><img src="assets/moments/04-treasure.webp" alt="" width="760" height="760" decoding="async" /></figure>
-            </div>
-            <div class="moments-col" data-col="2">
-              <figure class="moments-tile" style="--d:-1"><img src="assets/moments/05-sword.webp" alt="" width="760" height="760" decoding="async" /></figure>
-              <figure class="moments-tile" style="--d:-0.34"><img src="assets/moments/06-redstone.webp" alt="" width="760" height="760" decoding="async" /></figure>
-              <figure class="moments-tile" style="--d:0.34"><img src="assets/moments/07-night-forest.webp" alt="" width="760" height="760" decoding="async" /></figure>
-              <figure class="moments-tile" style="--d:1"><img src="assets/moments/08-world-border.webp" alt="" width="760" height="760" decoding="async" /></figure>
-            </div>
-            <div class="moments-col" data-col="3">
-              <figure class="moments-tile" style="--d:-1"><img src="assets/moments/09-end.webp" alt="" width="760" height="760" decoding="async" /></figure>
-              <figure class="moments-tile" style="--d:-0.34"><img src="assets/moments/10-watchtower.webp" alt="" width="760" height="760" decoding="async" /></figure>
-              <figure class="moments-tile" style="--d:0.34"><img src="assets/moments/11-sculk.webp" alt="" width="760" height="760" decoding="async" /></figure>
-              <figure class="moments-tile" style="--d:1"><img src="assets/moments/12-beacon.webp" alt="" width="760" height="760" decoding="async" /></figure>
-            </div>
+          <div class="moments-grid" data-moments-grid>
+            <article class="moments-card">
+              <div class="mc-top"><span class="mc-num">01</span><span class="mc-slash">/</span><span class="mc-tag">INFRA</span></div>
+              <h3 class="mc-h">서버 관리는 기본</h3>
+              <p class="mc-p">자동 백업과 24/7 모니터링으로 끊김 없는 운영</p>
+            </article>
+            <article class="moments-card">
+              <div class="mc-top"><span class="mc-num">02</span><span class="mc-slash">/</span><span class="mc-tag">SPEED</span></div>
+              <h3 class="mc-h">속도는 누구나</h3>
+              <p class="mc-p">쾌적한 반응 속도와 안정적인 TPS 유지</p>
+            </article>
+            <article class="moments-card">
+              <div class="mc-top"><span class="mc-num">03</span><span class="mc-slash">/</span><span class="mc-tag">WORLD</span></div>
+              <h3 class="mc-h">20,000 × 20,000</h3>
+              <p class="mc-p">광활한 월드와 5,000 × 5,000 랜덤 첫 스폰</p>
+            </article>
+            <article class="moments-card">
+              <div class="mc-top"><span class="mc-num">04</span><span class="mc-slash">/</span><span class="mc-tag">RAID</span></div>
+              <h3 class="mc-h">완전 야생 약탈</h3>
+              <p class="mc-p">로케이터 바 OFF · 채팅 OFF, 순수 생존과 경쟁</p>
+            </article>
+            <article class="moments-card">
+              <div class="mc-top"><span class="mc-num">05</span><span class="mc-slash">/</span><span class="mc-tag">SEASON</span></div>
+              <h3 class="mc-h">12.25 — 01.08</h3>
+              <p class="mc-p">14일 한정 시즌, 연말연시 집중 오픈</p>
+            </article>
+            <article class="moments-card">
+              <div class="mc-top"><span class="mc-num">06</span><span class="mc-slash">/</span><span class="mc-tag">JOIN</span></div>
+              <h3 class="mc-h">바로 접속</h3>
+              <p class="mc-p"><span class="mono">join.wrd.kr:25272</span> · 정품 계정 누구나</p>
+            </article>
           </div>
           <h2 class="moments-title" data-moments-title>2027 RAID SMP의<br /><strong>모든 순간</strong>을 한눈에</h2>
           <a class="btn btn--lime moments-cta" data-moments-cta href="#spawn">
@@ -1286,10 +1332,6 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
     </div>
 
     <div class="modal-foot">
-      <label class="today-hide">
-        <input type="checkbox" id="hideToday" />
-        오늘 하루 보지 않기
-      </label>
       <div class="modal-actions">
         <button class="btn btn--lime" type="button" data-close-modal>확인</button>
       </div>
@@ -1477,73 +1519,98 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
   }
 
   /* ==========================================================
-     브랜드 인트로 : 2027 RAID SAFE → FAST → SMP
+     브랜드 인트로 — 위키드 호스트(wh-logo-intro.js)와 같은 방식
+     진짜 워드마크(2027 RAID SMP)는 자리만 차지한 채 숨겨 두고,
+     같은 글꼴의 겹침 층에서 40ms/글자로 "2027 RAID "를 친 뒤
+     FAST → SAFE → SMP 로 단어를 바꾼다(300ms 대기 · 24ms 역순 삭제).
+     글자는 perspective 420px 안에서 Y축 회전+블러로 나타나고 사라지며,
+     점 커서는 입력(라임 펄스)·대기(진초록)·삭제(빨강)·완료(투명)로 바뀐다.
+     레이아웃은 흔들리지 않는다(겹침 층은 absolute).
      ========================================================== */
   function buildBrandIntro() {
     var el = document.getElementById("brandWord");
-    if (!el) return;
+    var root = document.documentElement;
+    if (!el || !root.classList.contains("brand-intro")) return; /* 줄이기 설정·이미 끝남 */
+
     var stack = el.querySelector(".bw-stack");
     var ghost = el.querySelector(".bw-ghost");
-    if (!stack) return;
+    var finished = false;
 
-    var phrases = (el.getAttribute("data-phrases") || "2027 RAID SMP").split("|");
-    var finalPhrase = phrases[phrases.length - 1];
-    if (ghost) ghost.textContent = finalPhrase;
+    function reveal() {
+      if (finished) return;
+      finished = true;
+      root.classList.remove("brand-intro");   /* 진짜 워드마크가 다시 보인다 */
+      if (stack) stack.textContent = "";
+    }
+    if (!stack || !ghost) { reveal(); return; }
+    window.setTimeout(reveal, 4500);          /* 타임라인은 약 2.5초 — 안전망 */
 
-    if (reduceMotion || phrases.length < 2) return; /* 최종 문구가 그대로 보인다 */
+    var PREFIX = "2027 RAID ";
+    var CYCLE = ["FAST", "SAFE", "SMP"];
 
-    el.classList.add("is-intro");
+    var word = document.createElement("span");
+    word.className = "bw-word";
+    var text = document.createElement("span");
+    text.style.display = "inline-flex";
+    var dot = document.createElement("i");
+    dot.className = "bw-dot";
+    word.appendChild(text);
+    word.appendChild(dot);
+    stack.appendChild(word);
 
-    var layers = phrases.map(function (phrase) {
-      var layer = document.createElement("span");
-      layer.className = "bw-layer";
-      for (var i = 0; i < phrase.length; i++) {
-        var ch = document.createElement("i");
-        ch.textContent = phrase.charAt(i) === " " ? "\u00A0" : phrase.charAt(i);
-        ch.style.opacity = "0";
-        ch.style.transform = "translateY(7px)";
-        ch.style.filter = "blur(3px)";
-        ch.style.transition = "opacity .34s cubic-bezier(.22,.72,.24,1), transform .34s cubic-bezier(.22,.72,.24,1), filter .34s";
-        ch.style.transitionDelay = (i * 0.018) + "s";
-        layer.appendChild(ch);
-      }
-      layer.style.opacity = "0";
-      layer.style.transition = "opacity .18s ease";
-      stack.appendChild(layer);
-      return layer;
-    });
-
-    var HOLD = 420;   /* 글자 등장 후 유지 */
-    var GAP = 90;     /* 레이어 사이 간격 */
-
-    function show(index) {
-      if (index >= layers.length) return;
-      var layer = layers[index];
-      layer.style.opacity = "1";
-      Array.prototype.forEach.call(layer.children, function (ch, i) {
-        window.setTimeout(function () {
-          ch.style.opacity = "1";
-          ch.style.transform = "translateY(0)";
-          ch.style.filter = "blur(0px)";
-        }, i * 18);
+    function later(ms) { return new Promise(function (r) { window.setTimeout(r, ms); }); }
+    function state(name) {
+      word.classList.remove("is-typing", "is-idle", "is-deleting", "is-done");
+      word.classList.add(name);
+    }
+    /* 벽시계 기준 진행 — 프레임이 늦으면 밀린 글자를 한꺼번에 채운다 */
+    function step(count, speed, each) {
+      return new Promise(function (resolve) {
+        var start = performance.now(), n = 0;
+        (function frame(now) {
+          if (finished) { resolve(); return; }
+          var due = Math.min(count, Math.floor(((now || performance.now()) - start) / speed) + 1);
+          while (n < due) { each(n); n++; }
+          if (n >= count) { resolve(); return; }
+          window.requestAnimationFrame(frame);
+        }(start));
       });
-
-      window.setTimeout(function () {
-        if (index === layers.length - 1) return; /* 마지막 문구는 그대로 고정 */
-        Array.prototype.forEach.call(layer.children, function (ch, i) {
-          ch.style.transitionDelay = (i * 0.012) + "s";
-          ch.style.opacity = "0";
-          ch.style.transform = "translateY(-6px)";
-          ch.style.filter = "blur(3px)";
-        });
-        window.setTimeout(function () {
-          layer.style.opacity = "0";
-          show(index + 1);
-        }, 240);
-      }, HOLD + layer.children.length * 18);
+    }
+    function typeIn(str, speed) {
+      state("is-typing");
+      var chars = str.split("");
+      return step(chars.length, speed, function (k) {
+        var ch = document.createElement("span");
+        ch.className = "bw-ch";
+        ch.textContent = chars[k] === " " ? "\u00A0" : chars[k];
+        text.appendChild(ch);
+      }).then(function () { state("is-idle"); });
+    }
+    function deleteOut(count, speed) {
+      state("is-deleting");
+      var spans = Array.prototype.slice.call(text.children).slice(-count).reverse();
+      return step(spans.length, speed, function (k) {
+        var ch = spans[k];
+        ch.classList.add("is-out");
+        window.setTimeout(function () { if (ch.parentNode) ch.parentNode.removeChild(ch); }, 240);
+      }).then(function () { return later(120); });
     }
 
-    window.setTimeout(function () { show(0); }, 120);
+    var p = later(80).then(function () { return typeIn(PREFIX, 40); });
+    CYCLE.forEach(function (w, idx) {
+      p = p.then(function () { return typeIn(w, 40); }).then(function () {
+        if (idx === CYCLE.length - 1) { return later(220); }
+        return later(300).then(function () { return deleteOut(w.length, 24); });
+      });
+    });
+    p.then(function () {
+      state("is-done");
+      /* 글자 상자를 평문으로 되돌려 진짜 워드마크와 커닝이 같아지게 */
+      return later(360).then(function () {
+        text.textContent = ghost.textContent.replace(/\s+/g, " ").trim();
+        return later(60);
+      });
+    }).then(reveal, reveal);
   }
 
   /* ==========================================================
@@ -1585,16 +1652,7 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
      모달
      ========================================================== */
   var modal = document.getElementById("noticeModal");
-  var hideToday = document.getElementById("hideToday");
-  var KEY = "raid2027.noticeHideUntil";
   var lastFocus = null;
-
-  function todayKey() {
-    var d = new Date();
-    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
-  }
-  function safeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
-  function safeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
 
   function openModal() {
     if (!modal) return;
@@ -1608,7 +1666,6 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
     if (!modal) return;
     modal.setAttribute("data-open", "false");
     document.body.classList.remove("modal-open");
-    if (hideToday && hideToday.checked) safeSet(KEY, todayKey());
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
 
@@ -1655,15 +1712,17 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
   }
 
   function copyAddr(btn) {
-    var label = btn.querySelector("[data-copy-label]");
-    var original = label ? label.textContent : "";
+    var labels = btn.querySelectorAll("[data-copy-label]");
+    var original = [];
+    for (var i = 0; i < labels.length; i++) original.push(labels[i].textContent);
+    function setText(t) { for (var i2 = 0; i2 < labels.length; i2++) labels[i2].textContent = t; }
     function done(ok) {
       btn.classList.add("is-copied");
-      if (label) label.textContent = ok ? "복사됨" : "복사 실패";
+      setText(ok ? "복사됨" : "복사 실패");
       window.clearTimeout(btn.copyTimer);
       btn.copyTimer = window.setTimeout(function () {
         btn.classList.remove("is-copied");
-        if (label) label.textContent = original;
+        for (var i3 = 0; i3 < labels.length; i3++) labels[i3].textContent = original[i3];
       }, 1600);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1876,16 +1935,11 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
   spy();
 
   /* ==========================================================
-     첫 방문 팝업 ("오늘 하루 보지 않기" 제외)
-     ========================================================== */
-  if (safeGet(KEY) !== todayKey()) {
-    window.setTimeout(openModal, 450);
-  }
-
-  /* ==========================================================
-     스크롤 연동 콜라주 — 400vh 트랙에서 sticky 화면을 고정한 채
-     진행도 0..1 에 따라 모임(0→0.35) · 확대·벌어짐(0.35→0.72) ·
-     제목·CTA 등장(0.55→0.90)을 CSS 변수로 넘긴다.
+     핵심 장점 카드 6개 — 스크롤 연동 모션
+     진행도 0..1: 카드가 위·아래·좌·우에서 모여(0→0.35) →
+     커지며 바깥으로 벌어지고(0.35→0.72) → 제목·CTA 상승(0.55→0.90).
+     조건이 맞을 때만 html.moments-on 을 붙여 360vh 트랙 + sticky 무대를 켠다.
+     (스크립트 없음·모션 줄이기에서는 정적 카드 그리드 그대로 읽힌다)
      ========================================================== */
   (function initMoments() {
     var sec = document.querySelector("[data-moments]");
@@ -1893,75 +1947,123 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
     var track = sec.querySelector("[data-moments-track]");
     var sticky = sec.querySelector("[data-moments-sticky]");
     var grid = sec.querySelector("[data-moments-grid]");
-    var cols = grid ? Array.prototype.slice.call(grid.children) : [];
-    if (!track || !sticky || !grid || !cols.length) return;
+    var cards = grid ? Array.prototype.slice.call(grid.children) : [];
+    if (!track || !sticky || !grid || !cards.length) return;
 
-    var TOP = 88; /* .moments-sticky 의 top */
-    var VARS = ["--m-op", "--m-scale", "--m-c1x", "--m-c1y", "--m-c2y", "--m-c3x", "--m-c3y",
-      "--m-tile-spread", "--m-center", "--m-center-y", "--m-edge"];
-
-    var smallMQ = window.matchMedia ? window.matchMedia("(max-width:900px),(max-height:620px)") : null;
-    var colH = 0, colW = 0, stageH = 0, lastP = -1, raf = null;
+    var root = document.documentElement;
+    var reduceMQ = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    var raf = null, lastP = -1, on = false;
+    var topOffset = 88, spreadX = 0, spreadY = 0, grow = 0.09, lift = 0;
+    var gridEl = grid;
 
     function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
     function smooth(t) { t = clamp01(t); return t * t * (3 - 2 * t); }
 
+    /* 카드마다 카드 묶음의 중심에서 본 단위 위치(ux, uy)를 잰다.
+       3열×2행이면 좌우 ±1·가운데 0, 2열×3행이면 위아래 ±1·가운데 0 —
+       어느 배치든 대칭인 "바깥" 방향이 나온다(중심은 그리드가 아니라 카드 묶음 기준). */
     function measure() {
-      colH = cols[0].offsetHeight || 0;
-      colW = cols[0].offsetWidth || 0;
-      stageH = sticky.offsetHeight || 0;
+      var i, c, minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (i = 0; i < cards.length; i++) {
+        c = cards[i];
+        if (c.offsetLeft < minX) minX = c.offsetLeft;
+        if (c.offsetLeft + c.offsetWidth > maxX) maxX = c.offsetLeft + c.offsetWidth;
+        if (c.offsetTop < minY) minY = c.offsetTop;
+        if (c.offsetTop + c.offsetHeight > maxY) maxY = c.offsetTop + c.offsetHeight;
+      }
+      var midX = (minX + maxX) / 2, midY = (minY + maxY) / 2;
+      var mx = 0.0001, my = 0.0001;
+      for (i = 0; i < cards.length; i++) {
+        c = cards[i];
+        c._dx = c.offsetLeft + c.offsetWidth / 2 - midX;
+        c._dy = c.offsetTop + c.offsetHeight / 2 - midY;
+        if (Math.abs(c._dx) > mx) mx = Math.abs(c._dx);
+        if (Math.abs(c._dy) > my) my = Math.abs(c._dy);
+      }
+      for (i = 0; i < cards.length; i++) {
+        c = cards[i];
+        c._ux = Math.max(-1, Math.min(1, c._dx / mx));
+        c._uy = Math.max(-1, Math.min(1, c._dy / my));
+      }
+      var cw = cards[0].offsetWidth || 300, chh = cards[0].offsetHeight || 160;
+      var stageW = sticky.clientWidth || window.innerWidth || 390;
+      var stageH = sticky.clientHeight || window.innerHeight || 700;
+      var narrow = stageW <= 900;
+      /* 카드마다 "무대 밖으로 완전히 빼지는 거리 + 28px"에서 출발한다.
+         모두 같은 비율로 들어오므로 어느 배치에서든 동시에 나타난다.
+         (카드 offsetLeft는 그리드 기준 — 그리드가 무대 안에서 가운데 정렬되므로 그만큼 더한다) */
+      var gL = grid.offsetLeft || 0, gT = grid.offsetTop || 0;
+      for (i = 0; i < cards.length; i++) {
+        c = cards[i];
+        var cl = gL + c.offsetLeft, ct = gT + c.offsetTop;
+        c._ex = c._ux < 0 ? (cl + c.offsetWidth + 28)
+               : c._ux > 0 ? (stageW - cl + 28) : 0;
+        c._ey = c._uy < 0 ? (ct + c.offsetHeight + 28)
+               : c._uy > 0 ? (stageH - ct + 28) : 0;
+      }
+      spreadX = narrow ? Math.min(cw * 0.09, 18) : Math.min(cw * 0.2, 78);
+      spreadY = narrow ? Math.min(chh * 0.42, 62) : Math.min(chh * 0.6, 110);
+      grow = narrow ? 0.06 : 0.09;
+      lift = narrow ? stageH * 0.12 : 0;   /* 모바일: 제목·CTA 자리를 비우려고 카드가 위로 */
+      topOffset = parseFloat(getComputedStyle(sticky).top) || 88;
     }
 
     function render(p) {
-      var a = smooth(p / 0.35);          /* 0 → 0.35 : 세 열이 중앙으로 모이며 나타남 */
-      var b = smooth((p - 0.35) / 0.37); /* 0.35 → 0.72 : 그리드 확대, 좌우로 벌어짐 */
+      var a = smooth(p / 0.35);          /* 0 → 0.35 : 모여들며 나타남 */
+      var b = smooth((p - 0.35) / 0.37); /* 0.35 → 0.72 : 커지며 바깥으로 벌어짐 */
       var c = smooth((p - 0.55) / 0.35); /* 0.55 → 0.90 : 제목·CTA 상승 */
-
-      var rise = colH * 0.16;
-      var sx = colW * 0.4;
-      var spread = stageH * 0.08;
-
+      var op = smooth(p / 0.10);         /* 나타나는 건 빠르게 — 무대가 비어 보이지 않게 */
+      var enter = 1 - a;
+      var sc = (0.955 + 0.045 * a) * (1 + grow * b);
+      var i, card, tx, ty;
+      for (i = 0; i < cards.length; i++) {
+        card = cards[i];
+        tx = card._ux * (card._ex * enter + spreadX * b);
+        ty = card._uy * (card._ey * enter + spreadY * b);
+        card.style.transform = "translate3d(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px,0) scale(" + sc.toFixed(4) + ")";
+      }
       var s = sec.style;
-      s.setProperty("--m-op", a.toFixed(3));
-      s.setProperty("--m-scale", (1 + 0.45 * b).toFixed(4));
-      s.setProperty("--m-c1y", (-rise * (1 - a)).toFixed(1) + "px");
-      s.setProperty("--m-c2y", (rise * (1 - a)).toFixed(1) + "px");
-      s.setProperty("--m-c1x", (-sx * b).toFixed(1) + "px");
-      s.setProperty("--m-c3x", (sx * b).toFixed(1) + "px");
-      s.setProperty("--m-c3y", (-rise * (1 - a)).toFixed(1) + "px");
-      s.setProperty("--m-tile-spread", (spread * b).toFixed(1) + "px");
+      gridEl.style.transform = lift ? "translate3d(0," + (-lift * c).toFixed(1) + "px,0)" : "";
+      s.setProperty("--m-op", op.toFixed(3));
       s.setProperty("--m-center", c.toFixed(3));
-      s.setProperty("--m-center-y", (28 * (1 - c)).toFixed(1) + "px");
+      s.setProperty("--m-center-y", (30 * (1 - c)).toFixed(1) + "px");
       s.setProperty("--m-edge", (1 - b).toFixed(3));
-      if (c > 0.25) sec.classList.add("is-center");
+      if (c > 0.22) sec.classList.add("is-center");
       else sec.classList.remove("is-center");
     }
 
     function progress() {
       var total = track.offsetHeight - sticky.offsetHeight;
       if (total <= 0) return 0;
-      return clamp01((TOP - track.getBoundingClientRect().top) / total);
+      return clamp01((topOffset - track.getBoundingClientRect().top) / total);
     }
 
     function reset() {
-      /* 정적 폴백: 변수를 지워 CSS 기본값(모두 보이는 상태)으로 */
-      for (var i = 0; i < VARS.length; i++) sec.style.removeProperty(VARS[i]);
+      /* 정적 카드 그리드로 — 변수와 인라인 변형을 지운다 */
+      root.classList.remove("moments-on");
+      gridEl.style.transform = "";
+      for (var i = 0; i < cards.length; i++) cards[i].style.transform = "";
+      var pr = ["--m-op", "--m-center", "--m-center-y", "--m-edge"];
+      for (var j = 0; j < pr.length; j++) sec.style.removeProperty(pr[j]);
       sec.classList.remove("is-center");
+      on = false;
       lastP = -1;
     }
 
     function sync() {
-      if (reduceMotion || (smallMQ && smallMQ.matches)) { reset(); return; }
+      if (reduceMQ && reduceMQ.matches) { reset(); return; }
+      root.classList.add("moments-on");
+      on = true;
       measure();
       lastP = -1;
       render(progress());
     }
 
     function onScroll() {
-      if (raf) return;
+      if (raf || !on) return;
       raf = requestAnimationFrame(function () {
         raf = null;
-        if (reduceMotion || (smallMQ && smallMQ.matches)) return;
+        if (!on) return;
         var p = progress();
         if (Math.abs(p - lastP) < 0.0008) return;
         lastP = p;
@@ -1978,7 +2080,7 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
       mTimer = window.setTimeout(sync, 160);
     });
     window.addEventListener("load", function () { window.setTimeout(sync, 60); });
-    if (smallMQ && smallMQ.addEventListener) smallMQ.addEventListener("change", sync);
+    if (reduceMQ && reduceMQ.addEventListener) reduceMQ.addEventListener("change", sync);
   })();
 
   /* ==========================================================
