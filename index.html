@@ -309,6 +309,118 @@ main{position:relative;z-index:1}
 .note p{margin:0;font-size:12.5px;line-height:1.65;color:var(--ink-2);flex:1;min-width:220px}
 
 /* ============================================================
+   6.5 moments — 스크롤 연동 3열 콜라주
+   400vh 트랙 안에서 sticky 화면을 고정한 채 진행도에 따라
+   타일이 모이고·벌어지고·제목이 떠오른다(store.teamwicked.me wk8-coverage 톤)
+   ============================================================ */
+.block--moments{
+  /* sticky는 overflow:hidden 조상에서 동작하지 않으므로 clip */
+  overflow:clip;
+  border-left-color:rgba(58,60,57,var(--m-edge,1));
+  border-right-color:rgba(58,60,57,var(--m-edge,1));
+}
+.moments-track{height:400vh;min-height:2600px}
+.moments-sticky{
+  position:sticky;top:88px;
+  height:calc(100svh - 88px);min-height:560px;
+  display:grid;grid-template-rows:1fr auto auto 1fr;
+  align-items:center;justify-items:center;
+  padding:0 24px;
+  overflow-x:visible;overflow-y:clip;
+  isolation:isolate;
+}
+/* 타일이 모이기 전 빈 무대가 밋밋하지 않도록 깔아 두는 해치 */
+.moments-sticky::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:repeating-linear-gradient(45deg,transparent 0 2px,rgba(243,245,239,.032) 2px 4px);
+  opacity:calc(.75 - .6 * var(--m-op,0));
+}
+.moments-grid{
+  position:absolute;inset:0;z-index:1;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;padding:18px;
+  opacity:var(--m-op,0);
+  transform:scale(var(--m-scale,1));
+  transform-origin:center center;
+  pointer-events:none;
+  will-change:transform,opacity;
+}
+.moments-col{
+  display:flex;flex-direction:column;justify-content:center;gap:14px;
+  will-change:transform;
+}
+.moments-col[data-col="1"]{transform:translate3d(var(--m-c1x,0px),var(--m-c1y,0px),0)}
+.moments-col[data-col="2"]{transform:translate3d(0,var(--m-c2y,0px),0)}
+.moments-col[data-col="3"]{transform:translate3d(var(--m-c3x,0px),var(--m-c3y,0px),0)}
+.moments-tile{
+  position:relative;display:block;flex:0 0 auto;margin:0;width:100%;aspect-ratio:1;overflow:hidden;
+  background:#0E0F0D;
+  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+  transform:translate3d(0,calc(var(--m-tile-spread,0px) * var(--d,1)),0);
+  will-change:transform;
+}
+.moments-tile img{
+  position:absolute;inset:0;
+  width:100%;height:100%;object-fit:cover;
+  filter:saturate(.92) contrast(1.05) brightness(.94);
+}
+.moments-tile::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(18,18,17,.04),rgba(18,18,17,.34));
+  box-shadow:inset 0 0 0 1px rgba(243,245,239,.055);
+}
+.moments-title{
+  grid-row:2;z-index:2;position:relative;margin:0;
+  font-size:clamp(26px,3.4vw,50px);font-weight:850;line-height:1.1;letter-spacing:-.03em;
+  color:#fff;text-align:center;word-break:keep-all;
+  mix-blend-mode:difference;
+  opacity:var(--m-center,0);
+  transform:translate3d(0,var(--m-center-y,28px),0);
+  pointer-events:none;
+  will-change:transform,opacity;
+}
+.moments-title strong{font-weight:850;color:#fff}
+.moments-cta{
+  grid-row:3;z-index:2;margin:22px 0 0;
+  opacity:var(--m-center,0);
+  transform:translate3d(0,var(--m-center-y,28px),0);
+  visibility:hidden;
+  will-change:transform,opacity;
+}
+.block--moments.is-center .moments-cta{visibility:visible}
+
+/* 작은 화면·모션 최소화: 고정 없이 정적 3열 그리드 + 제목 + CTA가 겹침 없이 쌓인다 */
+@media (max-width:900px),(max-height:620px),(prefers-reduced-motion:reduce){
+  .block--moments{overflow:hidden}
+  .moments-track{height:auto;min-height:0}
+  .moments-sticky{
+    position:static;top:auto;height:auto;min-height:0;
+    display:block;padding:30px 20px 36px;overflow:visible;
+    /* justify-items는 상속된다 — block 자식이 shrink-to-fit 되는 걸 막는다 */
+    justify-items:normal;align-items:normal;
+  }
+  .moments-sticky::before{display:none}
+  .moments-grid{
+    position:static;inset:auto;transform:none;opacity:1;
+    gap:8px;padding:0;
+  }
+  .moments-col{transform:none;gap:8px;align-content:start}
+  .moments-tile{
+    transform:none;
+    clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+  }
+  .moments-tile img{filter:saturate(.95) contrast(1.03) brightness(1.02)}
+  .moments-title{
+    mix-blend-mode:normal;opacity:1;transform:none;
+    margin:30px auto 0;font-size:clamp(23px,6.4vw,34px);color:var(--ink);
+  }
+  .moments-cta{
+    opacity:1;transform:none;visibility:visible;
+    display:flex;width:max-content;max-width:100%;margin:20px auto 0;
+  }
+}
+
+/* ============================================================
    7. schedule
    ============================================================ */
 .sched{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:22px;margin-top:46px}
@@ -688,6 +800,14 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
 </head>
 <body>
 
+<noscript><style>
+  /* 스크립트가 없어도 콜라주 섹션의 타일·제목·CTA가 그대로 보이게 */
+  .moments-grid{opacity:1 !important;transform:none !important}
+  .moments-col{transform:none !important}
+  .moments-title{opacity:1 !important;transform:none !important}
+  .moments-cta{opacity:1 !important;transform:none !important;visibility:visible !important}
+</style></noscript>
+
 <canvas class="backdrop" id="backdrop" aria-hidden="true"></canvas>
 
 <!-- ================= NAV ================= -->
@@ -858,6 +978,41 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
         <span class="tag">Note</span>
         <b>아직 적용은 되지 않았습니다.</b>
         <p>현재 서버에는 반영되지 않았습니다. 오픈 전 플러그인 최종 점검에서 위 6개 항목이 순서대로 적용됩니다.</p>
+      </div>
+    </section>
+
+    <!-- ================= 01.5 MOMENTS (스크롤 연동 콜라주) ================= -->
+    <section class="block block--moments" id="moments" data-moments aria-label="2027 RAID SMP의 순간들">
+      <div class="moments-track" data-moments-track>
+        <div class="moments-sticky" data-moments-sticky>
+          <div class="moments-grid" data-moments-grid aria-hidden="true">
+            <div class="moments-col" data-col="1">
+              <figure class="moments-tile" style="--d:-1"><img src="assets/moments/01-fortress.webp" alt="" width="760" height="760" loading="lazy" decoding="async" /></figure>
+              <figure class="moments-tile" style="--d:-0.34"><img src="assets/moments/02-nether-portal.webp" alt="" width="760" height="760" loading="lazy" decoding="async" /></figure>
+              <figure class="moments-tile" style="--d:0.34"><img src="assets/moments/03-tnt.webp" alt="" width="760" height="760" loading="lazy" decoding="async" /></figure>
+              <figure class="moments-tile" style="--d:1"><img src="assets/moments/04-treasure.webp" alt="" width="760" height="760" loading="lazy" decoding="async" /></figure>
+            </div>
+            <div class="moments-col" data-col="2">
+              <figure class="moments-tile" style="--d:-1"><img src="assets/moments/05-sword.webp" alt="" width="760" height="760" loading="lazy" decoding="async" /></figure>
+              <figure class="moments-tile" style="--d:-0.34"><img src="assets/moments/06-redstone.webp" alt="" width="760" height="760" loading="lazy" decoding="async" /></figure>
+              <figure class="moments-tile" style="--d:0.34"><img src="assets/moments/07-night-forest.webp" alt="" width="760" height="760" loading="lazy" decoding="async" /></figure>
+              <figure class="moments-tile" style="--d:1"><img src="assets/moments/08-world-border.webp" alt="" width="760" height="760" loading="lazy" decoding="async" /></figure>
+            </div>
+            <div class="moments-col" data-col="3">
+              <figure class="moments-tile" style="--d:-1"><img src="assets/moments/09-end.webp" alt="" width="760" height="760" loading="lazy" decoding="async" /></figure>
+              <figure class="moments-tile" style="--d:-0.34"><img src="assets/moments/10-watchtower.webp" alt="" width="760" height="760" loading="lazy" decoding="async" /></figure>
+              <figure class="moments-tile" style="--d:0.34"><img src="assets/moments/11-sculk.webp" alt="" width="760" height="760" loading="lazy" decoding="async" /></figure>
+              <figure class="moments-tile" style="--d:1"><img src="assets/moments/12-beacon.webp" alt="" width="760" height="760" loading="lazy" decoding="async" /></figure>
+            </div>
+          </div>
+          <h2 class="moments-title" data-moments-title>2027 RAID SMP의<br /><strong>모든 순간</strong>을 한눈에</h2>
+          <a class="btn btn--lime moments-cta" data-moments-cta href="#spawn">
+            접속 · 스폰 보기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -1726,6 +1881,105 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
   if (safeGet(KEY) !== todayKey()) {
     window.setTimeout(openModal, 450);
   }
+
+  /* ==========================================================
+     스크롤 연동 콜라주 — 400vh 트랙에서 sticky 화면을 고정한 채
+     진행도 0..1 에 따라 모임(0→0.35) · 확대·벌어짐(0.35→0.72) ·
+     제목·CTA 등장(0.55→0.90)을 CSS 변수로 넘긴다.
+     ========================================================== */
+  (function initMoments() {
+    var sec = document.querySelector("[data-moments]");
+    if (!sec) return;
+    var track = sec.querySelector("[data-moments-track]");
+    var sticky = sec.querySelector("[data-moments-sticky]");
+    var grid = sec.querySelector("[data-moments-grid]");
+    var cols = grid ? Array.prototype.slice.call(grid.children) : [];
+    if (!track || !sticky || !grid || !cols.length) return;
+
+    var TOP = 88; /* .moments-sticky 의 top */
+    var VARS = ["--m-op", "--m-scale", "--m-c1x", "--m-c1y", "--m-c2y", "--m-c3x", "--m-c3y",
+      "--m-tile-spread", "--m-center", "--m-center-y", "--m-edge"];
+
+    var smallMQ = window.matchMedia ? window.matchMedia("(max-width:900px),(max-height:620px)") : null;
+    var colH = 0, colW = 0, stageH = 0, lastP = -1, raf = null;
+
+    function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    function smooth(t) { t = clamp01(t); return t * t * (3 - 2 * t); }
+
+    function measure() {
+      colH = cols[0].offsetHeight || 0;
+      colW = cols[0].offsetWidth || 0;
+      stageH = sticky.offsetHeight || 0;
+    }
+
+    function render(p) {
+      var a = smooth(p / 0.35);          /* 0 → 0.35 : 세 열이 중앙으로 모이며 나타남 */
+      var b = smooth((p - 0.35) / 0.37); /* 0.35 → 0.72 : 그리드 확대, 좌우로 벌어짐 */
+      var c = smooth((p - 0.55) / 0.35); /* 0.55 → 0.90 : 제목·CTA 상승 */
+
+      var rise = colH * 0.16;
+      var sx = colW * 0.4;
+      var spread = stageH * 0.08;
+
+      var s = sec.style;
+      s.setProperty("--m-op", a.toFixed(3));
+      s.setProperty("--m-scale", (1 + 0.45 * b).toFixed(4));
+      s.setProperty("--m-c1y", (-rise * (1 - a)).toFixed(1) + "px");
+      s.setProperty("--m-c2y", (rise * (1 - a)).toFixed(1) + "px");
+      s.setProperty("--m-c1x", (-sx * b).toFixed(1) + "px");
+      s.setProperty("--m-c3x", (sx * b).toFixed(1) + "px");
+      s.setProperty("--m-c3y", (-rise * (1 - a)).toFixed(1) + "px");
+      s.setProperty("--m-tile-spread", (spread * b).toFixed(1) + "px");
+      s.setProperty("--m-center", c.toFixed(3));
+      s.setProperty("--m-center-y", (28 * (1 - c)).toFixed(1) + "px");
+      s.setProperty("--m-edge", (1 - b).toFixed(3));
+      if (c > 0.25) sec.classList.add("is-center");
+      else sec.classList.remove("is-center");
+    }
+
+    function progress() {
+      var total = track.offsetHeight - sticky.offsetHeight;
+      if (total <= 0) return 0;
+      return clamp01((TOP - track.getBoundingClientRect().top) / total);
+    }
+
+    function reset() {
+      /* 정적 폴백: 변수를 지워 CSS 기본값(모두 보이는 상태)으로 */
+      for (var i = 0; i < VARS.length; i++) sec.style.removeProperty(VARS[i]);
+      sec.classList.remove("is-center");
+      lastP = -1;
+    }
+
+    function sync() {
+      if (reduceMotion || (smallMQ && smallMQ.matches)) { reset(); return; }
+      measure();
+      lastP = -1;
+      render(progress());
+    }
+
+    function onScroll() {
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = null;
+        if (reduceMotion || (smallMQ && smallMQ.matches)) return;
+        var p = progress();
+        if (Math.abs(p - lastP) < 0.0008) return;
+        lastP = p;
+        render(p);
+      });
+    }
+
+    sync();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    var mTimer = null;
+    window.addEventListener("resize", function () {
+      window.clearTimeout(mTimer);
+      mTimer = window.setTimeout(sync, 160);
+    });
+    window.addEventListener("load", function () { window.setTimeout(sync, 60); });
+    if (smallMQ && smallMQ.addEventListener) smallMQ.addEventListener("change", sync);
+  })();
 
   /* ==========================================================
      캔버스 초기화 / 프레임 루프 (최대 30fps)
