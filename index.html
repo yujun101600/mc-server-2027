@@ -480,6 +480,41 @@ html.moments-on .moments-cta{
 }
 html.moments-on .block--moments.is-center .moments-cta{visibility:visible}
 
+/* --- 시작 안내: 카드가 아직 다가오지 않은 진행도 초반(무대가 빈 화면)에만 보인다.
+   카드가 나타나기 시작하면 부드럽게 사라져 제목·카드와 겹치지 않는다.
+   정적 그리드(스크립트 없음·모션 줄이기)에서는 카드가 처음부터 보이므로 숨긴다. --- */
+.moments-hint{display:none}
+html.moments-on .moments-hint{
+  position:absolute;left:50%;top:50%;z-index:0;
+  display:flex;flex-direction:column;align-items:center;gap:13px;
+  transform:translate3d(-50%,calc(-50% - var(--m-hint-y,0px)),0);
+  opacity:var(--m-hint,1);
+  pointer-events:none;text-align:center;
+  will-change:transform,opacity;
+}
+html.moments-on .mh-text{
+  font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.2em;
+  color:rgba(252,252,252,.76);white-space:nowrap;
+}
+html.moments-on .mh-arrow{
+  position:relative;display:block;width:1px;height:40px;
+  background:linear-gradient(to bottom,rgba(164,226,56,0),var(--lime));
+  animation:mh-bob 1.9s var(--ease) infinite;
+}
+html.moments-on .mh-arrow::after{
+  content:"";position:absolute;left:50%;bottom:0;
+  width:8px;height:8px;margin-left:-4px;
+  border-right:1px solid var(--lime);border-bottom:1px solid var(--lime);
+  transform:rotate(45deg);
+}
+@keyframes mh-bob{
+  0%,100%{transform:translate3d(0,0,0);opacity:.72}
+  50%{transform:translate3d(0,6px,0);opacity:1}
+}
+@media (prefers-reduced-motion:reduce){
+  html.moments-on .mh-arrow{animation:none;opacity:1}
+}
+
 @media (max-width:900px){
   .moments-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .moments-card{min-height:132px;padding:15px 14px 14px;gap:9px}
@@ -496,6 +531,9 @@ html.moments-on .block--moments.is-center .moments-cta{visibility:visible}
   }
   html.moments-on .moments-title{font-size:clamp(22px,6vw,30px)}
   html.moments-on .moments-cta{margin-top:16px;height:38px;padding:0 16px;font-size:12.5px}
+  html.moments-on .moments-hint{gap:11px}
+  html.moments-on .mh-text{font-size:12px;letter-spacing:.14em}
+  html.moments-on .mh-arrow{height:32px}
 }
 
 /* ============================================================
@@ -1104,6 +1142,10 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
               <h3 class="mc-h">바로 접속</h3>
               <p class="mc-p"><span class="mono">join.wrd.kr:25272</span> · 정품 계정 누구나</p>
             </article>
+          </div>
+          <div class="moments-hint" data-moments-hint aria-hidden="true">
+            <span class="mh-text">계속 보려면 스크롤</span>
+            <span class="mh-arrow"></span>
           </div>
           <h2 class="moments-title" data-moments-title>2027 RAID SMP의<br /><strong>모든 순간</strong>을 한눈에</h2>
           <a class="btn btn--lime moments-cta" data-moments-cta href="#spawn">
@@ -2110,6 +2152,9 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
       s.setProperty("--m-center", c.toFixed(3));
       s.setProperty("--m-center-y", (30 * (1 - c)).toFixed(1) + "px");
       s.setProperty("--m-edge", (1 - b).toFixed(3));
+      var hint = 1 - smooth(p / 0.08);  /* 시작 안내 — 카드가 나타나기 전까지만 */
+      s.setProperty("--m-hint", hint.toFixed(3));
+      s.setProperty("--m-hint-y", (10 * (1 - hint)).toFixed(1) + "px");
       if (c > 0.22) sec.classList.add("is-center");
       else sec.classList.remove("is-center");
     }
@@ -2125,7 +2170,7 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
       root.classList.remove("moments-on");
       gridEl.style.transform = "";
       for (var i = 0; i < cards.length; i++) cards[i].style.transform = "";
-      var pr = ["--m-op", "--m-center", "--m-center-y", "--m-edge"];
+      var pr = ["--m-op", "--m-center", "--m-center-y", "--m-edge", "--m-hint", "--m-hint-y"];
       for (var j = 0; j < pr.length; j++) sec.style.removeProperty(pr[j]);
       sec.classList.remove("is-center");
       on = false;
