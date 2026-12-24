@@ -222,7 +222,7 @@ main{position:relative;z-index:1}
 }
 .block + .block{margin-top:22px}
 /* 고정 인셋 내비(64px + top 12px)에 섹션 제목이 가리지 않도록 여백 확보 */
-#devlog,#schedule,#spawn,#contact{scroll-margin-top:96px}
+#devlog,#schedule,#spawn,#rules,#contact{scroll-margin-top:96px}
 
 /* 대각 해치 띠 */
 .stripe{
@@ -687,6 +687,63 @@ html.server-open #mfactAddr b{font-family:var(--mono);font-size:12px;color:var(-
 }
 
 /* ============================================================
+   7.6 rules — Raid SMP 서버 규칙 (01~11)
+   ============================================================ */
+.rules-desc span{display:block}
+.rules-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:42px}
+.rule-card{
+  position:relative;display:flex;flex-direction:column;gap:12px;
+  padding:24px 24px 22px;background:var(--panel-2);
+  border:1px solid var(--line);border-radius:var(--r);
+}
+.rule-card::before{
+  content:"";position:absolute;left:-1px;top:-1px;width:38px;height:2px;
+  background:var(--lime);border-radius:4px 0 0 0;
+}
+.rule-top{
+  display:flex;align-items:center;gap:7px;
+  font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;line-height:1;
+}
+.rule-num{color:var(--lime)}
+.rule-slash{color:var(--ink-4)}
+.rule-tag{color:var(--ink-3)}
+.rule-flag{
+  margin-left:auto;font-family:var(--mono);font-size:9px;font-weight:600;
+  letter-spacing:.14em;color:var(--lime-2);border:1px solid rgba(164,226,56,.36);
+  background:rgba(164,226,56,.09);border-radius:2px;padding:3px 6px;line-height:1;
+}
+.rule-title{
+  margin:0;font-size:clamp(16.5px,1.25vw,20px);font-weight:750;
+  line-height:1.3;letter-spacing:-.025em;color:var(--ink);
+}
+.rule-list{margin:0;padding:0;list-style:none;display:grid;gap:8px;align-content:start}
+.rule-list li{
+  position:relative;padding-left:14px;
+  font-size:13px;line-height:1.68;color:var(--ink-2);letter-spacing:-.005em;
+}
+.rule-list li::before{
+  content:"";position:absolute;left:0;top:.66em;width:4px;height:4px;
+  background:var(--ink-4);
+}
+/* 중요한 카드(02 부정행위 · 04 상황 공유 · 11 처벌 및 운영) — 은은한 라임 포인트 */
+.rule-card--key{
+  border-color:rgba(164,226,56,.32);
+  background:
+    radial-gradient(120% 140% at 100% 0%,rgba(164,226,56,.085),transparent 56%),
+    var(--panel-2);
+}
+.rule-card--key .rule-tag{color:var(--lime-2)}
+.rule-card--key .rule-list li::before{background:var(--lime)}
+.rule-card--key .rule-list li{color:#C9CBC5}
+/* 11번 — 전체 폭 강조 카드 */
+.rule-card--wide{grid-column:1 / -1}
+.rule-card--wide .rule-title{font-size:clamp(18px,1.45vw,23px)}
+.rule-card--wide .rule-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px}
+.rules-oath{margin-top:14px}
+.rules-oath p{font-size:14.5px;font-weight:600;letter-spacing:-.015em;color:var(--ink)}
+
+/* ============================================================
    8. spawn
    ============================================================ */
 .spawn{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:52px;margin-top:46px;align-items:stretch}
@@ -875,6 +932,65 @@ html.server-open #mfactAddr b{font-family:var(--mono);font-size:12px;color:var(-
 .modal-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 body.modal-open{overflow:hidden}
 
+/* 필수 모드 안내 — 공지 모달 안의 다운로드 박스 (오픈 전·후 항상 표시) */
+.mods{
+  margin-top:20px;padding:18px 18px 16px;
+  border:1px solid rgba(164,226,56,.34);border-radius:var(--r);
+  background:
+    radial-gradient(120% 140% at 100% 0%,rgba(164,226,56,.09),transparent 60%),
+    var(--panel-2);
+}
+.mods-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.mods-tag{
+  flex:none;font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.16em;
+  color:var(--lime-ink);background:var(--lime);padding:3px 6px;border-radius:2px;
+  text-transform:uppercase;line-height:1;
+}
+.mods-title{margin:0;font-size:14.5px;font-weight:750;letter-spacing:-.02em;line-height:1.35;color:var(--ink)}
+.modal-body .mods-desc{margin:10px 0 0;font-size:12.5px;line-height:1.72;color:var(--ink-2)}
+.mod-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:14px}
+.mod-dl{
+  min-width:0;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  min-height:48px;padding:9px 12px 9px 14px;
+  border:1px solid var(--line);border-radius:var(--r);background:var(--panel);
+  transition:border-color .16s,background .16s,transform .16s;
+}
+.mod-dl:hover{border-color:rgba(164,226,56,.55);background:rgba(164,226,56,.08)}
+.mod-dl:active{transform:translateY(1px)}
+.mod-dl-main{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mod-dl-name{font-size:12.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink);line-height:1.2}
+.mod-dl-file{
+  display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:0;color:var(--ink-3);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;
+}
+.mod-dl-act{
+  flex:none;display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.1em;
+  color:var(--lime-2);border:1px solid rgba(164,226,56,.36);background:rgba(164,226,56,.09);
+  border-radius:2px;padding:6px 8px;line-height:1;white-space:nowrap;
+  transition:background .16s,color .16s,border-color .16s;
+}
+.mod-dl:hover .mod-dl-act{background:rgba(164,226,56,.16)}
+.mod-dl--primary .mod-dl-act{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
+.mod-dl--primary:hover .mod-dl-act{background:#B2EC47;border-color:#B2EC47}
+.mod-dl-act svg{flex:none}
+.mod-aux{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px;
+  font-size:11.5px;line-height:1.5;color:var(--ink-3);
+}
+.mod-aux a{
+  display:inline-flex;align-items:center;gap:4px;color:var(--lime-2);font-weight:600;
+  border-bottom:1px solid rgba(164,226,56,.4);padding-bottom:1px;
+  transition:color .16s,border-color .16s;
+}
+.mod-aux a:hover{color:#fff;border-color:var(--lime)}
+.mod-aux a svg{flex:none}
+@media (max-width:640px){
+  .mods{padding:14px 12px 12px}
+  .mod-dl{padding:8px 9px 8px 11px;gap:8px}
+  .mod-dl-file{font-size:9px;line-height:1.45;white-space:normal;overflow-wrap:anywhere}
+}
+
 /* ============================================================
    12. scroll reveal — 화면에 들어올 때 아래에서 살짝 올라오며 한 번만 등장
    opacity·transform만 움직여 레이아웃(문서 높이)을 건드리지 않는다.
@@ -913,6 +1029,8 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
   .hero{min-height:0}
   .hero-copy{padding:46px 32px 52px;max-width:none}
   .sec{padding:38px 26px}
+  .rules-grid{grid-template-columns:1fr;gap:10px;margin-top:30px}
+  .rule-card--wide .rule-list{grid-template-columns:1fr;gap:8px}
   .cta{padding:64px 26px 100px}
   .cd-grid{grid-template-columns:1fr 1fr}
   .cd-cell{border-bottom:1px solid var(--line)}
@@ -921,7 +1039,7 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
 }
 @media (max-width:640px){
   body{font-size:14px;padding-top:80px}
-  #devlog,#schedule,#spawn,#contact{scroll-margin-top:88px}
+  #devlog,#schedule,#spawn,#rules,#contact{scroll-margin-top:88px}
   /* 상단바는 위키드 호스트처럼 모바일에서도 64px 유지 (top 8 + 64 + 8) */
   .nav{top:8px;height:64px;padding:0 14px;width:calc(100% - 16px)}
   .brand-word{font-size:15px;letter-spacing:-.4px}
@@ -949,6 +1067,10 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
   .sec-head h2{margin-top:20px}
   .log{margin-top:30px}
   .log-row{grid-template-columns:30px minmax(0,1fr);gap:10px 14px;padding:18px 0}
+  .rule-card{padding:18px 16px 16px;gap:9px}
+  .rule-list li{font-size:12.5px;line-height:1.65}
+  .rules-oath{margin-top:10px}
+  .rules-oath p{font-size:13.5px}
   .log-state{grid-column:2;justify-self:start}
   .log-body h3 .en{display:none}
   .note{padding:16px;gap:12px}
@@ -1022,6 +1144,7 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
       <a href="#devlog">개발 일지</a>
       <a href="#schedule" class="pre-open-only">시작 일정</a>
       <a href="#spawn">접속 · 스폰</a>
+      <a href="#rules">서버 규칙</a>
       <a href="#contact">문의</a>
     </nav>
 
@@ -1385,6 +1508,146 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
       </div>
     </section>
 
+    <!-- ================= 04 RULES ================= -->
+    <section class="block sec" id="rules" data-reveal>
+      <div class="sec-head">
+        <div>
+          <span class="kicker">04 Server Rules</span>
+          <h2>Raid SMP <em>서버 규칙</em></h2>
+        </div>
+        <div>
+          <p class="desc rules-desc">
+            <span>본 서버는 약탈과 경쟁을 중심으로 운영됩니다.</span>
+            <span>약탈의 자유는 보장되지만, 공정한 경쟁을 해치는 행위는 허용되지 않습니다.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="rules-grid" data-stagger="45">
+        <article class="rule-card" data-reveal>
+          <div class="rule-top"><span class="rule-num">01</span><span class="rule-slash">/</span><span class="rule-tag">Raid</span></div>
+          <h3 class="rule-title">1. 약탈</h3>
+          <ul class="rule-list">
+            <li>다양한 방식의 약탈이 허용됩니다.</li>
+            <li>정당한 약탈로 발생한 손해는 복구 대상이 아닙니다.</li>
+            <li>약탈당했다는 이유만으로 상대방을 신고할 수 없습니다.</li>
+            <li>단, 다른 규칙에 위배되는 방식의 약탈은 금지됩니다.</li>
+          </ul>
+        </article>
+
+        <article class="rule-card rule-card--key" data-reveal>
+          <div class="rule-top"><span class="rule-num">02</span><span class="rule-slash">/</span><span class="rule-tag">Fair Play</span><span class="rule-flag">Key</span></div>
+          <h3 class="rule-title">2. 부정행위 금지</h3>
+          <ul class="rule-list">
+            <li>모든 종류의 부정행위를 금지합니다.</li>
+            <li>핵, X-Ray, 매크로 등 비정상적인 이득을 얻는 행위를 금지합니다.</li>
+            <li>외부 프로그램이나 비인가 기능을 이용한 부정행위를 금지합니다.</li>
+            <li>규칙을 우회하여 부당한 이득을 취하는 행위를 금지합니다.</li>
+          </ul>
+        </article>
+
+        <article class="rule-card" data-reveal>
+          <div class="rule-top"><span class="rule-num">03</span><span class="rule-slash">/</span><span class="rule-tag">Teaming</span></div>
+          <h3 class="rule-title">3. 티밍 금지</h3>
+          <ul class="rule-list">
+            <li>모든 종류의 티밍을 금지합니다.</li>
+            <li>공동 전투, 물자 지원은 가능하지만, 다른 사람의 기지 등의 비밀 개인 정보 공유 등을 금지합니다. 또한, 3인 이상의 공동 전투 및 약탈도 서버의 밸런스와 문화를 망치는 행위가 될 수 있습니다.</li>
+            <li>직접적인 협력뿐만 아니라 암묵적인 협력 또한 금지합니다.</li>
+          </ul>
+        </article>
+
+        <article class="rule-card rule-card--key" data-reveal>
+          <div class="rule-top"><span class="rule-num">04</span><span class="rule-slash">/</span><span class="rule-tag">Comms</span><span class="rule-flag">Key</span></div>
+          <h3 class="rule-title">4. 서버 상황 공유 제한</h3>
+          <ul class="rule-list">
+            <li>인게임 보이스 채팅 이외의 수단으로 서버 상황에 관한 대화를 금지합니다.</li>
+            <li>디스코드, 개인 메시지, 외부 보이스 채팅 등을 통한 정보 공유를 금지합니다.</li>
+            <li>다른 유저의 위치, 기지, 보유 물자 등의 정보를 외부에서 공유하는 행위를 금지합니다.</li>
+          </ul>
+        </article>
+
+        <article class="rule-card" data-reveal>
+          <div class="rule-top"><span class="rule-num">05</span><span class="rule-slash">/</span><span class="rule-tag">Bug</span></div>
+          <h3 class="rule-title">5. 버그 악용 금지</h3>
+          <ul class="rule-list">
+            <li>모든 종류의 버그 및 시스템 오류를 악용하는 행위를 금지합니다.</li>
+            <li>버그를 발견한 경우 관리자에게 알려주시기 바랍니다.</li>
+            <li>버그 악용을 통해 획득한 이득은 회수될 수 있습니다.</li>
+          </ul>
+        </article>
+
+        <article class="rule-card" data-reveal>
+          <div class="rule-top"><span class="rule-num">06</span><span class="rule-slash">/</span><span class="rule-tag">Support</span></div>
+          <h3 class="rule-title">6. 관리자 문의 남발 금지</h3>
+          <ul class="rule-list">
+            <li>동일하거나 유사한 내용으로 반복적으로 문의하는 행위를 금지합니다.</li>
+            <li>이미 답변받은 내용을 반복해서 문의하는 행위를 금지합니다.</li>
+            <li>답변이 늦다는 이유로 지속적으로 관리자를 호출하는 행위를 금지합니다.</li>
+          </ul>
+        </article>
+
+        <article class="rule-card" data-reveal>
+          <div class="rule-top"><span class="rule-num">07</span><span class="rule-slash">/</span><span class="rule-tag">Request</span></div>
+          <h3 class="rule-title">7. 비합리적인 요청 금지</h3>
+          <ul class="rule-list">
+            <li>정당하게 약탈당한 아이템의 복구를 요구하는 행위를 금지합니다.</li>
+            <li>정당한 게임 진행을 이유로 상대 유저의 제재를 요구하는 행위를 금지합니다.</li>
+            <li>특정 유저에 대한 특혜나 불이익을 요구하는 행위를 금지합니다.</li>
+            <li>비합리적인 요청을 반복하는 행위를 금지합니다.</li>
+          </ul>
+        </article>
+
+        <article class="rule-card" data-reveal>
+          <div class="rule-top"><span class="rule-num">08</span><span class="rule-slash">/</span><span class="rule-tag">Harassment</span></div>
+          <h3 class="rule-title">8. 심각한 괴롭힘 및 욕설 금지</h3>
+          <ul class="rule-list">
+            <li>특정 유저에게 정신적 피해를 유발할 정도의 심각한 괴롭힘을 금지합니다.</li>
+            <li>패드립, 심각한 욕설, 인격 모독 및 현실적인 위협을 금지합니다.</li>
+            <li>상대방을 지속적으로 괴롭히기 위한 악의적인 행위를 금지합니다.</li>
+            <li>단순한 약탈, 전투, 기습 및 정상적인 경쟁은 이에 해당하지 않습니다.</li>
+          </ul>
+        </article>
+
+        <article class="rule-card" data-reveal>
+          <div class="rule-top"><span class="rule-num">09</span><span class="rule-slash">/</span><span class="rule-tag">Report</span></div>
+          <h3 class="rule-title">9. 신고 남발 금지</h3>
+          <ul class="rule-list">
+            <li>정당한 사유 없이 신고를 반복하는 행위를 금지합니다.</li>
+            <li>허위 신고 및 과장된 신고를 금지합니다.</li>
+            <li>동일한 사건에 대하여 반복적으로 신고하는 행위를 금지합니다.</li>
+            <li>상대 유저에게 불이익을 주기 위한 악의적인 신고를 금지합니다.</li>
+          </ul>
+        </article>
+
+        <article class="rule-card" data-reveal>
+          <div class="rule-top"><span class="rule-num">10</span><span class="rule-slash">/</span><span class="rule-tag">Abuse</span></div>
+          <h3 class="rule-title">10. 8번 규칙 악용 금지</h3>
+          <ul class="rule-list">
+            <li>정당한 약탈 및 경쟁 행위를 괴롭힘으로 허위 주장하는 행위를 금지합니다.</li>
+            <li>자신의 피해를 의도적으로 과장하여 상대 유저의 제재를 유도하는 행위를 금지합니다.</li>
+            <li>피해자인 척하며 정당한 약탈이나 경쟁을 회피하려는 행위를 금지합니다.</li>
+            <li>실제 피해 여부는 객관적인 증거와 정황을 바탕으로 판단합니다.</li>
+          </ul>
+        </article>
+
+        <article class="rule-card rule-card--key rule-card--wide" data-reveal>
+          <div class="rule-top"><span class="rule-num">11</span><span class="rule-slash">/</span><span class="rule-tag">Enforce</span><span class="rule-flag">Key</span></div>
+          <h3 class="rule-title">11. 처벌 및 운영</h3>
+          <ul class="rule-list">
+            <li>규칙 위반 시 경고, 아이템 회수, 임시 차단 또는 영구 차단될 수 있습니다.</li>
+            <li>규칙을 고의적으로 우회하거나 악용하는 행위 역시 처벌 대상입니다.</li>
+            <li>규칙에 명시되지 않은 사항은 서버 운영 원칙에 따라 판단합니다.</li>
+            <li>최종 처분은 관련 정황을 확인한 후 결정됩니다.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="note rules-oath" role="note" data-reveal>
+        <span class="tag">Rule</span>
+        <p>서버 이용자는 본 규칙을 숙지하고 준수할 의무가 있습니다.</p>
+      </div>
+    </section>
+
     <!-- ================= CTA ================= -->
     <section class="block cta" id="contact" data-reveal>
       <div class="cta-ticker" aria-hidden="true">
@@ -1440,6 +1703,7 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
           <li><a href="#devlog">개발 일지</a></li>
           <li class="pre-open-only"><a href="#schedule">시작 일정</a></li>
           <li><a href="#spawn">접속 · 스폰</a></li>
+          <li><a href="#rules">서버 규칙</a></li>
         </ul>
       </div>
 
@@ -1515,6 +1779,53 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
         <div class="mfact">
           <span>First Spawn</span>
           <b>5000 × 5000 랜덤</b>
+        </div>
+      </div>
+
+      <!-- 필수 모드 안내 — 오픈 전·운영중 모두 표시 -->
+      <div class="mods" id="modsBox">
+        <div class="mods-head">
+          <span class="mods-tag">Required</span>
+          <h3 class="mods-title">필수 모드 · SocketSVC (MC 26.3)</h3>
+        </div>
+        <p class="mods-desc">
+          인게임 보이스 챗용 필수 모드예요. 접속 전 로더에 맞는 파일을 받아 <b class="mono">mods</b> 폴더에 넣어 주세요.
+          (Fabric·Quilt는 <b>Fabric API</b>도 필요해요.)
+        </p>
+        <div class="mod-list">
+          <a class="mod-dl mod-dl--primary" href="https://cdn.modrinth.com/data/VN0crPZw/versions/GD6iQW64/socketsvc-client-fabric-0.2.7%2Bmc26.3.jar" target="_blank" rel="noopener" aria-label="SocketSVC Fabric / Quilt용 다운로드">
+            <span class="mod-dl-main">
+              <span class="mod-dl-name">Fabric / Quilt</span>
+              <span class="mod-dl-file">socketsvc-client-fabric-0.2.7+mc26.3.jar</span>
+            </span>
+            <span class="mod-dl-act">다운로드
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+          <a class="mod-dl" href="https://cdn.modrinth.com/data/VN0crPZw/versions/qf0M0scI/socketsvc-client-neoforge-0.2.7%2Bmc26.3.jar" target="_blank" rel="noopener" aria-label="SocketSVC NeoForge용 다운로드">
+            <span class="mod-dl-main">
+              <span class="mod-dl-name">NeoForge</span>
+              <span class="mod-dl-file">socketsvc-client-neoforge-0.2.7+mc26.3.jar</span>
+            </span>
+            <span class="mod-dl-act">다운로드
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+          <a class="mod-dl" href="https://cdn.modrinth.com/data/VN0crPZw/versions/v8f5ks74/socketsvc-client-forge-0.2.7%2Bmc26.3.jar" target="_blank" rel="noopener" aria-label="SocketSVC Forge용 다운로드">
+            <span class="mod-dl-main">
+              <span class="mod-dl-name">Forge</span>
+              <span class="mod-dl-file">socketsvc-client-forge-0.2.7+mc26.3.jar</span>
+            </span>
+            <span class="mod-dl-act">다운로드
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+        </div>
+        <div class="mod-aux">
+          <span>보조 링크 ·</span>
+          <a href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener">Fabric API
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
         </div>
       </div>
     </div>
