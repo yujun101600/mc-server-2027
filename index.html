@@ -51,6 +51,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" media="print" onload="this.media='all'" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&text=%EC%83%88%ED%95%B4%20%EB%B3%B5%20%EB%A7%8E%EC%9D%B4%20%EB%B0%9B%EC%9C%BC%EC%84%B8%EC%9A%94&display=swap" media="print" onload="this.media='all'" />
 
 <style>
 /* ============================================================
@@ -696,75 +698,306 @@ html.server-open #mfactAddr b{font-family:var(--mono);font-size:12px;color:var(-
 }
 
 /* ============================================================
-   7.55 newyear — 2027 새해 카운트다운 (2027-01-01 00:00 KST)
-   자정이 지나면 html.newyear 가 붙어 같은 블록이 새해 인사로 바뀐다.
+   7.55 newyear — 2027 새해 카운트다운 '연말 광장' (2027-01-01 00:00 KST)
+   모여봐요 동물의 숲 신년 카운트다운 광장을 순수 CSS/SVG/Canvas로 그린 창.
+   자정이 지나면 html.newyear 가 붙어 간판이 Happy New Year! 로 바뀌고
+   하늘에 폭죽·파티 포퍼 색종이가 터진다.
    ============================================================ */
 .ny{
-  padding:20px 44px;
-  background:
-    radial-gradient(90% 150% at 100% 0%,rgba(164,226,56,.10),transparent 58%),
-    var(--panel-2);
+  --ny-kr:"Jua","Noto Serif KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --ny-round:"Fredoka","Baloo 2","Pretendard Variable",Pretendard,-apple-system,sans-serif;
+  --ny-bulb:15px;
+  --ny-dot:clamp(7px,.88vw,10.5px);
+  position:relative;
+  height:560px;
+  padding:0;
+  border:0;
+  border-radius:30px;
+  background:#0a0f33;
+  box-shadow:
+    0 30px 64px -30px rgba(0,0,0,.9),
+    0 0 80px -36px rgba(110,120,255,.5),
+    inset 0 1px 0 rgba(255,235,190,.12);
+  overflow:hidden;
+  isolation:isolate;
+  color:#fff7e8;
+  font-family:var(--ny-round);
 }
-html.newyear .ny{
+
+/* ── 하늘 ───────────────────────────────────────── */
+.ny-sky{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.ny-sky::before{
+  content:"";position:absolute;inset:0;
   background:
-    radial-gradient(85% 180% at 50% 0%,rgba(164,226,56,.16),transparent 62%),
-    var(--panel-2);
+    radial-gradient(70% 58% at 50% 78%,rgba(255,186,120,.34),transparent 64%),
+    radial-gradient(46% 60% at 86% 4%,rgba(150,110,255,.34),transparent 68%),
+    radial-gradient(52% 58% at 10% 2%,rgba(64,110,255,.30),transparent 68%),
+    linear-gradient(180deg,#070a26 0%,#0e1444 34%,#1d1d63 62%,#3a2a78 86%,#53327c 100%);
 }
-.ny-confetti{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.ny-inner{position:relative;z-index:2}
+.ny-stars{position:absolute;inset:0}
+.ny-stars i{position:absolute;display:block;border-radius:50%;background:#fff;box-shadow:0 0 5px 1px rgba(220,230,255,.6)}
+.ny-stars i.is-tw{animation:ny-twinkle 3.8s ease-in-out infinite alternate}
+@keyframes ny-twinkle{0%{opacity:.22;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}
+.ny-moon{
+  position:absolute;right:9%;top:5%;width:clamp(70px,8.2vw,118px);height:auto;
+  filter:drop-shadow(0 0 22px rgba(255,235,180,.35));
+}
+
+/* ── 먼 눈 언덕과 소나무 ─────────────────────────── */
+.ny-hills{
+  position:absolute;left:0;right:0;bottom:17%;width:100%;height:30%;z-index:1;pointer-events:none;
+}
+.ny-trees{
+  position:absolute;left:0;right:0;bottom:18%;width:100%;height:46%;z-index:1;pointer-events:none;
+}
+
+/* ── 주민센터 ────────────────────────────────────── */
+.ny-town{
+  position:absolute;left:50%;bottom:17%;transform:translateX(-50%);
+  width:min(40%,540px);z-index:2;pointer-events:none;
+}
+.ny-town svg{width:100%;height:auto;display:block;filter:drop-shadow(0 12px 24px rgba(0,0,0,.45))}
+.ny-str{animation:ny-str-tw 2.8s ease-in-out infinite alternate}
+@keyframes ny-str-tw{0%{opacity:.62}100%{opacity:1}}
+
+/* ── 광장 바닥 ───────────────────────────────────── */
+.ny-ground{
+  position:absolute;left:0;right:0;bottom:0;height:27%;z-index:3;pointer-events:none;
+  background:
+    radial-gradient(62% 110% at 50% 0%,rgba(255,206,130,.42),transparent 62%),
+    repeating-linear-gradient(180deg,rgba(70,30,36,.26) 0 2px,transparent 2px 26px),
+    repeating-linear-gradient(90deg,rgba(70,30,36,.18) 0 2px,transparent 2px 52px),
+    linear-gradient(180deg,#a9685b 0%,#8d514f 46%,#5f3948 100%);
+}
+.ny-ground::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,transparent,rgba(255,220,160,.55) 20%,rgba(255,220,160,.55) 80%,transparent);
+}
+.ny-bank{position:absolute;left:0;right:0;bottom:0;width:100%;height:32%;z-index:4;pointer-events:none}
+
+/* ── 눈사람 같은 눈 쌓임은 snowbank svg, 눈송이는 캔버스 ── */
+.ny-snow{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+.ny-fireworks{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.ny-confetti{position:absolute;inset:0;width:100%;height:100%;z-index:9;pointer-events:none}
+
+/* ── 가로등 ──────────────────────────────────────── */
+.ny-lamp{position:absolute;bottom:20%;width:clamp(34px,3.4vw,48px);z-index:4;pointer-events:none}
+.ny-lamp svg{width:100%;height:auto;display:block}
+.ny-lamp--l{left:19.5%}
+.ny-lamp--r{right:19.5%}
+.ny-lamp::after{
+  content:"";position:absolute;left:50%;top:4%;width:420%;height:150%;transform:translate(-50%,-28%);
+  background:radial-gradient(closest-side,rgba(255,214,120,.42),rgba(255,214,120,.14) 45%,transparent 72%);
+  pointer-events:none;z-index:-1;
+}
+
+/* ── 풍선 다발 ───────────────────────────────────── */
+.ny-balloons{position:absolute;bottom:15%;width:clamp(120px,13vw,178px);z-index:6;pointer-events:none}
+.ny-balloons svg{width:100%;height:auto;display:block;overflow:visible;animation:ny-sway 5.6s ease-in-out infinite alternate;transform-origin:50% 100%}
+.ny-balloons--l{left:3.2%}
+.ny-balloons--r{right:3.2%}
+.ny-balloons--r svg{animation-duration:6.4s;animation-delay:-1.8s}
+.ny-b{animation:ny-bob 3.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.ny-b--2{animation-duration:2.9s;animation-delay:-.7s}
+.ny-b--3{animation-duration:3.8s;animation-delay:-1.3s}
+.ny-b--4{animation-duration:3.1s;animation-delay:-.4s}
+.ny-b--5{animation-duration:3.6s;animation-delay:-1.9s}
+.ny-b--6{animation-duration:2.7s;animation-delay:-1.1s}
+@keyframes ny-sway{0%{transform:rotate(-2.2deg)}100%{transform:rotate(2.4deg)}}
+@keyframes ny-bob{0%{transform:translateY(-2.5px) rotate(-2deg)}100%{transform:translateY(3px) rotate(2deg)}}
+
+/* ── 카운트다운 간판 ─────────────────────────────── */
+.ny-sign{
+  position:absolute;left:50%;bottom:80px;transform:translateX(-50%);
+  width:min(46%,540px);z-index:7;
+}
+.ny-sign-frame{
+  position:relative;border-radius:26px;padding:24px 24px 22px;
+  background:linear-gradient(160deg,#a666e2 0%,#8144c6 40%,#5c2b9c 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.38),
+    inset 0 -7px 0 rgba(40,10,70,.42),
+    0 20px 36px -14px rgba(0,0,0,.68),
+    0 0 48px -8px rgba(190,120,255,.5);
+}
+.ny-sign-frame::before{
+  content:"";position:absolute;inset:8px;border-radius:20px;
+  border:2px solid rgba(255,255,255,.16);pointer-events:none;
+}
+.ny-sign-screen{
+  position:relative;border-radius:14px;overflow:hidden;
+  padding:16px 10px 14px;
+  min-height:calc(var(--ny-dot) * 8.44 + 32px);
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(120% 140% at 50% 0%,#3a1d63 0%,#200f3d 55%,#140824 100%);
+  box-shadow:
+    inset 0 0 0 3px rgba(20,8,40,.9),
+    inset 0 10px 24px rgba(0,0,0,.72),
+    0 0 0 2px rgba(255,255,255,.14),
+    0 0 26px rgba(255,150,60,.16);
+}
+.ny-sign-legs{position:absolute;left:0;right:0;top:100%;height:30px;display:flex;justify-content:space-between;padding:0 19%;pointer-events:none}
+.ny-sign-legs i{
+  display:block;width:26px;border-radius:0 0 6px 6px;
+  background:linear-gradient(90deg,#5a2a99 0%,#7c40c0 45%,#4a2184 100%);
+  box-shadow:inset 0 -4px 0 rgba(20,6,40,.45),0 8px 12px rgba(0,0,0,.35);
+  height:30px;
+}
+.ny-sign::after{
+  content:"";position:absolute;left:6%;right:6%;bottom:-38px;height:22px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(10,4,28,.62),transparent 75%);z-index:-1;
+}
+/* 간판 둘레 전구 */
+.ny-bulbs{position:absolute;inset:0;pointer-events:none}
+.ny-bulb{
+  position:absolute;width:var(--ny-bulb);height:var(--ny-bulb);border-radius:50%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle at 36% 30%,rgba(255,255,255,.95) 0%,rgba(255,255,255,.28) 34%,transparent 50%),var(--c);
+  box-shadow:0 0 calc(var(--ny-bulb) * .95) calc(var(--ny-bulb) * .12) var(--c);
+  animation:ny-blink 1.9s ease-in-out infinite alternate;
+  animation-delay:var(--d,0s);
+}
+@keyframes ny-blink{0%{opacity:.42;filter:brightness(.7)}100%{opacity:1;filter:brightness(1.14)}}
+.ny.is-final .ny-bulb{animation-duration:.55s}
+
+/* LED 도트 숫자 */
+.ny-count{display:flex;align-items:center;justify-content:center}
+.ny-led{display:flex;align-items:center;justify-content:center;gap:calc(var(--ny-dot) * .85)}
+.ny-led-unit{display:flex;gap:calc(var(--ny-dot) * 1.05)}
+.ny-led-digit{
+  display:grid;grid-template-columns:repeat(5,var(--ny-dot));grid-template-rows:repeat(7,var(--ny-dot));
+  gap:calc(var(--ny-dot) * .26);
+}
+.ny-led-digit i,.ny-led-colon i{
+  display:block;border-radius:50%;
+  background:#42224f;box-shadow:inset 0 1px 1px rgba(0,0,0,.5);
+  transition:background-color .14s ease,box-shadow .14s ease;
+}
+.ny-led-colon{
+  display:grid;grid-template-columns:var(--ny-dot);grid-template-rows:repeat(7,var(--ny-dot));
+  gap:calc(var(--ny-dot) * .26);
+}
+.ny-led-digit i.on,.ny-led-colon i.on{
+  background:radial-gradient(circle at 38% 32%,#fff3c8 0%,#ffd166 34%,#ffa233 72%,#e8771a 100%);
+  box-shadow:0 0 calc(var(--ny-dot) * .55) rgba(255,160,50,.95),0 0 calc(var(--ny-dot) * 1.3) rgba(255,120,30,.42);
+}
+.ny.is-final .ny-led-digit i.on,.ny.is-final .ny-led-colon i.on{animation:ny-led-pulse .55s ease-in-out infinite alternate}
+@keyframes ny-led-pulse{0%{filter:brightness(.9)}100%{filter:brightness(1.35)}}
+.ny.is-today .ny-cell--days,.ny.is-today .ny-sep--days{display:none}
+.ny:not(.is-today) .ny-led{--ny-dot:clamp(4.8px,.62vw,8px);gap:calc(var(--ny-dot) * .7)}
+.ny:not(.is-today) .ny-led-unit{gap:calc(var(--ny-dot) * .9)}
+
+/* 새해 간판 — Happy New Year! */
 .ny-newyear{display:none}
 html.newyear .ny-count{display:none}
-html.newyear .ny-newyear{display:block}
-.ny-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.ny-when{
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--ink-2);
-  font-variant-numeric:tabular-nums;white-space:nowrap;
-}
-.ny-when b{color:var(--lime-2);font-weight:600}
-.ny-clock{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  margin-top:16px;border:1px solid var(--line);background:var(--panel);
-}
-.ny.is-today .ny-clock{grid-template-columns:repeat(3,minmax(0,1fr))}
-.ny.is-today .ny-cell--days{display:none}
-.ny-cell{padding:14px 24px 12px;border-right:1px solid var(--line);min-width:0}
-.ny-cell:last-child{border-right:0}
-.ny-cell b{
-  display:block;font-size:clamp(34px,4.4vw,56px);font-weight:850;line-height:1;
-  letter-spacing:-.045em;color:var(--lime-2);
-  font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;
-}
-.ny-cell span{
-  display:block;margin-top:8px;font-family:var(--mono);font-size:9.5px;font-weight:500;
-  letter-spacing:.2em;color:var(--ink-4);text-transform:uppercase;
-}
-.ny-newyear{text-align:center;padding:4px 0 2px}
+html.newyear .ny-newyear{display:flex;align-items:center;justify-content:center;width:100%}
 .ny-hny{
-  margin:12px 0 0;font-size:clamp(42px,5.4vw,76px);font-weight:850;line-height:1;
-  letter-spacing:-.045em;color:var(--lime);
-  text-shadow:0 0 38px rgba(164,226,56,.35);
+  margin:0;font-family:var(--ny-round);font-weight:700;letter-spacing:.01em;line-height:1.1;
+  font-size:clamp(30px,3.4vw,48px);white-space:nowrap;
+  color:#ffb347;
+  background-image:radial-gradient(circle,#ffe7ae 0%,#ffb64a 48%,#ff8f24 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 9px rgba(255,160,60,.9)) drop-shadow(0 0 22px rgba(255,120,40,.45));
 }
-.ny-greet{
-  margin:10px 0 0;font-size:clamp(17px,1.8vw,25px);font-weight:700;
-  line-height:1.4;letter-spacing:-.02em;color:var(--ink);
-}
-@keyframes ny-rise{
-  0%{opacity:0;transform:translateY(14px) scale(.96);filter:blur(6px)}
+@keyframes ny-hny-in{
+  0%{opacity:0;transform:scale(.82);filter:blur(6px)}
   60%{filter:blur(0)}
-  100%{opacity:1;transform:none;filter:blur(0)}
+  100%{opacity:1;transform:scale(1);filter:blur(0)}
 }
-html.newyear .ny-newyear .kicker{animation:ny-rise .5s var(--ease) both}
-html.newyear .ny-hny{animation:ny-rise .72s .08s cubic-bezier(.2,.8,.2,1) both}
-html.newyear .ny-greet{animation:ny-rise .6s .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ny-hny-glow{
+  0%,100%{filter:drop-shadow(0 0 9px rgba(255,160,60,.9)) drop-shadow(0 0 22px rgba(255,120,40,.45))}
+  50%{filter:drop-shadow(0 0 14px rgba(255,190,90,1)) drop-shadow(0 0 34px rgba(255,140,50,.7))}
+}
+html.newyear .ny-hny{animation:ny-hny-in .7s cubic-bezier(.2,.8,.2,1) both,ny-hny-glow 2.2s 1s ease-in-out infinite alternate}
+
+/* ── 간판 아래 문구 ──────────────────────────────── */
+.ny-caption{
+  position:absolute;left:0;right:0;bottom:12px;z-index:8;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 10px;
+}
+.ny-date{
+  margin:0;display:inline-block;padding:7px 18px 6px 20px;border-radius:999px;
+  font-family:var(--ny-round);font-weight:500;font-size:13.5px;line-height:1;letter-spacing:.1em;
+  color:#ffeccf;background:rgba(26,14,54,.66);border:1.5px solid rgba(255,220,160,.4);
+  box-shadow:0 6px 18px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.1);
+  font-variant-numeric:tabular-nums;
+}
+.ny-greet{display:none;margin:0;line-height:1.12}
+html.newyear .ny-date{display:none}
+html.newyear .ny-greet{
+  display:block;font-family:var(--ny-kr);font-weight:400;
+  font-size:clamp(24px,2.35vw,34px);letter-spacing:.03em;color:#fff8e8;
+  text-shadow:0 2px 0 rgba(54,24,72,.7),0 0 20px rgba(255,196,110,.75),0 0 44px rgba(255,150,90,.4);
+  animation:ny-greet-in .7s .3s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes ny-greet-in{0%{opacity:0;transform:translateY(12px) scale(.94)}100%{opacity:1;transform:none}}
+
+/* ── 형광 라이트스틱 (새해에만) ──────────────────── */
+.ny-sticks{position:absolute;left:0;right:0;bottom:22px;height:110px;z-index:8;pointer-events:none;display:none}
+html.newyear .ny-sticks{display:block}
+.ny-stick{
+  position:absolute;bottom:0;width:7px;height:58px;border-radius:5px;
+  background:linear-gradient(180deg,#fffdf2 0%,var(--c) 22%,var(--c) 100%);
+  box-shadow:0 0 8px 2px var(--c),0 0 18px 4px var(--c);
+  transform-origin:50% 100%;opacity:.96;
+  animation:ny-wave .48s ease-in-out 16 alternate both;animation-delay:var(--d,0s);
+  display:none;
+}
+.ny-stick--l1{left:4.2%;--c:#ffd93d;--d:0s;--rot:-22deg}
+.ny-stick--l2{left:9.5%;--c:#ff5fb2;--d:-.22s;--rot:-8deg}
+.ny-stick--r1{right:4.2%;--c:#3df0b0;--d:-.1s;--rot:22deg}
+.ny-stick--r2{right:9.5%;--c:#ffd93d;--d:-.32s;--rot:8deg}
+html.newyear .ny-stick{display:block}
+@keyframes ny-wave{0%{transform:rotate(calc(var(--rot) - 14deg))}100%{transform:rotate(calc(var(--rot) + 14deg))}}
+
+/* 모바일 — 메인 이벤트답게 크게 */
+@media (max-width:900px){
+  .ny-lamp--l{left:14%}
+  .ny-lamp--r{right:14%}
+  .ny-balloons{width:clamp(96px,15vw,140px)}
+}
 @media (max-width:640px){
-  .ny{padding:22px 16px}
-  .ny-clock{margin-top:16px}
-  .ny-cell{padding:12px 12px 11px}
-  .ny-cell b{font-size:clamp(32px,10.5vw,46px)}
-  .ny-cell span{font-size:8.5px;letter-spacing:.16em;margin-top:7px}
-  .ny-when{font-size:9.5px}
-  .ny-newyear{padding:12px 0 8px}
-  .ny-hny{margin-top:14px}
+  .ny{height:640px;border-radius:24px;--ny-bulb:10.5px;--ny-dot:clamp(4.8px,1.68vw,7.2px)}
+  .ny-moon{right:2.6%;top:2.2%;width:58px}
+  .ny-town{bottom:21%;width:90%}
+  .ny-ground{height:26%}
+  .ny-hills{bottom:19%;height:26%}
+  .ny-trees{display:none}
+  .ny-lamp{display:none}
+  .ny-balloons{bottom:17%;width:104px}
+  .ny-balloons--l{left:1%}
+  .ny-balloons--r{right:1%}
+  .ny-sign{width:calc(100% - 22px);bottom:72px}
+  .ny-sign-frame{border-radius:20px;padding:17px 18px 15px}
+  .ny-sign-frame::before{inset:6px;border-radius:15px}
+  .ny-sign-screen{border-radius:11px;padding:12px 8px 11px;min-height:calc(var(--ny-dot) * 8.44 + 26px)}
+  .ny-sign-legs{height:24px;padding:0 20%}
+  .ny-sign-legs i{width:18px;height:24px}
+  .ny-sign::after{bottom:-28px}
+  .ny-hny{font-size:clamp(26px,8.2vw,34px)}
+  .ny:not(.is-today) .ny-led{--ny-dot:clamp(3.6px,1.2vw,4.9px)}
+  .ny-caption{bottom:11px}
+  .ny-date{font-size:11.5px;padding:6px 13px 5px 15px}
+  html.newyear .ny-greet{font-size:clamp(22px,7vw,28px)}
+  .ny-sticks{bottom:14px;height:80px}
+  .ny-stick{width:6px;height:40px}
+  .ny-stick--l1{left:3%}
+  .ny-stick--l2{left:8.5%}
+  .ny-stick--r1{right:3%}
+  .ny-stick--r2{right:8.5%}
+}
+@media (max-width:374px){
+  .ny-sign{width:calc(100% - 10px)}
+  .ny-sign-frame{padding:13px 12px 12px}
+  .ny-led{--ny-dot:1.56vw !important}
+  .ny:not(.is-today) .ny-led{--ny-dot:1.12vw !important}
+}
+@media (prefers-reduced-motion:reduce){
+  .ny-stars i.is-tw,.ny-str,.ny-b,.ny-balloons svg,.ny-bulb,.ny-stick,
+  html.newyear .ny-hny,html.newyear .ny-greet{animation:none !important}
+  .ny-sticks{display:none !important}
+  html.newyear .ny-hny{opacity:1 !important;transform:none !important}
+  html.newyear .ny-greet{opacity:1 !important;transform:none !important}
 }
 
 /* ============================================================
@@ -1285,26 +1518,305 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
 
     <!-- ================= NEW YEAR COUNTDOWN ================= -->
     <section class="block ny is-today" id="newyear" aria-label="2027 새해 카운트다운">
-      <canvas class="ny-confetti" id="nyConfetti" aria-hidden="true"></canvas>
-      <div class="ny-inner">
-        <div class="ny-count" id="nyCount">
-          <div class="ny-head">
-            <span class="kicker">2027 New Year Countdown</span>
-            <span class="ny-when">2027.01.01 · <b>00:00</b> KST</span>
-          </div>
-          <div class="ny-clock" role="timer" aria-live="off" aria-label="2027년 새해까지 남은 시간">
-            <div class="ny-cell ny-cell--days"><b id="ny-d">00</b><span>Days</span></div>
-            <div class="ny-cell"><b id="ny-h">00</b><span>Hours</span></div>
-            <div class="ny-cell"><b id="ny-m">00</b><span>Minutes</span></div>
-            <div class="ny-cell"><b id="ny-s">00</b><span>Seconds</span></div>
-          </div>
-        </div>
-        <div class="ny-newyear" id="nyNewYear" role="status" aria-live="off">
-          <span class="kicker">2027 New Year · Raid SMP</span>
-          <h2 class="ny-hny">Happy New Year!</h2>
-          <p class="ny-greet">새해 복 많이 받으세요</p>
-        </div>
+      <div class="ny-sky" aria-hidden="true">
+        <span class="ny-stars" id="nyStars"></span>
+        <svg class="ny-moon" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <radialGradient id="nyMoonHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff6d8" stop-opacity=".55"/>
+              <stop offset="45%" stop-color="#ffe9b0" stop-opacity=".18"/>
+              <stop offset="100%" stop-color="#ffe9b0" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="nyMoonFace" cx="38%" cy="34%" r="72%">
+              <stop offset="0%" stop-color="#fffdf2"/>
+              <stop offset="62%" stop-color="#f6e9c3"/>
+              <stop offset="100%" stop-color="#d9c896"/>
+            </radialGradient>
+          </defs>
+          <circle cx="60" cy="60" r="58" fill="url(#nyMoonHalo)"/>
+          <circle cx="60" cy="60" r="27" fill="url(#nyMoonFace)"/>
+          <circle cx="50" cy="52" r="4.6" fill="#e2d1a2" opacity=".8"/>
+          <circle cx="68" cy="64" r="6" fill="#e2d1a2" opacity=".7"/>
+          <circle cx="58" cy="72" r="3" fill="#e2d1a2" opacity=".65"/>
+          <circle cx="69" cy="49" r="2.4" fill="#e2d1a2" opacity=".6"/>
+        </svg>
       </div>
+
+      <!-- 먼 눈 언덕 -->
+      <svg class="ny-hills" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 260 L0 150 Q 150 86 320 140 Q 470 182 600 150 Q 760 108 920 150 Q 1060 182 1200 128 L1200 260 Z" fill="#8598d8"/>
+        <path d="M0 260 L0 150 Q 150 86 320 140 Q 470 182 600 150 Q 760 108 920 150 Q 1060 182 1200 128" fill="none" stroke="#dbe6ff" stroke-width="6" opacity=".7"/>
+        <path d="M0 260 L0 204 Q 200 152 400 198 Q 600 238 800 198 Q 1000 156 1200 202 L1200 260 Z" fill="#b7c5f0"/>
+        <path d="M0 260 L0 204 Q 200 152 400 198 Q 600 238 800 198 Q 1000 156 1200 202" fill="none" stroke="#f2f6ff" stroke-width="8" opacity=".85"/>
+      </svg>
+
+      <!-- 소나무 (데스크톱) -->
+      <svg class="ny-trees" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <symbol id="nyPine" viewBox="0 0 100 260">
+            <rect x="44" y="200" width="12" height="60" rx="4" fill="#443a62"/>
+            <path d="M50 6 L88 98 L72 98 L96 178 L4 178 L28 98 L12 98 Z" fill="#2a6462"/>
+            <path d="M50 6 L88 98 L72 98 L78 118 Q50 100 22 118 L28 98 L12 98 Z" fill="#eef4ff"/>
+            <path d="M26 140 Q50 128 74 140 L92 178 L8 178 Z" fill="#eef4ff" opacity=".92"/>
+            <path d="M50 6 L88 98 L72 98 L96 178 L4 178 L28 98 L12 98 Z" fill="none" stroke="#1d4a4c" stroke-width="2" opacity=".35"/>
+          </symbol>
+        </defs>
+        <use href="#nyPine" x="6" y="52" width="96" height="250"/>
+        <use href="#nyPine" x="92" y="96" width="78" height="204"/>
+        <use href="#nyPine" x="1074" y="60" width="92" height="240"/>
+        <use href="#nyPine" x="1002" y="104" width="76" height="198"/>
+        <use href="#nyPine" x="236" y="110" width="74" height="192"/>
+        <use href="#nyPine" x="886" y="110" width="74" height="192"/>
+      </svg>
+
+      <!-- 하늘 폭죽 (건물 뒤) -->
+      <canvas class="ny-fireworks" id="nyFireworks" aria-hidden="true"></canvas>
+
+      <!-- 주민센터 -->
+      <div class="ny-town" aria-hidden="true">
+        <svg viewBox="0 0 600 340">
+          <defs>
+            <linearGradient id="nyWin" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff2bd"/>
+              <stop offset="1" stop-color="#ffbf55"/>
+            </linearGradient>
+            <pattern id="nyBrick" width="24" height="14" patternUnits="userSpaceOnUse">
+              <rect width="24" height="14" fill="#c8966a"/>
+              <path d="M0 0H24M0 7H24M0 14H24" stroke="#ad7a54" stroke-width="1" opacity=".55"/>
+              <path d="M8 0V7M20 7V14" stroke="#ad7a54" stroke-width="1" opacity=".5"/>
+            </pattern>
+            <filter id="nyWarmGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="2.2" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="nyWinGlow" x="-80%" y="-80%" width="260%" height="260%">
+              <feGaussianBlur stdDeviation="7"/>
+            </filter>
+          </defs>
+
+          <!-- 시계탑 -->
+          <rect x="272" y="26" width="56" height="92" fill="url(#nyBrick)"/>
+          <path d="M256 32 Q300 -6 344 32 Q300 24 256 32 Z" fill="#f3f6ff"/>
+          <circle cx="278" cy="26" r="8" fill="#f3f6ff"/>
+          <circle cx="300" cy="20" r="10" fill="#f3f6ff"/>
+          <circle cx="322" cy="26" r="8" fill="#f3f6ff"/>
+          <circle cx="300" cy="56" r="18.5" fill="#fff5da" stroke="#7a5eb8" stroke-width="4.5"/>
+          <circle cx="300" cy="56" r="13" fill="none" stroke="#e7d7b0" stroke-width="1.5"/>
+          <path d="M300 56V44" stroke="#5a4685" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M300 56L309 60" stroke="#5a4685" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="300" cy="56" r="2.4" fill="#5a4685"/>
+          <path d="M262 31 Q300 22 338 31" fill="none" stroke="#ffd66b" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 8" filter="url(#nyWarmGlow)" class="ny-str"/>
+
+          <!-- 지붕 눈 -->
+          <path d="M70 198 C64 150 118 142 168 128 C218 96 262 78 300 78 C338 78 382 96 432 128 C482 142 536 150 530 198 Z" fill="#eef3ff"/>
+          <path d="M70 198 C130 178 210 168 300 168 C390 168 470 178 530 198 L530 208 L70 208 Z" fill="#b9c8ee" opacity=".85"/>
+          <ellipse cx="240" cy="126" rx="66" ry="14" fill="#fff" opacity=".6" transform="rotate(-18 240 126)"/>
+          <ellipse cx="374" cy="128" rx="54" ry="12" fill="#fff" opacity=".5" transform="rotate(20 374 128)"/>
+          <circle cx="300" cy="86" r="24" fill="#f3f6ff"/>
+          <circle cx="258" cy="100" r="18" fill="#f3f6ff"/>
+          <circle cx="344" cy="100" r="18" fill="#f3f6ff"/>
+
+          <!-- 좌우 곁채 -->
+          <rect x="44" y="232" width="84" height="108" fill="url(#nyBrick)"/>
+          <rect x="472" y="232" width="84" height="108" fill="url(#nyBrick)"/>
+          <path d="M36 238 Q36 210 86 208 Q136 210 136 238 Z" fill="#eef3ff"/>
+          <path d="M36 238 Q86 228 136 238 L136 246 L36 246 Z" fill="#b9c8ee" opacity=".85"/>
+          <path d="M464 238 Q464 210 514 208 Q564 210 564 238 Z" fill="#eef3ff"/>
+          <path d="M464 238 Q514 228 564 238 L564 246 L464 246 Z" fill="#b9c8ee" opacity=".85"/>
+          <path d="M69 318 V 286 A 17 17 0 0 1 103 286 V 318 Z" fill="url(#nyWin)" stroke="#f7ead2" stroke-width="4"/>
+          <path d="M497 318 V 286 A 17 17 0 0 1 531 286 V 318 Z" fill="url(#nyWin)" stroke="#f7ead2" stroke-width="4"/>
+
+          <!-- 본관 벽 -->
+          <rect x="100" y="200" width="400" height="140" fill="url(#nyBrick)"/>
+          <rect x="100" y="200" width="14" height="140" fill="#ecd9bb" opacity=".9"/>
+          <rect x="486" y="200" width="14" height="140" fill="#ecd9bb" opacity=".9"/>
+          <rect x="96" y="330" width="408" height="10" fill="#d9c3a8"/>
+
+          <!-- 아치 창문 -->
+          <path d="M142 316 V 264 A 26 26 0 0 1 194 264 V 316 Z" fill="#ffd27a" opacity=".6" filter="url(#nyWinGlow)"/>
+          <path d="M406 316 V 264 A 26 26 0 0 1 458 264 V 316 Z" fill="#ffd27a" opacity=".6" filter="url(#nyWinGlow)"/>
+          <path d="M142 316 V 264 A 26 26 0 0 1 194 264 V 316 Z" fill="url(#nyWin)" stroke="#f7ead2" stroke-width="5"/>
+          <path d="M406 316 V 264 A 26 26 0 0 1 458 264 V 316 Z" fill="url(#nyWin)" stroke="#f7ead2" stroke-width="5"/>
+          <path d="M168 238 V 316 M142 284 H 194" stroke="#f7ead2" stroke-width="3.5"/>
+          <path d="M432 238 V 316 M406 284 H 458" stroke="#f7ead2" stroke-width="3.5"/>
+          <rect x="136" y="314" width="64" height="9" rx="4.5" fill="#f3f6ff"/>
+          <rect x="400" y="314" width="64" height="9" rx="4.5" fill="#f3f6ff"/>
+
+          <!-- 전구 줄 (점선 둥근 끝) -->
+          <path d="M84 194 C 96 144 150 134 200 120 C 244 92 278 74 300 74 C 322 74 356 92 400 120 C 450 134 504 144 516 194" fill="none" stroke="#ffd66b" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="0.1 14" filter="url(#nyWarmGlow)" class="ny-str"/>
+          <path d="M86 204 C150 188 226 180 300 180 C374 180 450 188 514 204" fill="none" stroke="#ffe08a" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="0.1 12" filter="url(#nyWarmGlow)" class="ny-str"/>
+          <path d="M48 238 Q86 228 128 238" fill="none" stroke="#ffd66b" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="0.1 10" filter="url(#nyWarmGlow)" class="ny-str"/>
+          <path d="M472 238 Q514 228 552 238" fill="none" stroke="#ffd66b" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="0.1 10" filter="url(#nyWarmGlow)" class="ny-str"/>
+          <path d="M136 318 V 262 A 32 32 0 0 1 200 262 V 318" fill="none" stroke="#ffd66b" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="0.1 9" filter="url(#nyWarmGlow)" class="ny-str"/>
+          <path d="M400 318 V 262 A 32 32 0 0 1 464 262 V 318" fill="none" stroke="#ffd66b" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="0.1 9" filter="url(#nyWarmGlow)" class="ny-str"/>
+        </svg>
+      </div>
+
+      <!-- 광장 바닥 -->
+      <div class="ny-ground" aria-hidden="true"></div>
+      <svg class="ny-bank" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 180 L0 92 Q 82 46 196 80 Q 292 108 356 180 Z" fill="#f3f6ff"/>
+        <path d="M0 180 L0 92 Q 82 46 196 80 Q 236 92 262 116 Q 160 96 70 132 Q 30 148 0 180 Z" fill="#cdd8f4" opacity=".85"/>
+        <path d="M1200 180 L1200 92 Q 1118 46 1004 80 Q 908 108 844 180 Z" fill="#f3f6ff"/>
+        <path d="M1200 180 L1200 92 Q 1118 46 1004 80 Q 964 92 938 116 Q 1040 96 1130 132 Q 1170 148 1200 180 Z" fill="#cdd8f4" opacity=".85"/>
+        <path d="M356 180 Q 470 154 600 158 Q 730 154 844 180 Z" fill="#e6edfb" opacity=".9"/>
+      </svg>
+
+      <!-- 눈 -->
+      <canvas class="ny-snow" id="nySnow" aria-hidden="true"></canvas>
+
+      <!-- 가로등 -->
+      <div class="ny-lamp ny-lamp--l" aria-hidden="true">
+        <svg viewBox="0 0 60 260">
+          <rect x="27" y="96" width="6" height="164" rx="3" fill="#2c2552"/>
+          <rect x="18" y="250" width="24" height="10" rx="5" fill="#241f47"/>
+          <path d="M14 40 H46 L40 14 H20 Z" fill="#3a3166"/>
+          <path d="M20 14 Q30 -2 40 14 Z" fill="#eef3ff"/>
+          <rect x="14" y="40" width="32" height="8" rx="3" fill="#332a5e"/>
+          <path d="M18 48 H42 L38 92 Q30 98 22 92 Z" fill="#ffd876"/>
+          <path d="M24 52 H36 L34 88 Q30 92 26 88 Z" fill="#fff3c2"/>
+          <path d="M22 92 H38 L32 98 H28 Z" fill="#332a5e"/>
+        </svg>
+      </div>
+      <div class="ny-lamp ny-lamp--r" aria-hidden="true">
+        <svg viewBox="0 0 60 260">
+          <rect x="27" y="96" width="6" height="164" rx="3" fill="#2c2552"/>
+          <rect x="18" y="250" width="24" height="10" rx="5" fill="#241f47"/>
+          <path d="M14 40 H46 L40 14 H20 Z" fill="#3a3166"/>
+          <path d="M20 14 Q30 -2 40 14 Z" fill="#eef3ff"/>
+          <rect x="14" y="40" width="32" height="8" rx="3" fill="#332a5e"/>
+          <path d="M18 48 H42 L38 92 Q30 98 22 92 Z" fill="#ffd876"/>
+          <path d="M24 52 H36 L34 88 Q30 92 26 88 Z" fill="#fff3c2"/>
+          <path d="M22 92 H38 L32 98 H28 Z" fill="#332a5e"/>
+        </svg>
+      </div>
+
+      <!-- 풍선 다발 -->
+      <div class="ny-balloons ny-balloons--l" aria-hidden="true">
+        <svg viewBox="0 0 180 250">
+          <g fill="none" stroke="rgba(230,226,255,.62)" stroke-width="1.4">
+            <path d="M42 106 C 54 150 74 200 90 246"/>
+            <path d="M92 76 C 98 130 94 190 90 246"/>
+            <path d="M140 108 C 124 152 100 204 90 246"/>
+            <path d="M62 150 C 72 180 84 216 90 246"/>
+            <path d="M118 152 C 112 184 98 216 90 246"/>
+            <path d="M86 196 C 88 212 90 230 90 246"/>
+          </g>
+          <g class="ny-b ny-b--1">
+            <ellipse cx="42" cy="72" rx="27" ry="31" fill="#ff6f80"/>
+            <ellipse cx="32" cy="60" rx="9" ry="12" fill="#fff" opacity=".32" transform="rotate(-24 32 60)"/>
+            <path d="M42 103 l-5 8 h10 z" fill="#d95c6e"/>
+          </g>
+          <g class="ny-b ny-b--2">
+            <ellipse cx="92" cy="44" rx="25" ry="29" fill="#ffd44f"/>
+            <ellipse cx="83" cy="33" rx="8" ry="11" fill="#fff" opacity=".36" transform="rotate(-24 83 33)"/>
+            <path d="M92 73 l-5 8 h10 z" fill="#dfb43a"/>
+          </g>
+          <g class="ny-b ny-b--3">
+            <ellipse cx="140" cy="74" rx="26" ry="30" fill="#5aa8ff"/>
+            <ellipse cx="131" cy="62" rx="8" ry="11" fill="#fff" opacity=".34" transform="rotate(-24 131 62)"/>
+            <path d="M140 104 l-5 8 h10 z" fill="#4689db"/>
+          </g>
+          <g class="ny-b ny-b--4">
+            <ellipse cx="62" cy="126" rx="22" ry="26" fill="#ff8fc8"/>
+            <ellipse cx="55" cy="116" rx="7" ry="9" fill="#fff" opacity=".36" transform="rotate(-24 55 116)"/>
+            <path d="M62 152 l-4 7 h8 z" fill="#dd72ab"/>
+          </g>
+          <g class="ny-b ny-b--5">
+            <ellipse cx="118" cy="128" rx="23" ry="26" fill="#59e0c0"/>
+            <ellipse cx="110" cy="118" rx="7" ry="9" fill="#fff" opacity=".36" transform="rotate(-24 110 118)"/>
+            <path d="M118 154 l-4 7 h8 z" fill="#3fbfa3"/>
+          </g>
+          <g class="ny-b ny-b--6">
+            <ellipse cx="86" cy="176" rx="19" ry="22" fill="#ffa24d"/>
+            <ellipse cx="80" cy="168" rx="6" ry="8" fill="#fff" opacity=".36" transform="rotate(-24 80 168)"/>
+            <path d="M86 198 l-4 7 h8 z" fill="#dd8438"/>
+          </g>
+        </svg>
+      </div>
+      <div class="ny-balloons ny-balloons--r" aria-hidden="true">
+        <svg viewBox="0 0 180 250">
+          <g fill="none" stroke="rgba(230,226,255,.62)" stroke-width="1.4">
+            <path d="M42 106 C 54 150 74 200 90 246"/>
+            <path d="M92 76 C 98 130 94 190 90 246"/>
+            <path d="M140 108 C 124 152 100 204 90 246"/>
+            <path d="M62 150 C 72 180 84 216 90 246"/>
+            <path d="M118 152 C 112 184 98 216 90 246"/>
+            <path d="M86 196 C 88 212 90 230 90 246"/>
+          </g>
+          <g class="ny-b ny-b--1">
+            <ellipse cx="42" cy="72" rx="27" ry="31" fill="#59e0c0"/>
+            <ellipse cx="32" cy="60" rx="9" ry="12" fill="#fff" opacity=".32" transform="rotate(-24 32 60)"/>
+            <path d="M42 103 l-5 8 h10 z" fill="#3fbfa3"/>
+          </g>
+          <g class="ny-b ny-b--2">
+            <ellipse cx="92" cy="44" rx="25" ry="29" fill="#ff8fc8"/>
+            <ellipse cx="83" cy="33" rx="8" ry="11" fill="#fff" opacity=".36" transform="rotate(-24 83 33)"/>
+            <path d="M92 73 l-5 8 h10 z" fill="#dd72ab"/>
+          </g>
+          <g class="ny-b ny-b--3">
+            <ellipse cx="140" cy="74" rx="26" ry="30" fill="#ffa24d"/>
+            <ellipse cx="131" cy="62" rx="8" ry="11" fill="#fff" opacity=".34" transform="rotate(-24 131 62)"/>
+            <path d="M140 104 l-5 8 h10 z" fill="#dd8438"/>
+          </g>
+          <g class="ny-b ny-b--4">
+            <ellipse cx="62" cy="126" rx="22" ry="26" fill="#5aa8ff"/>
+            <ellipse cx="55" cy="116" rx="7" ry="9" fill="#fff" opacity=".36" transform="rotate(-24 55 116)"/>
+            <path d="M62 152 l-4 7 h8 z" fill="#4689db"/>
+          </g>
+          <g class="ny-b ny-b--5">
+            <ellipse cx="118" cy="128" rx="23" ry="26" fill="#ffd44f"/>
+            <ellipse cx="110" cy="118" rx="7" ry="9" fill="#fff" opacity=".36" transform="rotate(-24 110 118)"/>
+            <path d="M118 154 l-4 7 h8 z" fill="#dfb43a"/>
+          </g>
+          <g class="ny-b ny-b--6">
+            <ellipse cx="86" cy="176" rx="19" ry="22" fill="#ff6f80"/>
+            <ellipse cx="80" cy="168" rx="6" ry="8" fill="#fff" opacity=".36" transform="rotate(-24 80 168)"/>
+            <path d="M86 198 l-4 7 h8 z" fill="#d95c6e"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 카운트다운 간판 -->
+      <div class="ny-sign">
+        <div class="ny-sign-frame" id="nySignFrame">
+          <div class="ny-sign-screen">
+            <div class="ny-count" id="nyCount" role="timer" aria-live="off" aria-label="2027년 새해까지 남은 시간">
+              <div class="ny-led" id="nyLed" aria-hidden="true">
+                <div class="ny-led-unit ny-cell--days" id="ny-d" data-val="00"></div>
+                <div class="ny-led-colon ny-sep--days"><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                <div class="ny-led-unit" id="ny-h" data-val="00"></div>
+                <div class="ny-led-colon"><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                <div class="ny-led-unit" id="ny-m" data-val="00"></div>
+                <div class="ny-led-colon"><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i></div>
+                <div class="ny-led-unit" id="ny-s" data-val="00"></div>
+              </div>
+            </div>
+            <div class="ny-newyear" id="nyNewYear" role="status" aria-live="off">
+              <h2 class="ny-hny">Happy New Year!</h2>
+            </div>
+          </div>
+          <div class="ny-bulbs" id="nyBulbs" aria-hidden="true"></div>
+        </div>
+        <div class="ny-sign-legs" aria-hidden="true"><i></i><i></i></div>
+      </div>
+
+      <!-- 간판 아래 문구 -->
+      <div class="ny-caption">
+        <p class="ny-date">2027. 01. 01 · 00:00 KST</p>
+        <p class="ny-greet">새해 복 많이 받으세요</p>
+      </div>
+
+      <!-- 형광 라이트스틱 -->
+      <div class="ny-sticks" aria-hidden="true">
+        <i class="ny-stick ny-stick--l1"></i>
+        <i class="ny-stick ny-stick--l2"></i>
+        <i class="ny-stick ny-stick--r2"></i>
+        <i class="ny-stick ny-stick--r1"></i>
+      </div>
+
+      <!-- 파티 포퍼 색종이 -->
+      <canvas class="ny-confetti" id="nyConfetti" aria-hidden="true"></canvas>
     </section>
 
     <div class="stripe" aria-hidden="true"></div>
@@ -2363,89 +2875,614 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
 
   /* ==========================================================
      2027 새해 카운트다운 — 2027-01-01 00:00 KST
-     자정이 지나면 같은 블록이 Happy New Year! / 새해 복 많이 받으세요 로 바뀐다.
+     동숲 신년 광장처럼: 별·눈·달, 주민센터 전구 줄, 풍선, LED 도트 간판.
+     자정이 지나면 같은 창의 간판이 Happy New Year! 로 바뀌고
+     하늘에 폭죽·파티 포퍼 색종이가 터진 뒤 스스로 멈춘다.
      ========================================================== */
   var NY_TARGET = Date.parse("2027-01-01T00:00:00+09:00");
   var nySec = document.getElementById("newyear");
   var nyD = byId("ny-d"), nyH = byId("ny-h"), nyM = byId("ny-m"), nyS = byId("ny-s");
   var nyNewYear = byId("nyNewYear");
-  var nyCanvas = byId("nyConfetti");
+  var nyLed = byId("nyLed");
+  var nySignFrame = byId("nySignFrame");
+  var nyBulbs = byId("nyBulbs");
+  var nyStarsBox = byId("nyStars");
+  var nySnowCanvas = byId("nySnow");
+  var nyFireworks = byId("nyFireworks");
+  var nyConfetti = byId("nyConfetti");
   var nyIsNewYear = document.documentElement.classList.contains("newyear");
 
-  /* 새해 축하 — 블록 안에서만 떨어지는 가벼운 픽셀 컨페티 (약 5.6초 뒤 스스로 멈춘다) */
-  function launchNyConfetti() {
-    if (!nyCanvas || !nySec || reduceMotion || !nyCanvas.getContext) return;
-    var ctx = nyCanvas.getContext("2d");
-    if (!ctx) return;
+  function nyRand(a, b) { return a + Math.random() * (b - a); }
+
+  /* ---------- 별 ---------- */
+  function buildNyStars() {
+    if (!nyStarsBox) return;
+    var narrow = (nySec ? nySec.clientWidth : window.innerWidth) < 560;
+    var total = narrow ? 34 : 70;
+    var html = "";
+    for (var i = 0; i < total; i++) {
+      var size = (0.9 + Math.pow(Math.random(), 2.3) * 2.1).toFixed(2);
+      var x = (Math.random() * 100).toFixed(2);
+      var y = (Math.random() * 56).toFixed(2);
+      var op = (0.25 + Math.random() * 0.62).toFixed(2);
+      if (Math.random() < 0.32) {
+        html += '<i class="is-tw" style="left:' + x + '%;top:' + y + '%;width:' + size + 'px;height:' + size + 'px;opacity:' + op +
+          ';animation-delay:-' + (Math.random() * 4).toFixed(2) + 's;animation-duration:' + nyRand(2.8, 5.2).toFixed(2) + 's"></i>';
+      } else {
+        html += '<i style="left:' + x + '%;top:' + y + '%;width:' + size + 'px;height:' + size + 'px;opacity:' + op + '"></i>';
+      }
+    }
+    nyStarsBox.innerHTML = html;
+  }
+
+  /* ---------- LED 5×7 도트 숫자 ---------- */
+  var NY_GLYPHS = {
+    "0": ["01110", "10001", "10011", "10101", "11001", "10001", "01110"],
+    "1": ["00100", "01100", "00100", "00100", "00100", "00100", "01110"],
+    "2": ["01110", "10001", "00001", "00010", "00100", "01000", "11111"],
+    "3": ["11111", "00010", "00100", "00010", "00001", "10001", "01110"],
+    "4": ["00010", "00110", "01010", "10010", "11111", "00010", "00010"],
+    "5": ["11111", "10000", "11110", "00001", "00001", "10001", "01110"],
+    "6": ["00110", "01000", "10000", "11110", "10001", "10001", "01110"],
+    "7": ["11111", "00001", "00010", "00100", "01000", "01000", "01000"],
+    "8": ["01110", "10001", "10001", "01110", "10001", "10001", "01110"],
+    "9": ["01110", "10001", "10001", "01111", "00001", "00010", "01100"]
+  };
+
+  function nyLedInit(unit) {
+    if (!unit || unit._digits) return;
+    unit._digits = [];
+    var frag = document.createDocumentFragment();
+    for (var k = 0; k < 2; k++) {
+      var dig = document.createElement("span");
+      dig.className = "ny-led-digit";
+      var dots = [];
+      for (var i = 0; i < 35; i++) {
+        var d = document.createElement("i");
+        dots.push(d);
+        dig.appendChild(d);
+      }
+      frag.appendChild(dig);
+      unit._digits.push({ dots: dots, val: null });
+    }
+    unit.appendChild(frag);
+  }
+
+  function nyLedSet(unit, str) {
+    if (!unit) return;
+    nyLedInit(unit);
+    if (unit._val === str) return;
+    unit._val = str;
+    unit.setAttribute("data-val", str);
+    for (var k = 0; k < 2; k++) {
+      var ch = str.charAt(k) || "0";
+      var slot = unit._digits[k];
+      if (slot.val === ch) continue;
+      slot.val = ch;
+      var map = NY_GLYPHS[ch] || NY_GLYPHS["0"];
+      for (var r = 0; r < 7; r++) {
+        for (var c = 0; c < 5; c++) {
+          var dot = slot.dots[r * 5 + c];
+          if (map[r].charAt(c) === "1") dot.classList.add("on");
+          else dot.classList.remove("on");
+        }
+      }
+    }
+  }
+
+  /* ---------- 간판 둘레 전구 ---------- */
+  function nyRoundRect(w, h, r) {
+    var segs = [];
+    function line(x1, y1, x2, y2) {
+      var L = Math.hypot(x2 - x1, y2 - y1);
+      if (L > 0) segs.push({ L: L, at: function (t) { return { x: x1 + (x2 - x1) * t, y: y1 + (y2 - y1) * t }; } });
+    }
+    function arc(cx, cy, a0, a1) {
+      var L = Math.abs(a1 - a0) * r;
+      segs.push({ L: L, at: function (t) { var a = a0 + (a1 - a0) * t; return { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r }; } });
+    }
+    line(r, 0, w - r, 0);
+    arc(w - r, r, -Math.PI / 2, 0);
+    line(w, r, w, h - r);
+    arc(w - r, h - r, 0, Math.PI / 2);
+    line(w - r, h, r, h);
+    arc(r, h - r, Math.PI / 2, Math.PI);
+    line(0, h - r, 0, r);
+    arc(r, r, Math.PI, Math.PI * 1.5);
+    var total = 0;
+    for (var i = 0; i < segs.length; i++) total += segs[i].L;
+    return {
+      total: total,
+      at: function (s) {
+        s = ((s % total) + total) % total;
+        for (var i = 0; i < segs.length; i++) {
+          if (s <= segs[i].L) return segs[i].at(s / segs[i].L);
+          s -= segs[i].L;
+        }
+        return segs[segs.length - 1].at(1);
+      }
+    };
+  }
+
+  var NY_BULB_COLORS = ["#ff5fb2", "#4fd2ff", "#52f0c4", "#ffe055", "#ff9a3c"];
+
+  function layoutNyBulbs() {
+    if (!nyBulbs || !nySignFrame) return;
+    var w = nySignFrame.offsetWidth, h = nySignFrame.offsetHeight;
+    if (!w || !h) return;
+    var narrow = w < 440;
+    var bulb = parseFloat(getComputedStyle(nyBulbs).getPropertyValue("--ny-bulb")) || (narrow ? 10.5 : 15);
+    if (!bulb) bulb = narrow ? 10.5 : 15;
+    var pad = bulb * 0.5;
+    var rw = w - pad * 2, rh = h - pad * 2;
+    var radius = Math.max(8, (narrow ? 20 : 26) - pad);
+    var path = nyRoundRect(rw, rh, radius);
+    var spacing = narrow ? 20 : 30;
+    var n = Math.max(12, Math.round(path.total / spacing));
+    var step = path.total / n;
+    var html = "";
+    for (var i = 0; i < n; i++) {
+      var pt = path.at(i * step);
+      var col = NY_BULB_COLORS[i % NY_BULB_COLORS.length];
+      var delay = -(((i * 0.37) % 1.9)).toFixed(2);
+      html += '<b class="ny-bulb" style="left:' + (pt.x + pad).toFixed(1) + 'px;top:' + (pt.y + pad).toFixed(1) + 'px;--c:' + col + ';--d:' + delay + 's"></b>';
+    }
+    nyBulbs.innerHTML = html;
+  }
+
+  /* ---------- 눈송이 ---------- */
+  var nySnowRaf = 0, nySnowRun = false, nySnowLast = 0, nySnowW = 0, nySnowH = 0, nySnowParts = [], nySnowCtx = null;
+
+  function nySnowStop(clear) {
+    nySnowRun = false;
+    if (nySnowRaf) { window.cancelAnimationFrame(nySnowRaf); nySnowRaf = 0; }
+    if (clear && nySnowCtx && nySnowCanvas) {
+      nySnowCtx.setTransform(1, 0, 0, 1, 0, 0);
+      nySnowCtx.clearRect(0, 0, nySnowCanvas.width, nySnowCanvas.height);
+      nySnowCanvas.width = 0;
+      nySnowCanvas.height = 0;
+      nySnowW = 0; nySnowH = 0;
+    }
+  }
+
+  function nySnowSetup() {
+    if (!nySnowCanvas || !nySec || !nySnowCanvas.getContext) return false;
+    nySnowCtx = nySnowCanvas.getContext("2d");
+    if (!nySnowCtx) return false;
+    var W = nySec.clientWidth, H = nySec.clientHeight;
+    if (!W || !H) return false;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    nySnowW = W; nySnowH = H;
+    nySnowCanvas.width = Math.round(W * dpr);
+    nySnowCanvas.height = Math.round(H * dpr);
+    nySnowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var count = W < 560 ? 26 : 48;
+    nySnowParts = [];
+    for (var i = 0; i < count; i++) {
+      var depth = Math.random();
+      nySnowParts.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 0.8 + depth * 1.9,
+        vy: 10 + depth * 26,
+        drift: (Math.random() - 0.5) * 10,
+        sway: 6 + Math.random() * 14,
+        phase: Math.random() * Math.PI * 2,
+        freq: 0.4 + Math.random() * 0.8,
+        a: 0.18 + depth * 0.5
+      });
+    }
+    return true;
+  }
+
+  function nySnowStart() {
+    if (!nySnowCanvas || reduceMotion || nyIsNewYear || nySnowRun) return;
+    if (!nySnowCtx || !nySnowW) { if (!nySnowSetup()) return; }
+    nySnowRun = true;
+    nySnowLast = 0;
+    nySnowRaf = window.requestAnimationFrame(nySnowFrame);
+  }
+
+  function nySnowFrame(ts) {
+    if (!nySnowRun || !nySnowCtx) return;
+    if (!nySnowLast) nySnowLast = ts;
+    var dt = Math.min(0.05, (ts - nySnowLast) / 1000);
+    nySnowLast = ts;
+    var ctx = nySnowCtx, W = nySnowW, H = nySnowH, t = ts / 1000;
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < nySnowParts.length; i++) {
+      var p = nySnowParts[i];
+      p.y += p.vy * dt;
+      p.x += (p.drift + Math.sin(t * p.freq + p.phase) * p.sway) * dt;
+      if (p.y > H + 4) { p.y = -4; p.x = Math.random() * W; }
+      if (p.x < -6) p.x = W + 6; else if (p.x > W + 6) p.x = -6;
+      ctx.beginPath();
+      ctx.fillStyle = "rgba(255,249,240," + p.a + ")";
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    nySnowRaf = window.requestAnimationFrame(nySnowFrame);
+  }
+
+  if (nySec && nySnowCanvas) {
+    if ("IntersectionObserver" in window) {
+      var nySnowIO = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) nySnowStart();
+          else nySnowStop(false);
+        }
+      }, { threshold: 0.04 });
+      nySnowIO.observe(nySec);
+    } else {
+      nySnowStart();
+    }
+    var nyResizeT = 0;
+    window.addEventListener("resize", function () {
+      window.clearTimeout(nyResizeT);
+      nyResizeT = window.setTimeout(function () {
+        if (!nySec || nyIsNewYear || reduceMotion) return;
+        var was = nySnowRun;
+        nySnowStop(false);
+        if (nySnowSetup() && was) nySnowStart();
+      }, 180);
+    });
+  }
+
+  /* ---------- 새해 축하: 폭죽 + 2027 불꽃 + 파티 포퍼 색종이 ---------- */
+  var NY_FX_PALETTES = [
+    ["#ffe08a", "#ffc24a", "#fff6d8"],
+    ["#ff7ab8", "#ffa9d6", "#ffe3f2"],
+    ["#5df2c0", "#9dffdc", "#e0fff6"],
+    ["#59c4ff", "#9bdcff", "#e0f5ff"],
+    ["#ff8f3a", "#ffb56b", "#ffe9d2"],
+    ["#a98bff", "#cbb6ff", "#f0e8ff"]
+  ];
+  var NY_CONF_COLORS = ["#ff6f80", "#ffd44f", "#5aa8ff", "#59e0c0", "#ff8fc8", "#ffa24d", "#b48cff", "#fff3d0"];
+
+  function nySampleTextPoints(txt) {
+    var oc = document.createElement("canvas");
+    var ow = 520, oh = 170;
+    oc.width = ow; oc.height = oh;
+    var o = oc.getContext("2d");
+    if (!o) return null;
+    o.font = "900 132px Arial, 'Arial Black', 'Helvetica Neue', sans-serif";
+    o.textAlign = "center";
+    o.textBaseline = "middle";
+    o.fillStyle = "#fff";
+    o.fillText(txt, ow / 2, oh / 2 + 8);
+    var data;
+    try { data = o.getImageData(0, 0, ow, oh).data; } catch (e) { return null; }
+    var pts = [], minX = ow, maxX = 0, minY = oh, maxY = 0;
+    var stepPx = 5;
+    for (var yy = 0; yy < oh; yy += stepPx) {
+      for (var xx = 0; xx < ow; xx += stepPx) {
+        if (data[(yy * ow + xx) * 4 + 3] > 128) {
+          pts.push([xx, yy]);
+          if (xx < minX) minX = xx; if (xx > maxX) maxX = xx;
+          if (yy < minY) minY = yy; if (yy > maxY) maxY = yy;
+        }
+      }
+    }
+    if (!pts.length) return null;
+    var cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+    var w = maxX - minX, h = maxY - minY;
+    var out = [];
+    var stride = pts.length > 320 ? pts.length / 320 : 1;
+    for (var f = 0; f < pts.length; f += stride) {
+      var pt = pts[Math.floor(f)];
+      out.push([(pt[0] - cx) / w, (pt[1] - cy) / h]);
+    }
+    return { pts: out, ratio: h / w };
+  }
+
+  function nyCelebrate() {
+    if (!nySec || reduceMotion) return;
+    if (!nyFireworks || !nyConfetti || !nyFireworks.getContext || !nyConfetti.getContext) return;
+    var fctx = nyFireworks.getContext("2d");
+    var pctx = nyConfetti.getContext("2d");
+    if (!fctx || !pctx) return;
     var W = nySec.clientWidth, H = nySec.clientHeight;
     if (!W || !H) return;
-    nyCanvas.width = Math.round(W * dpr);
-    nyCanvas.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function fit(c, ctx) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    fit(nyFireworks, fctx);
+    fit(nyConfetti, pctx);
 
-    var colors = ["#A4E238", "#B7E56A", "#FCFCFC", "#E4FFA8", "#8FD32B"];
-    var total = W < 560 ? 40 : 78;
-    var parts = [];
-    for (var i = 0; i < total; i++) {
-      parts.push({
-        x: Math.random() * W,
-        y: -10 - Math.random() * (H * 0.5),
-        vx: (Math.random() - 0.5) * 48,
-        vy: 70 + Math.random() * 120,
-        w: 3.5 + Math.random() * 4.5,
-        h: 3 + Math.random() * 4,
-        rot: Math.random() * Math.PI,
-        vr: (Math.random() - 0.5) * 5.2,
-        phase: Math.random() * Math.PI * 2,
-        sway: 10 + Math.random() * 26,
-        delay: Math.random() * 750,
-        color: colors[(Math.random() * colors.length) | 0]
+    var narrow = W < 560;
+    var rockets = [], sparks = [], textPts = [], conf = [];
+    var MAX_MS = 9200;
+    var TEXT_T = 1600;
+
+    /* 발사 계획: [시각ms, x비율, y비율, 색]
+       건물 뒤(하늘)에서 터지므로 건물에 가려지는 부분은 자연스럽게 가려진다 */
+    var plan = [
+      [100, 0.24, 0.16, 0],
+      [430, 0.77, 0.12, 1],
+      [820, 0.12, 0.25, 2],
+      [1080, 0.88, 0.22, 3],
+      [1780, 0.17, 0.22, 5],
+      [2250, 0.84, 0.19, 0],
+      [2550, 0.33, 0.12, 2],
+      [2900, 0.21, 0.12, 4],
+      [3250, 0.80, 0.18, 0],
+      [3900, 0.35, 0.09, 5],
+      [4250, 0.66, 0.12, 1],
+      [5100, 0.15, 0.21, 3],
+      [5450, 0.86, 0.25, 2],
+      [6400, 0.29, 0.14, 4],
+      [6750, 0.72, 0.1, 5],
+      [7700, 0.5, 0.11, 0],
+      [8400, 0.19, 0.18, 1],
+      [8700, 0.82, 0.16, 3]
+    ];
+    var planIdx = 0;
+    var textDone = false, textGeo = null;
+
+    function spawnRocket(item) {
+      var tx = W * item[1], ty = H * item[2];
+      var x0 = tx + nyRand(-0.03, 0.03) * W;
+      var y0 = H * 0.84;
+      var T = nyRand(0.5, 0.72);
+      rockets.push({
+        x: x0, y: y0, px: x0, py: y0,
+        vx: (tx - x0) / T, vy: (ty - y0) / T,
+        t: 0, T: T, tx: tx, ty: ty,
+        pal: NY_FX_PALETTES[item[3]],
+        col: NY_FX_PALETTES[item[3]][0]
       });
     }
 
-    var t0 = 0, last = 0, MAX_MS = 5600;
-    function frame(ts) {
-      if (!t0) { t0 = ts; last = ts; }
-      var elapsed = ts - t0;
-      var dt = Math.min(0.05, (ts - last) / 1000);
-      last = ts;
-      ctx.clearRect(0, 0, W, H);
-      var alive = 0;
-      for (var k = 0; k < parts.length; k++) {
-        var p = parts[k];
-        if (elapsed < p.delay) { alive++; continue; }
-        p.vy += 330 * dt;
-        p.x += (p.vx + Math.sin(elapsed / 420 + p.phase) * p.sway) * dt;
-        p.y += p.vy * dt;
-        p.rot += p.vr * dt;
-        if (p.y > H + 16) continue;
-        alive++;
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        ctx.globalAlpha = Math.max(0, Math.min(1, (MAX_MS - elapsed) / 700));
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        ctx.restore();
+    var flashes = [];
+
+    function explode(x, y, pal, big) {
+      var n = Math.round((big ? 86 : 66) * (narrow ? 0.72 : 1));
+      var base = Math.min(W, H) * (big ? 0.4 : 0.33);
+      flashes.push({ x: x, y: y, life: 0, max: 0.3, col: pal[2], size: base * (big ? 0.42 : 0.34) });
+      for (var i = 0; i < n; i++) {
+        var a = (i / n) * Math.PI * 2 + Math.random() * 0.14;
+        var sp = base * (0.45 + Math.random() * 0.75);
+        sparks.push({
+          x: x, y: y, px: x, py: y,
+          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+          life: 0, max: 1.45 + Math.random() * 0.8,
+          col: pal[(Math.random() * pal.length) | 0],
+          w: 2 + Math.random() * 1.6
+        });
       }
-      if (alive > 0 && elapsed < MAX_MS) {
-        window.requestAnimationFrame(frame);
-      } else {
-        ctx.clearRect(0, 0, W, H);
-        nyCanvas.width = 0;
-        nyCanvas.height = 0;
+      var m = Math.round(n * 0.36);
+      for (var j = 0; j < m; j++) {
+        var a2 = Math.random() * Math.PI * 2, sp2 = base * Math.random() * 0.38;
+        sparks.push({
+          x: x, y: y, px: x, py: y,
+          vx: Math.cos(a2) * sp2, vy: Math.sin(a2) * sp2,
+          life: 0, max: 0.9 + Math.random() * 0.9,
+          col: "#fff6dc", w: 1.3 + Math.random()
+        });
       }
     }
-    window.requestAnimationFrame(frame);
+
+    function launchTextFirework() {
+      var geo = nySampleTextPoints("2027");
+      if (!geo) return;
+      var tw = Math.min(W * (narrow ? 0.68 : 0.36), 470);
+      var th = tw * geo.ratio;
+      var cx = W / 2, cy = H * (narrow ? 0.17 : 0.185);
+      textGeo = { w: tw, h: th };
+      var pts = geo.pts;
+      for (var i = 0; i < pts.length; i++) {
+        var tx = cx + pts[i][0] * tw;
+        var ty = cy + pts[i][1] * th;
+        textPts.push({
+          tx: tx, ty: ty,
+          sx: cx + nyRand(-0.05, 0.05) * tw, sy: cy + th * 0.5 + nyRand(0, 12),
+          delay: Math.random() * 0.12,
+          wob: Math.random() * Math.PI * 2,
+          col: i % 3 === 0 ? "#fff8e0" : (i % 3 === 1 ? "#ffe1a0" : "#ffc96e"),
+          r: 2 + Math.random() * 1.4
+        });
+      }
+    }
+
+    function popper(x, y, dir, count) {
+      for (var i = 0; i < count; i++) {
+        var a = dir + (Math.random() - 0.5) * 0.95;
+        var sp = (narrow ? 300 : 380) + Math.random() * (narrow ? 380 : 520);
+        var kind = Math.random();
+        conf.push({
+          x: x, y: y,
+          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+          g: 560 + Math.random() * 180,
+          drag: 1.45 + Math.random() * 0.8,
+          w: 4.5 + Math.random() * 5.5, h: 3 + Math.random() * 4.5,
+          rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 15,
+          shape: kind < 0.6 ? "rect" : (kind < 0.8 ? "circle" : "ribbon"),
+          col: NY_CONF_COLORS[(Math.random() * NY_CONF_COLORS.length) | 0],
+          phase: Math.random() * 6.28, sway: 16 + Math.random() * 34,
+          life: 0, max: 2.6 + Math.random() * 1.7
+        });
+      }
+    }
+
+    var pops = [
+      { t: 0, side: "both", n: narrow ? 34 : 52 },
+      { t: 420, side: "both", n: narrow ? 24 : 36 },
+      { t: 1050, side: "both", n: narrow ? 20 : 30 },
+      { t: 2600, side: "both", n: narrow ? 16 : 24 }
+    ];
+    var popIdx = 0;
+
+    var t0 = 0, last = 0, raf = 0, done = false;
+
+    function cleanup() {
+      done = true;
+      if (raf) { window.cancelAnimationFrame(raf); raf = 0; }
+      fctx.setTransform(1, 0, 0, 1, 0, 0);
+      fctx.clearRect(0, 0, nyFireworks.width, nyFireworks.height);
+      pctx.setTransform(1, 0, 0, 1, 0, 0);
+      pctx.clearRect(0, 0, nyConfetti.width, nyConfetti.height);
+      nyFireworks.width = 0; nyFireworks.height = 0;
+      nyConfetti.width = 0; nyConfetti.height = 0;
+    }
+
+    function frame(ts) {
+      if (done) return;
+      if (!t0) { t0 = ts; last = ts; }
+      var el = ts - t0;
+      var dt = Math.min(0.05, (ts - last) / 1000);
+      last = ts;
+      if (el > MAX_MS + 400) { cleanup(); return; }
+
+      /* ---- 폭죽 ---- */
+      fctx.clearRect(0, 0, W, H);
+      fctx.globalCompositeOperation = "lighter";
+      fctx.lineCap = "round";
+
+      while (planIdx < plan.length && el >= plan[planIdx][0]) {
+        spawnRocket(plan[planIdx]);
+        planIdx++;
+      }
+      if (!textDone && el >= TEXT_T) { textDone = true; launchTextFirework(); }
+
+      for (var r = rockets.length - 1; r >= 0; r--) {
+        var rk = rockets[r];
+        rk.t += dt;
+        rk.px = rk.x; rk.py = rk.y;
+        rk.x += rk.vx * dt;
+        rk.y += rk.vy * dt;
+        fctx.globalAlpha = 0.85;
+        fctx.strokeStyle = rk.col;
+        fctx.lineWidth = 2.4;
+        fctx.beginPath();
+        fctx.moveTo(rk.px, rk.py);
+        fctx.lineTo(rk.x, rk.y + 4);
+        fctx.stroke();
+        if (rk.t >= rk.T) {
+          explode(rk.tx, rk.ty, rk.pal, rk.pal === NY_FX_PALETTES[0]);
+          rockets.splice(r, 1);
+        }
+      }
+
+      for (var s = sparks.length - 1; s >= 0; s--) {
+        var sp = sparks[s];
+        sp.life += dt;
+        if (sp.life >= sp.max) { sparks.splice(s, 1); continue; }
+        var k = Math.exp(-1.55 * dt);
+        sp.vx *= k;
+        sp.vy = sp.vy * k + 58 * dt;
+        sp.px = sp.x; sp.py = sp.y;
+        sp.x += sp.vx * dt;
+        sp.y += sp.vy * dt;
+        var q = 1 - sp.life / sp.max;
+        var tw = 0.72 + 0.28 * Math.sin(sp.life * 26 + s);
+        fctx.globalAlpha = Math.max(0, Math.pow(q, 0.9) * tw);
+        fctx.strokeStyle = sp.col;
+        fctx.lineWidth = sp.w;
+        fctx.beginPath();
+        fctx.moveTo(sp.px, sp.py);
+        fctx.lineTo(sp.x, sp.y);
+        fctx.stroke();
+      }
+
+      /* 폭발 순간의 섬광 */
+      for (var fl = flashes.length - 1; fl >= 0; fl--) {
+        var fs = flashes[fl];
+        fs.life += dt;
+        if (fs.life >= fs.max) { flashes.splice(fl, 1); continue; }
+        var fq = fs.life / fs.max;
+        var fr = fs.size * (0.35 + 0.65 * fq);
+        var gr = fctx.createRadialGradient(fs.x, fs.y, 0, fs.x, fs.y, fr);
+        gr.addColorStop(0, fs.col);
+        gr.addColorStop(1, "rgba(0,0,0,0)");
+        fctx.globalAlpha = (1 - fq) * 0.75;
+        fctx.fillStyle = gr;
+        fctx.beginPath();
+        fctx.arc(fs.x, fs.y, fr, 0, Math.PI * 2);
+        fctx.fill();
+      }
+
+      /* 2027 불꽃 글자 — 중앙에서 퍼져 나가 잠시 머문 뒤 흩어진다 */
+      if (textPts.length) {
+        var tAbs = (el - TEXT_T) / 1000;
+        for (var p = 0; p < textPts.length; p++) {
+          var tp = textPts[p];
+          var u = (tAbs - tp.delay) / 0.55;
+          if (u <= 0) continue;
+          var x, y, al;
+          if (u < 1) {
+            var e = 1 - Math.pow(1 - u, 3);
+            x = tp.sx + (tp.tx - tp.sx) * e;
+            y = tp.sy + (tp.ty - tp.sy) * e;
+            al = 0.9;
+          } else {
+            var hold = tAbs - tp.delay - 0.55;
+            var fall = Math.max(0, hold - 1.9);
+            x = tp.tx + Math.sin(hold * 2.2 + tp.wob) * 1.4;
+            y = tp.ty + fall * fall * 16;
+            al = hold < 1.9 ? (0.72 + 0.28 * Math.sin(hold * 9 + tp.wob)) : Math.max(0, 1 - (hold - 1.9) / 1.1);
+          }
+          if (al <= 0) continue;
+          fctx.fillStyle = tp.col;
+          fctx.globalAlpha = al * 0.22;
+          fctx.beginPath();
+          fctx.arc(x, y, tp.r * 2.4, 0, Math.PI * 2);
+          fctx.fill();
+          fctx.globalAlpha = al;
+          fctx.beginPath();
+          fctx.arc(x, y, tp.r, 0, Math.PI * 2);
+          fctx.fill();
+        }
+      }
+
+      /* ---- 파티 포퍼 색종이 ---- */
+      pctx.clearRect(0, 0, W, H);
+      while (popIdx < pops.length && el >= pops[popIdx].t) {
+        var pp = pops[popIdx];
+        popper(-W * 0.02, H * 0.92, -Math.PI / 3.05, pp.n);
+        popper(W * 1.02, H * 0.92, -Math.PI + Math.PI / 3.05, pp.n);
+        popIdx++;
+      }
+      for (var c = conf.length - 1; c >= 0; c--) {
+        var cf = conf[c];
+        cf.life += dt;
+        if (cf.life >= cf.max) { conf.splice(c, 1); continue; }
+        var kc = Math.exp(-cf.drag * dt);
+        cf.vx *= kc;
+        cf.vy = cf.vy * kc + cf.g * dt;
+        cf.x += (cf.vx + Math.sin(cf.life * 5 + cf.phase) * cf.sway) * dt;
+        cf.y += cf.vy * dt;
+        cf.rot += cf.vr * dt;
+        if (cf.x < -30 || cf.x > W + 30 || cf.y > H + 40) continue;
+        var fade = Math.min(1, (cf.max - cf.life) / 0.55);
+        pctx.save();
+        pctx.translate(cf.x, cf.y);
+        pctx.rotate(cf.rot);
+        pctx.globalAlpha = fade;
+        pctx.fillStyle = cf.col;
+        if (cf.shape === "circle") {
+          pctx.beginPath();
+          pctx.ellipse(0, 0, cf.w * 0.42, cf.h * 0.42, 0, 0, Math.PI * 2);
+          pctx.fill();
+        } else if (cf.shape === "ribbon") {
+          pctx.fillRect(-1.4, -cf.h * 2.6, 2.8, cf.h * 5.2);
+        } else {
+          pctx.fillRect(-cf.w / 2, -cf.h / 2, cf.w, cf.h * (0.45 + 0.55 * Math.abs(Math.cos(cf.life * 6 + cf.phase))));
+        }
+        pctx.restore();
+      }
+
+      if (el < MAX_MS) raf = window.requestAnimationFrame(frame);
+      else cleanup();
+    }
+    raf = window.requestAnimationFrame(frame);
   }
 
   function enterNewYear() {
     if (nyIsNewYear) return;
     nyIsNewYear = true;
+    nySnowStop(true);
     document.documentElement.classList.add("newyear");
     if (nyNewYear) nyNewYear.setAttribute("aria-live", "polite");
-    window.requestAnimationFrame(function () { launchNyConfetti(); });
+    window.requestAnimationFrame(function () { nyCelebrate(); });
   }
 
   function nyTick() {
@@ -2455,20 +3492,31 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
     if (diff <= 0) { enterNewYear(); return; }
     var sec = Math.ceil(diff / 1000);
     var days = Math.floor(sec / 86400);
-    setText(nyD, pad(days));
-    setText(nyH, pad(Math.floor((sec % 86400) / 3600)));
-    setText(nyM, pad(Math.floor((sec % 3600) / 60)));
-    setText(nyS, pad(sec % 60));
+    var hh = Math.floor((sec % 86400) / 3600);
+    var mm = Math.floor((sec % 3600) / 60);
+    var ss = sec % 60;
+    nyLedSet(nyD, pad(days));
+    nyLedSet(nyH, pad(hh));
+    nyLedSet(nyM, pad(mm));
+    nyLedSet(nyS, pad(ss));
+    if (nyLed) nyLed.setAttribute("aria-label", (days > 0 ? days + "일 " : "") + pad(hh) + "시간 " + pad(mm) + "분 " + pad(ss) + "초");
     nySec.classList.toggle("is-today", days === 0);
+    nySec.classList.toggle("is-final", diff <= 10000);
     /* 다음 벽시계 초 경계에 맞춰 갱신하고, 자정이 더 가까우면 정확히 자정에 깨어난다 */
     var wait = Math.min(1000 - (now % 1000) + 15, diff + 5);
     window.setTimeout(nyTick, Math.max(15, wait));
   }
 
   if (nySec) {
+    buildNyStars();
+    layoutNyBulbs();
+    window.addEventListener("resize", function () {
+      window.clearTimeout(layoutNyBulbs._t);
+      layoutNyBulbs._t = window.setTimeout(layoutNyBulbs, 160);
+    });
     if (nyIsNewYear) {
       if (nyNewYear) nyNewYear.setAttribute("aria-live", "polite");
-      window.requestAnimationFrame(function () { window.setTimeout(launchNyConfetti, 300); });
+      window.requestAnimationFrame(function () { window.setTimeout(nyCelebrate, 200); });
     } else {
       nyTick();
     }
